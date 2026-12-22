@@ -78,6 +78,28 @@ export function neetOptions(data, you) {
   return rate([...found.values()]);
 }
 
+const kcetSize = (closing) => (closing < 5000 ? 0 : closing < 25000 ? 1 : closing < 80000 ? 2 : 3);
+const KCET_GROUPS = { GM: 'General merit', 1: 'Category 1', S1: 'SC (A)', S2: 'SC (B)', S3: 'SC (C, 80% part)', S4: 'SC (C, 20% part)' };
+/** KCET engineering, outside Kalyana Karnataka. One rank for everyone. you: { rank, category: 'GM' | '1' | '2A' ... 'S1' ... 'ST', rural, kannada } */
+export function kcetOptions(data, you) {
+  if (!you.rank) return [];
+  const list = [];
+  for (const [i, c, cells] of data.rows) {
+    const pools = [];
+    for (const [s, now, last, before, first] of cells) {
+      const code = data.categories[s], group = code.slice(0, -1), kind = code.at(-1);
+      if (group !== 'GM' && group !== you.category) continue;
+      if ((kind === 'R' && !you.rural) || (kind === 'K' && !you.kannada)) continue;
+      const seat = code === 'GMG' ? 'OPEN' : (KCET_GROUPS[group] || group) + { G: '', R: ', rural', K: ', Kannada medium' }[kind];
+      pools.push({ seat, quota: 'AI', female: false, rank: you.rank, closing: [before, last, now], first, p: stayed(data.moves[`${group === 'GM' ? 'gm' : 'res'}${kcetSize(now)}`], you.rank / now), ratio: now / you.rank });
+    }
+    if (!pools.length) continue;
+    const [institute, type, code] = data.colleges[i], [course, field] = data.courses[c];
+    list.push({ key: `${institute}|${course}|KEA code ${code}`, institute, kind: type, course, degree: `KEA code ${code}`, field, pools });
+  }
+  return rate(list);
+}
+
 /** The first choice on a list that a rank would have won, going by the last round's closing ranks. */
 export const wouldGet = (list) => list.findIndex((o) => o && o.pools.some((p) => p.closing[2] >= p.rank));
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Collego: what your JEE, NEET or VITEEE rank can get you</title>
-  <meta name="description" content="Enter your JEE, NEET or VITEEE rank to see which colleges it could reach, using official JoSAA and MCC results and real student reports.">
+  <title>Collego: what your JEE, NEET, KCET or VITEEE rank can get you</title>
+  <meta name="description" content="Enter your JEE, NEET, KCET or VITEEE rank to see which colleges it could reach, using official JoSAA, MCC and KEA results and real student reports.">
   <meta name="theme-color" content="#aeea00">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,6 +19,7 @@
       <nav aria-label="Sections">
         <button type="button" data-view="josaa" aria-pressed="true">JEE</button>
         <button type="button" data-view="neet" aria-pressed="false">NEET</button>
+        <button type="button" data-view="kcet" aria-pressed="false">KCET</button>
         <button type="button" data-view="vit" aria-pressed="false">VIT</button>
         <button type="button" data-view="list" aria-pressed="false">My list <b id="count"></b></button>
       </nav>
@@ -51,6 +52,19 @@
         <p class="hint">This covers all India counselling by MCC. Your own state fills most of its government seats separately, often at later ranks, so check that too.</p>
       </form>
     </div>
+    <div class="ask" id="ask-kcet" hidden>
+      <h1>Where can your KCET rank take you?</h1>
+      <form id="kcetform" autocomplete="off">
+        <div class="ranks"><label>KCET engineering rank<input id="kcetrank" inputmode="numeric" placeholder="15,000" maxlength="9"></label></div>
+        <div class="about">
+          <label>Category
+            <select id="kcetcategory"><option value="GM">General merit</option><option value="1">Category 1</option><option>2A</option><option>2B</option><option>3A</option><option>3B</option><option value="S1">SC (A)</option><option value="S2">SC (B)</option><option value="S3">SC (C, 80% part)</option><option value="S4">SC (C, 20% part)</option><option>ST</option></select></label>
+          <label class="tick"><input type="checkbox" id="kcetrural"> Rural quota</label>
+          <label class="tick"><input type="checkbox" id="kcetkannada"> Kannada medium quota</label>
+        </div>
+        <p class="hint">Each quota needs 10 years of school, from class 1 to 10, in a rural area or in Kannada. These cutoffs are for the rest of Karnataka. Kalyana Karnataka (371(J)) seats have their own, which aren't here.</p>
+      </form>
+    </div>
     <div class="ask" id="ask-vit" hidden>
       <h1>What did your VITEEE rank get people?</h1>
       <div class="ranks"><label>VITEEE rank<input id="vitrank" inputmode="numeric" placeholder="8,000" maxlength="9"></label></div>
@@ -78,6 +92,15 @@
       <p class="example" id="neetexample"></p>
       <div id="neetresults" class="results"></div>
     </section>
+    <section id="kcet" aria-label="KCET results" hidden>
+      <div class="tools">
+        <div class="kinds" id="kcetkinds" role="group" aria-label="Type of college"></div>
+        <label class="field">Subject <select id="kcetfield"><option value="">Any</option><option>Computer science and AI</option><option>Information science</option><option>Electronics</option><option>Electrical</option><option>Mechanical and robotics</option><option>Civil</option><option>Other</option></select></label>
+        <input id="kcetfind" type="search" placeholder="Find a college, city or code" aria-label="Find a college, city or code">
+      </div>
+      <p class="example" id="kcetexample"></p>
+      <div id="kcetresults" class="results"></div>
+    </section>
     <section id="vit" aria-label="VIT results" hidden>
       <div class="tools"><div class="kinds" id="campuses" role="group" aria-label="Campus"></div></div>
       <p class="example" id="vitexample"></p>
@@ -90,9 +113,10 @@
     <h2>Where the numbers come from</h2>
     <p><strong>JEE:</strong> the official closing ranks from the last JoSAA round of 2024, 2025 and 2026. A chance is how often seats like that one stayed open to a rank like yours a year later. When we tested this on 2026, seats it called safe stayed open 96% of the time.</p>
     <p><strong>NEET:</strong> the official allotment lists for rounds 1 to 3 of MCC's all India counselling in 2024, 2025 and 2026. NEET cutoffs swing more than JEE's. When we predicted 2026 from the year before, only 91% of "safe" seats stayed open, and just 41% of "good chance" ones. So we now judge every seat by the worse of the last two years, but a year could still be worse than both.</p>
+    <p><strong>KCET:</strong> KEA's engineering cutoffs for rounds 1 to 3. 2025 and 2026 come straight from KEA's files, and 2021 to 2024 from the <a href="https://github.com/r-kcet/kcet-cutoff-data">r/kcet community</a>. The 2026 round 3 figures are the provisional ones. We tested the groups on 2024, 2025 and 2026 using only earlier years. Between 95 and 99 in 100 "safe" seats stayed open, but "good chance" ranged from 60 to 94, because whole years run easy or hard. SC seats were split into groups for the first time in 2026, so they have no earlier years to show.</p>
     <p><strong>VIT:</strong> VIT doesn't publish cutoffs. These are 202 ranks that students reported in 2025, which nobody has checked. Many branches have only one or two.</p>
-    <p><strong>Left out:</strong> for JEE, architecture and planning, which use separate ranks, and CSAB's special rounds. For NEET, state counselling, nursing, stray rounds, and seats kept for NRIs, minorities, Delhi residents, ESI families and similar groups.</p>
-    <p>Collego isn't run by JoSAA, MCC or VIT. Cutoffs move every year, so check <a href="https://josaa.nic.in/">josaa.nic.in</a>, <a href="https://mcc.nic.in/">mcc.nic.in</a> and <a href="https://viteee.vit.ac.in/">viteee.vit.ac.in</a> before you decide. Your ranks and list stay on this device.</p>
+    <p><strong>Left out:</strong> for JEE, architecture and planning, which use separate ranks, and CSAB's special rounds. For KCET, Kalyana Karnataka seats, architecture, design, planning, and quotas such as sports, NCC, defence, disability and the fee waiver. For NEET, state counselling, nursing, stray rounds, and seats kept for NRIs, minorities, Delhi residents, ESI families and similar groups.</p>
+    <p>Collego isn't run by JoSAA, MCC, KEA or VIT. Cutoffs move every year, so check <a href="https://josaa.nic.in/">josaa.nic.in</a>, <a href="https://mcc.nic.in/">mcc.nic.in</a>, <a href="https://cetonline.karnataka.gov.in/kea/">KEA</a> and <a href="https://viteee.vit.ac.in/">viteee.vit.ac.in</a> before you decide. Your ranks and list stay on this device.</p>
     <p>Made by Anas Arfeen and Daksh Sablok. <a href="https://github.com/Anasarfeen123/collego">Source code</a></p>
   </footer>
   <noscript><p>Collego needs JavaScript to work.</p></noscript>

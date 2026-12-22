@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { band, chance, eligible, neetOptions, options, vitOptions, wouldGet } from '../public/engine.js';
+import { band, chance, eligible, kcetOptions, neetOptions, options, vitOptions, wouldGet } from '../public/engine.js';
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../public/data/${f}.json`, import.meta.url)));
-const data = read('josaa'), vit = read('vit'), neet = read('neet');
+const data = read('josaa'), vit = read('vit'), neet = read('neet'), kcet = read('kcet');
 const none = { crl: 0, category: 0, pwd: 0 };
 const you = (o) => ({ main: none, advanced: none, category: 'GEN', pwd: false, female: false, state: '', ...o });
 const pick = (list, institute, course) => list.find((o) => o.institute === institute && o.course === course);
@@ -92,3 +92,24 @@ test('NEET: the chance is the lower of the last two years', () => {
   assert.deepEqual(neetOptions(neet, { rank: 0, category: 'GEN', pwd: false }), []);
 });
 test('NEET: no two colleges share a name', () => assert.deepEqual(neet.colleges.filter((c, i) => neet.colleges.indexOf(c) !== i), []));
+
+const at = (list, code, course) => list.find((o) => o.degree === `KEA code ${code}` && o.course === course);
+test('KCET: cutoffs match KEA\'s own files', () => {
+  // Read by eye from the 2025 and 2026 PDFs. The database many people use has the E003 row in the wrong columns.
+  const cse = at(kcetOptions(kcet, { rank: 100, category: '2A', rural: true, kannada: true }), 'E001', 'Computer Science and Engineering');
+  const closing = Object.fromEntries(cse.pools.map((p) => [p.seat, p.closing.slice(1)]));
+  assert.deepEqual(closing.OPEN, [5020, 6659]); assert.equal(closing['2A, rural'][1], 9605);
+  const industrial = at(kcetOptions(kcet, { rank: 100, category: '3B' }), 'E003', 'Industrial Engineering and Management');
+  assert.equal(industrial.pools.find((p) => p.seat === '3B').closing[1] >= 41587, true);
+});
+test('KCET: you see general merit, your own category, and only the quotas you ticked', () => {
+  const kinds = (you) => [...new Set(kcetOptions(kcet, { rank: 50000, ...you }).flatMap((o) => o.pools.map((p) => p.seat)))].sort();
+  assert.deepEqual(kinds({ category: 'GM' }), ['OPEN']);
+  assert.deepEqual(kinds({ category: '2A' }), ['2A', 'OPEN']);
+  assert.deepEqual(kinds({ category: 'S3', rural: true }), ['General merit, rural', 'OPEN', 'SC (C, 80% part)', 'SC (C, 80% part), rural']);
+});
+test('KCET: no impossible ranks, and no course listed twice at one college', () => {
+  for (const [, , cells] of kcet.rows) for (const cell of cells) for (const rank of cell.slice(1)) assert.ok(rank < 330000);
+  const keys = kcetOptions(kcet, { rank: 50000, category: 'GM', rural: true, kannada: true }).map((o) => o.key);
+  assert.equal(new Set(keys).size, keys.length);
+});

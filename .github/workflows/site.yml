@@ -15,8 +15,8 @@ jobs:
         with:
           node-version: 22
       - run: npm test
-      - name: The JEE and VIT data matches its sources
-        run: python3 tools/build_data.py && git diff --exit-code public/data
+      - name: The JEE, KCET and VIT data matches its sources
+        run: python3 tools/build_data.py && python3 tools/build_kcet.py && git diff --exit-code public/data
   publish:
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
