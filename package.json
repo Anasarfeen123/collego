@@ -1,14 +1,10 @@
 {
-  "name": "collego-ui",
-  "version": "1.0.0",
-  "description": "Collego UI with Playful Geometry Architecture",
-  "main": "index.html",
+  "name": "collego",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "devDependencies": {
-    "vite": "^5.0.0"
+    "start": "python3 -m http.server 8000 -d public",
+    "test": "node --test tests/*.test.mjs"
   }
 }

@@ -1,0 +1,203 @@
+rank,campus,branch,category
+400,Vellore,CSE Core,1
+430,Vellore,CSE Core,1
+600,Vellore,CSE Core,2
+780,Vellore,CSE Core,2
+1020,Vellore,CSE Core,2
+1400,Vellore,CSE CS,2
+1900,Vellore,CSE Core,2
+2100,Vellore,CSE Core,2
+2100,Chennai,CSE Core,1
+2300,Vellore,CSE BioInfo,3
+2400,Vellore,CSE AIML,2
+2900,Vellore,CSE DS,2
+3000,Vellore,IT,2
+3000,Vellore,CSE Core,2
+2600,Chennai,CSE Core,1
+3000,Vellore,CSE Core,2
+3400,Vellore,CSE AIML,3
+3200,Vellore,CSE DS,2
+3300,Chennai,CSE Core,1
+3300,Vellore,CSE CS,2
+3500,Vellore,CSE CS,2
+3600,Vellore,IT,2
+4500,Vellore,CSE Core,3
+4500,Vellore,IT,2
+5000,Vellore,CSE CS,3
+5200,Vellore,ECE,1
+5300,Vellore,CSE Core,3
+5300,Chennai,CSE DS,1
+5600,Chennai,CSE AI/Robo,1
+6400,Vellore,Mechanical,1
+6700,Vellore,CSE AIML,3
+6200,Chennai,CSE Core,2
+6600,Vellore,CSE Core,4
+6800,Vellore,EE ( VLSI ),2
+6900,Chennai,CSE CPS,1
+7200,Chennai,CSE Core,2
+7500,Chennai,CSE Core,2
+7200,Vellore,CSE DS,3
+7600,Chennai,ECM,1
+7500,Vellore,CSE DS,3
+7700,Vellore,CSE Core,4
+7900,Chennai,CSE Core,2
+7700,Vellore,Mechanical,1
+8400,Chennai,CSE Core,2
+8500,Chennai,ECE,1
+8500,Vellore,CSE Core,4
+8500,Vellore,CSBS,3
+8700,Vellore,CSE Core,4
+8900,Chennai,ECE,1
+9000,Chennai,ECE,1
+9000,Vellore,ECSE,3
+9300,Chennai,CSE Core,2
+9500,Chennai,CSE Core,2
+9300,Vellore,CSE BioInfo,4
+10200,Vellore,CSE CS,3
+10300,Vellore,CSE Core,4
+10300,Vellore,IT,3
+10400,Vellore,EIE,2
+10400,Chennai,CSE Core,2
+10500,Vellore,CSE Core,4
+11000,Vellore,CSE Core,4
+11500,Chennai,CSE Core,2
+11600,Chennai,CSE Core,2
+12100,Vellore,CSE Core,4
+12200,Chennai,CSE AIML,2
+12600,Vellore,ECE,3
+12800,Vellore,CSE Core,4
+13000,Vellore,IT,3
+13000,Vellore,CSBS,3
+13000,Chennai,CSE AIML,2
+13600,Vellore,IT,3
+13600,Chennai,CSE AIML,2
+13700,Vellore,CSE BioInfo,4
+13900,Vellore,CSE AI/DE,4
+13900,Chennai,CSE AIML,2
+14100,Chennai,CSE DS,2
+14400,Chennai,CSE Core,3
+14600,Chennai,CSE AIML,2
+14700,Vellore,Mechanical,1
+14800,Chennai,CSE DS,2
+15300,Chennai,CSE DS,2
+15300,Vellore,CSE DS,4
+15500,Chennai,CSE AI/Robo,2
+15500,Vellore,CSE Core,5
+15600,Vellore,IT,3
+15800,Chennai,CSE AI/Robo,2
+15800,Chennai,CSE DS,2
+16100,Chennai,CSE Core,3
+16300,Vellore,EEE,1
+16600,Chennai,CSE AI/Robo,2
+17300,Bhopal,CSE Core,1
+15900,Chennai,CSE DS,2
+17000,Chennai,CSE Core,3
+17300,Chennai,CSE AI/Robo,2
+17500,Vellore,IT,4
+17900,Vellore,CSE Core,5
+17900,Vellore,IT,4
+18000,Vellore,CSE Core,5
+18000,Vellore,CSE DS,4
+18100,Chennai,CSE Core,3
+18200,Chennai,EE ( VLSI ),1
+18300,Chennai,CSE Core,3
+18200,Vellore,CSE DS,4
+18400,Vellore,CSE DS,4
+18400,Vellore,ECSE,4
+18100,Chennai,CSE AI/Robo,2
+18900,Chennai,CSE Core,3
+19100,Vellore,CSE Core,5
+19600,Vellore,Mechanical,2
+19800,Vellore,CSBS,4
+20100,Vellore,CSE Core,5
+20600,Vellore,CSE Core,5
+21000,Chennai,CSE AI/Robo,3
+21700,Vellore,Mechanical,2
+22100,Vellore,CSE Core,5
+22300,Chennai,CSE AIML,3
+22800,Chennai,CSE CS,3
+23000,Vellore,CSE Core,5
+23000,Vellore,ECE,4
+23200,Vellore,CSE Core,5
+24200,Chennai,CSE Core,4
+24300,Chennai,ECM,2
+24800,Chennai,ECM,2
+25000,Chennai,ECM,2
+25000,Chennai,CSE Core,4
+25300,Chennai,ECM,2
+25500,Chennai,ECM,2
+25800,Chennai,CSE Core,4
+26000,Vellore,IT,4
+26000,Vellore,ECE,5
+26300,Chennai,CSE Core,4
+26600,Vellore,ECE,5
+26800,Chennai,ECM,2
+26900,Vellore,CSE AI/DE,5
+27000,Vellore,CSE CS,5
+27000,Chennai,CSE Core,4
+27400,Chennai,CSE Core,4
+27800,Chennai,CSE Core,4
+27900,Chennai,ECE,2
+28000,Chennai,ECM,2
+28000,Chennai,Mechanical,1
+28300,Chennai,CSE Core,4
+28600,Chennai,CSE Core,4
+29000,Chennai,CSE AIML,4
+29000,Chennai,CSE Core,4
+29500,AP,CSE Spec ( Unspecified ),1
+29800,Chennai,CSE AIML,4
+29800,Bhopal,CSE Core,1
+30000,Vellore,Mechanical,2
+31000,Chennai,Mechanical,1
+31000,Chennai,CSE AIML,4
+33100,Chennai,CSE AIML,4
+33200,Vellore,IT,5
+36500,Vellore,EE ( VLSI ),4
+32000,Chennai,ECE,3
+32400,Chennai,ECE,3
+33000,Chennai,CSE Core,5
+33100,Chennai,CSE AIML,4
+33400,Chennai,CSE AIML,4
+33600,Chennai,CSE AIML,4
+34000,Chennai,CSE Core,5
+34000,Chennai,ECE,4
+34100,Chennai,CSE AI/Robo,4
+34200,Chennai,EEE,2
+35000,Chennai,CSE AI/Robo,4
+35300,Chennai,Mechanical,1
+36000,Chennai,CSE CS,5
+37000,Chennai,CSE Core,5
+38200,Chennai,CSE Core,5
+38800,Chennai,Mechatronics,1
+40000,Chennai,CSE AIML,5
+40000,Chennai,ECE,4
+40200,Chennai,CSE CS,5
+41000,Chennai,CSE AIML,5
+41300,Chennai,CSE AIML,5
+41800,Chennai,CSE AIML,5
+42900,Chennai,ECE,5
+43200,Chennai,CSE CS,5
+42000,AP,CSE Core,2
+44000,Vellore,Mechatronics,2
+44200,Bhopal,CSE Core,1
+49000,Chennai,Mechanical,1
+49400,Chennai,Mechanical,1
+51500,Chennai,Mechanical,1
+51900,Bhopal,CSE AIML,1
+52000,Bhopal,CSE AIML,1
+57400,Chennai,Mechanical,2
+58000,Chennai,Mechanical,2
+62000,AP,CSE Core,3
+64000,AP,ECE,2
+64000,AP,CSE Core,3
+67000,AP,CSE Core,3
+67100,Bhopal,CSE AIML,1
+68900,Bhopal,CSE Core,2
+75000,AP,ECE,2
+76000,AP,CSE Core,3
+76800,AP,EE ( VLSI ),2
+82100,AP,CSE Core,3
+82200,Bhopal,CSE AIML,1
+85000,Bhopal,CSE AIML,1
+97000,Bhopal,CSE Cloud Computing,1
+98000,Bhopal,CSE AIML,2

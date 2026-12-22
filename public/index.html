@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collego: what your rank can get you</title>
+  <meta name="description" content="Enter your JEE or VITEEE rank to see which IITs, NITs, IIITs and VIT branches it could reach, using official JoSAA cutoffs and real student reports.">
+  <meta name="theme-color" content="#aeea00">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="data/josaa.json" as="fetch" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="bar">
+      <a class="brand" href="./"><img src="icon.svg" alt="" width="40" height="40">Collego</a>
+      <nav aria-label="Sections">
+        <button type="button" data-view="josaa" aria-pressed="true">JEE</button>
+        <button type="button" data-view="vit" aria-pressed="false">VIT</button>
+        <button type="button" data-view="list" aria-pressed="false">My list <b id="count"></b></button>
+      </nav>
+    </div>
+
+    <div class="ask" id="ask-josaa">
+      <h1>What can your rank get you?</h1>
+      <form id="form" autocomplete="off">
+        <div class="ranks" id="ranks"></div>
+        <div class="about">
+          <label>Category
+            <select id="category"><option value="GEN">General</option><option value="EWS">EWS</option><option value="OBC-NCL">OBC-NCL</option><option>SC</option><option>ST</option></select></label>
+          <label>Home state
+            <select id="state"><option value="">Choose a state</option></select></label>
+          <label class="tick"><input type="checkbox" id="female"> Include women-only seats</label>
+          <label class="tick"><input type="checkbox" id="pwd"> Include PwD seats</label>
+        </div>
+        <p class="hint">Your home state is where you passed Class 12. It matters for NITs, which keep half their seats for it.</p>
+      </form>
+    </div>
+    <div class="ask" id="ask-vit" hidden>
+      <h1>What did your VITEEE rank get people?</h1>
+      <div class="ranks"><label>VITEEE rank<input id="vitrank" inputmode="numeric" placeholder="8,000" maxlength="9"></label></div>
+      <p class="hint">Category 1 has the lowest fees and Category 5 the highest. A better rank usually gets you the same branch for less.</p>
+    </div>
+    <div class="ask" id="ask-list" hidden><h1>Your choice list</h1><p class="hint">Put the seat you want most at the top, even if it's a long shot. JoSAA gives you the highest choice your rank can win, so an ambitious first choice doesn't hurt the ones below it.</p></div>
+  </header>
+
+  <main>
+    <section id="josaa" aria-label="JEE results">
+      <div class="tools">
+        <div class="kinds" id="kinds" role="group" aria-label="Type of institute"></div>
+        <label class="field">Subject <select id="field"></select></label>
+        <input id="find" type="search" placeholder="Find a college or course" aria-label="Find a college or course">
+      </div>
+      <p class="example" id="example"></p>
+      <div id="results" class="results"></div>
+    </section>
+    <section id="vit" aria-label="VIT results" hidden>
+      <div class="tools"><div class="kinds" id="campuses" role="group" aria-label="Campus"></div></div>
+      <p class="example" id="vitexample"></p>
+      <div id="vitresults" class="results"></div>
+    </section>
+    <section id="list" aria-label="My list" hidden></section>
+  </main>
+
+  <footer>
+    <h2>Where the numbers come from</h2>
+    <p><strong>JEE:</strong> the official closing ranks from the last JoSAA round of 2024, 2025 and 2026. A chance is how often seats like that one stayed open to a rank like yours a year later. When we tested this on 2026, seats it called safe stayed open 96% of the time.</p>
+    <p><strong>VIT:</strong> VIT doesn't publish cutoffs. These are 202 ranks that students reported in 2025, which nobody has checked. Many branches have only one or two.</p>
+    <p><strong>Left out:</strong> architecture and planning, which use separate ranks, and CSAB's special rounds.</p>
+    <p>Collego isn't run by JoSAA or VIT. Cutoffs move every year, so check <a href="https://josaa.nic.in/">josaa.nic.in</a> and <a href="https://viteee.vit.ac.in/">viteee.vit.ac.in</a> before you decide. Your ranks and list stay on this device.</p>
+    <p>Made by Anas Arfeen and Daksh Sablok. <a href="https://github.com/Anasarfeen123/collego">Source code</a></p>
+  </footer>
+  <noscript><p>Collego needs JavaScript to work.</p></noscript>
+</body>
+</html>

@@ -1,46 +1,75 @@
 # Collego
 
-**Everything after the exam.** A design prototype for a site that helps Indian students choose a college once their entrance results are out.
+Enter your JEE or VITEEE rank and see which colleges it could get you, using real closing ranks.
 
-![Collego's home page, with the headline "Find the college that fits you. Not just your rank."](docs/screenshot.png)
+**[Open Collego](https://anasarfeen123.github.io/collego/)**
 
-> [!NOTE]
-> This is a front-end prototype. The colleges, cutoffs, forum posts and AI replies are sample data in `app.js`, so **don't use its predictions for real counselling choices**.
+![Collego showing colleges for a JEE rank. A vertical line marks the rank, and each college is a dot on one side of it or the other.](docs/screenshot.png)
 
-## What you can try
+Your rank is the line down the page. Seats that closed after it are on the green side, so you'd have got in. Seats that closed before it are on the other side.
 
-- **Predictor:** enter a rank, category and branch to see colleges marked as high chance, good chance or risky.
-- **Planner:** a timeline of counselling rounds, with a checklist for each deadline.
-- **Forums:** discussion cards you can upvote.
-- **AI counsellor and notifications:** panels that slide out from behind the main card.
-- **Quick search:** press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>K</kbd> to jump anywhere.
-- **Light and dark themes:** your choice is remembered.
+## What it does
+
+- **JEE:** covers BTech and science seats at 135 institutes in JoSAA counselling, including the IITs, NITs and IIITs. It takes your category, home state, women-only seats and PwD seats into account.
+- **VIT:** shows the fee category that students with ranks near yours said they got in 2025.
+- **My list:** put your choices in order and see which seat that list would have won in 2026.
+
+Your ranks and list stay on your device.
+
+## Where the numbers come from
+
+| | Source | How far to trust it |
+|---|---|---|
+| JEE | [JoSAA's official closing ranks](https://josaa.admissions.nic.in/applicant/SeatAllotmentResult/CurrentORCR.aspx), last round of 2024, 2025 and 2026 | Official figures. The chances are our own estimate. |
+| VIT | 202 ranks reported by students in 2025 | Nobody has checked them, and many branches have only one or two. VIT doesn't publish cutoffs. |
+
+Architecture and planning are left out because they use separate ranks. CSAB's special rounds aren't included.
+
+### How the chances work
+
+Closing ranks move every year. Collego looks at how much they moved between 2024 and 2025, and between 2025 and 2026, for seats of a similar kind. Your chance is the share of those seats that would still have been open to you.
+
+To test the method, we used only the 2024 to 2025 changes to predict 2026:
+
+| Collego said | Average chance given | Actually stayed open |
+|---|---|---|
+| Safe | 96% | 96% |
+| Good chance | 79% | 81% |
+| Could go either way | 46% | 55% |
+| Reach | 18% | 24% |
 
 ## Run it
 
-You need [Node.js](https://nodejs.org) 18 or newer.
+There's nothing to install. You need Python 3 to serve the page, and Node.js 20 or newer for the tests.
 
 ```bash
 git clone https://github.com/Anasarfeen123/collego.git
 cd collego
-npm install
-npm run dev
+npm start        # then open http://localhost:8000
+npm test
 ```
 
-It's plain HTML, CSS and JavaScript, with Vite as the development server.
+## Update it for a new year
+
+1. Download the new cutoffs: `python3 tools/fetch_josaa.py new.csv 2027 last`. Change `CURRENT` at the top of that script to the year JoSAA is running now.
+2. Compress the file into `data/`, using the same naming as the others.
+3. Change the years at the top of `tools/build_data.py`, run it, then update the years in the page's text.
+4. Check the home-state rules against JoSAA's new business rules.
 
 ## How it's organised
 
-| File | What it does |
+| Path | What it holds |
 |---|---|
-| `index.html` | All the pages and panels |
-| `index.css` | Themes, layout and animation |
-| `app.js` | Sample data and everything interactive |
-| [`COLLEGO_DESIGN_SYSTEM.md`](COLLEGO_DESIGN_SYSTEM.md) | Colours, type and component rules |
-| [`collego_landing_page_design.md`](collego_landing_page_design.md) | The thinking behind the landing page |
+| `public/` | The website |
+| `public/engine.js` | Who can take which seat, and the chances |
+| `data/` | The original JoSAA tables and VIT reports |
+| `tools/` | Scripts that download and prepare the data |
+| `prototype/` | The first design of Collego, which used made-up data |
 
-## What it would need to become real
+## Credits
 
-- Past JoSAA and CSAB cutoffs in place of the sample colleges
-- A server and accounts for the forums
-- A real model behind the AI counsellor
+Made by Anas Arfeen and Daksh Sablok. The VIT reports come from their earlier project, [VIT Counselling Predictor](https://github.com/Anasarfeen123/vit-counselling-recommendor).
+
+Collego isn't run by JoSAA or VIT. Always check the official sites before you decide.
+
+The code is under the [MIT licence](LICENSE). The typeface is Bricolage Grotesque, under the SIL Open Font License.
