@@ -38,7 +38,7 @@ main { padding-block: 1.4rem 3rem; min-height: 60vh; }
 .kinds button { display: inline-flex; gap: .5rem; align-items: center; background: #fff; border: 2px solid var(--rule); border-radius: 99px; min-height: 46px; padding: .2rem 1rem; font-weight: 600; color: var(--ink-2); }
 .kinds button[aria-pressed=true] { border-color: var(--ink); color: var(--ink); } .kinds button[aria-pressed=false] .shape { opacity: .3; }
 .field { display: flex; gap: .5rem; align-items: center; font-weight: 600; }
-#find { flex: 1 1 14rem; max-width: 24rem; border: 2px solid var(--ink); border-radius: 10px; min-height: 46px; padding: .2rem .9rem; background: #fff; } #find::placeholder { color: var(--ink-2); opacity: 1; }
+.tools input { flex: 1 1 14rem; max-width: 24rem; border: 2px solid var(--ink); border-radius: 10px; min-height: 46px; padding: .2rem .9rem; background: #fff; } .tools input::placeholder { color: var(--ink-2); opacity: 1; }
 .example { margin-top: 1rem; font-size: 1.1rem; max-width: 75ch; }
 
 .shape { width: 18px; height: 18px; flex: none; display: inline-block; }
@@ -76,6 +76,7 @@ main { padding-block: 1.4rem 3rem; min-height: 60vh; }
 #vitresults { --line: 45%; --figures: 15rem; } #vitresults .item .plot { min-height: 62px; }
 
 /* My list */
+.exam:not(:first-child) { margin-top: 3rem; } .exam { margin-bottom: .8rem; }
 .verdict { background: var(--ink); color: #fff; border-radius: 20px; padding: 1.4rem 1.6rem; max-width: 56rem; font-size: 1.15rem; } .verdict strong { display: block; font-size: clamp(1.5rem, 3.4vw, 2.3rem); line-height: 1.1; color: var(--lime); font-weight: 800; letter-spacing: -.02em; margin-block: .2rem; }
 .advice { margin-top: 1rem; max-width: 56rem; border-left: 6px solid var(--iit); padding-left: 1rem; }
 .choices { margin-top: 1.2rem; max-width: 56rem; }
@@ -96,9 +97,9 @@ footer { background: var(--ink); color: #fff; padding-block: 2.2rem; display: gr
   .bandhead > :first-child { padding-top: 1.8rem; } .more, .all { margin-left: 0; padding-left: 0; } .all { padding-inline: 1.2rem; }
 }
 @media (max-width: 560px) {
-  .bar { flex-wrap: wrap; } nav { width: 100%; justify-content: space-between; } nav button { flex: 1; padding-inline: .5rem; }
+  .bar { flex-wrap: wrap; } nav { width: 100%; justify-content: space-between; } nav button { flex: 1 0 auto; padding-inline: .7rem; }
   .ranks label { flex: 1 1 9rem; } .ranks input { width: 100%; font-size: 1.5rem; } .about > label:not(.tick) { flex: 1 1 9rem; min-width: 0; } .about select { width: 100%; } .about .tick { flex: 1 1 100%; min-height: 40px; }
-  .field { flex: 1 1 100%; } .field select { flex: 1; min-width: 0; } #find { max-width: none; flex-basis: 100%; } .kinds button { padding-inline: .75rem; }
+  .field { flex: 1 1 100%; } .field select { flex: 1; min-width: 0; } .tools input { max-width: none; flex-basis: 100%; } .kinds button { padding-inline: .75rem; }
   .choices li { grid-template-columns: 1.7rem 22px minmax(0, 1fr) auto; } .choices .moves { grid-column: 3 / -1; }
 }
 @media (prefers-reduced-motion: no-preference) { .now, .past, .trail, .report { transition: left .45s cubic-bezier(.2, .8, .2, 1), width .45s cubic-bezier(.2, .8, .2, 1); } }

@@ -9,10 +9,9 @@ export const CHANCES = [
 ];
 const size = (closing) => (closing < 100 ? 0 : closing < 1000 ? 1 : closing < 10000 ? 2 : 3);
 
-/** The share of past seats like this one that closed at or after your rank, judging by how far closing ranks moved in a year. */
-export function chance(rank, closing, open, moves) {
-  const spread = moves[`${open ? 'open' : 'reserved'}${size(closing)}`];
-  const need = rank / closing;
+/** The share of past seats like this one that would have closed at or after your rank, judging by how far closing ranks moved in a year. */
+export const chance = (rank, closing, open, moves) => stayed(moves[`${open ? 'open' : 'reserved'}${size(closing)}`], rank / closing);
+function stayed(spread, need) {
   if (need <= spread[0]) return 1;
   if (need > spread.at(-1)) return 0;
   const i = spread.findIndex((v) => v >= need);
@@ -49,13 +48,34 @@ export function options(data, you) {
     if (!rank) continue;
     if (!eligible(quota, place[2], you.state, data.fixed, SPLIT[place[0]])) continue;
     const pool = { seat, quota, female: !!row[FEMALE], rank, closing: [row[BEFORE], row[LAST], row[THIS]], first: row[FIRST], p: chance(rank, row[THIS], group === 'OPEN', data.moves), ratio: row[THIS] / rank };
-    const key = `${i}-${c}`;
+    const key = `${place[0]}|${data.courses[c][0]}|${data.courses[c][1]}`;
     if (!found.has(key)) found.set(key, { key, institute: place[0], kind: place[1], course: data.courses[c][0], degree: data.courses[c][1], field: data.courses[c][2], pools: [] });
     found.get(key).pools.push(pool);
   }
-  const list = [...found.values()];
+  return rate([...found.values()]);
+}
+function rate(list) {
   for (const o of list) { o.pools.sort((a, b) => b.ratio - a.ratio); o.p = Math.max(...o.pools.map((x) => x.p)); o.best = o.pools.find((x) => x.p === o.p); o.ratio = o.best.ratio; o.band = band(o.p); }
   return list.sort((a, b) => a.ratio - b.ratio);
+}
+
+const NEET_KINDS = ['nit', 'iit', 'other'], NEET_QUOTAS = ['AIQ', 'Open', 'Deemed'];
+const neetSize = (closing) => (closing < 1000 ? 0 : closing < 30000 ? 1 : closing < 200000 ? 2 : 3);
+/** NEET all India counselling. Everyone has one rank here, whatever their category. you: { rank, category, pwd } */
+export function neetOptions(data, you) {
+  const found = new Map();
+  if (!you.rank) return [];
+  for (const [i, c, q, s, now, last, before, first] of data.rows) {
+    const seat = data.categories[s], group = seat.replace(' PwD', '');
+    if (seat.endsWith('PwD') && !you.pwd) continue;
+    if (group !== 'Open' && group !== you.category.replace('-NCL', '')) continue;
+    const type = `${q === 2 ? 'deemed' : s === 0 ? 'open' : s < 5 ? 'reserved' : 'pwd'}${neetSize(now)}`;
+    const pool = { seat: seat === 'Open' ? 'OPEN' : seat.replace(' PwD', ' (PwD)'), quota: NEET_QUOTAS[q], female: false, rank: you.rank, closing: [before, last, now], first, p: Math.min(...data.moves.map((m) => stayed(m[type], you.rank / now))), ratio: now / you.rank };
+    const institute = data.colleges[i], course = data.courses[c], key = `${institute}|${course}|${q === 2 ? 'Private' : ''}`;
+    if (!found.has(key)) found.set(key, { key, institute, kind: NEET_KINDS[q], course, degree: q === 2 ? 'private seat' : 'government seat', field: course, pools: [] });
+    found.get(key).pools.push(pool);
+  }
+  return rate([...found.values()]);
 }
 
 /** The first choice on a list that a rank would have won, going by the last round's closing ranks. */

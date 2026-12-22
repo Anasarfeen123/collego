@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { band, chance, eligible, options, vitOptions, wouldGet } from '../public/engine.js';
+import { band, chance, eligible, neetOptions, options, vitOptions, wouldGet } from '../public/engine.js';
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../public/data/${f}.json`, import.meta.url)));
-const data = read('josaa'), vit = read('vit');
+const data = read('josaa'), vit = read('vit'), neet = read('neet');
 const none = { crl: 0, category: 0, pwd: 0 };
 const you = (o) => ({ main: none, advanced: none, category: 'GEN', pwd: false, female: false, state: '', ...o });
 const pick = (list, institute, course) => list.find((o) => o.institute === institute && o.course === course);
@@ -71,3 +71,24 @@ test('VIT: every claim is backed by a report', () => {
 });
 test('VIT: Cyber Security is not counted as core Computer Science', () => assert.ok(vit.some(([c, b]) => c === 'Vellore' && b === 'CSE (Cyber Security)')));
 test('no two institutes share a short name', () => assert.equal(new Set(data.institutes.map((i) => i[0])).size, data.institutes.length));
+
+const seat = (list, institute, course = 'MBBS') => list.find((o) => o.institute.startsWith(institute) && o.course === course);
+test('NEET: closing ranks match MCC\'s own lists', () => {
+  // Traced by hand in the 2026 PDFs: the last open seat at each went to these ranks, and rank 870 at Rishikesh was an OBC seat.
+  const list = neetOptions(neet, { rank: 100, category: 'GEN', pwd: false });
+  for (const [name, rank] of [['AIIMS, Rishikesh', 565], ['AIIMS, Bhubaneswar', 726], ['B J Medical College, Ahmedabad', 2601]]) assert.equal(seat(list, name).pools[0].closing[2], rank, name);
+});
+test('NEET: each category sees open seats and its own, and PwD needs the box ticked', () => {
+  const kinds = (category, pwd) => new Set(neetOptions(neet, { rank: 50000, category, pwd }).flatMap((o) => o.pools.map((p) => p.seat)));
+  assert.deepEqual(kinds('GEN', false), new Set(['OPEN']));
+  assert.deepEqual(kinds('OBC-NCL', false), new Set(['OPEN', 'OBC']));
+  assert.deepEqual(kinds('SC', true), new Set(['OPEN', 'SC', 'Open (PwD)', 'SC (PwD)']));
+});
+test('NEET: the chance is the lower of the last two years', () => {
+  for (const o of neetOptions(neet, { rank: 20000, category: 'GEN', pwd: false })) {
+    const same = neet.moves.map((m) => neetOptions({ ...neet, moves: [m] }, { rank: 20000, category: 'GEN', pwd: false }).find((x) => x.key === o.key).pools[0].p);
+    assert.ok(o.pools[0].p <= Math.min(...same) + 1e-9); break;
+  }
+  assert.deepEqual(neetOptions(neet, { rank: 0, category: 'GEN', pwd: false }), []);
+});
+test('NEET: no two colleges share a name', () => assert.deepEqual(neet.colleges.filter((c, i) => neet.colleges.indexOf(c) !== i), []));

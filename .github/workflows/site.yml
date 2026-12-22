@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 22
       - run: npm test
-      - name: The built data matches its sources
+      - name: The JEE and VIT data matches its sources
         run: python3 tools/build_data.py && git diff --exit-code public/data
   publish:
     needs: test
