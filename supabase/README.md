@@ -11,8 +11,8 @@ Off until you do this once. It takes a Supabase project, a Google sign-in key an
    npx supabase db push
    ```
 2. **Google:** in [Google Cloud](https://console.cloud.google.com/auth/clients), make a *Web application* OAuth client. Its redirect address is `https://YOUR_PROJECT.supabase.co/auth/v1/callback`. Put the client ID and secret into Supabase under Authentication, Sign In / Providers, Google. **Turn every other provider off**, email and anonymous included.
-3. **Where people come back to:** in Supabase under Authentication, URL Configuration, set the site URL and the redirect URL to `https://anasarfeen123.github.io/collego/`.
-4. **Turnstile:** in [Cloudflare](https://dash.cloudflare.com/?to=/:account/turnstile), add a widget for `anasarfeen123.github.io`.
+3. **Where people come back to:** in Supabase under Authentication, URL Configuration, set the site URL to `https://anasarfeen123.github.io/collego/` and add the redirect URL `https://anasarfeen123.github.io/collego/**`, so people come back to the exam page they were on.
+4. **Turnstile:** only needed for adding results. Without it, signing in still works. In [Cloudflare](https://dash.cloudflare.com/?to=/:account/turnstile), add a widget for `anasarfeen123.github.io`.
 5. **Secrets and function:**
    ```bash
    npx supabase secrets set TURNSTILE_SECRET=... NETWORK_SECRET=$(openssl rand -hex 32) ALLOWED_ORIGINS=https://anasarfeen123.github.io

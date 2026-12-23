@@ -217,3 +217,17 @@ test('every photo is on disk and says who took it', () => {
   for (const list of Object.values(colleges)) for (const [name, c] of Object.entries(list)) if (c.photo) { assert.ok(c.by && c.license && c.page, name); assert.ok(existsSync(new URL(`../public/photos/${c.photo}.webp`, import.meta.url)), name); }
 });
 test('every JEE college has a state', () => { for (const [n] of data.institutes) assert.ok(colleges.jee[n]?.place, n); });
+
+test('COMEDK: one rank for everyone, and region seats only when asked for', async () => {
+  const { comedkOptions, seatsAt } = await import('../public/engine.js'), data = read('comedk'), plain = comedkOptions(data, { rank: 9000 }), more = comedkOptions(data, { rank: 9000, kkr: true });
+  assert.ok(plain.length > 500); assert.ok(plain.every((o) => o.pools.every((p) => p.seat === 'OPEN'))); assert.ok(more.some((o) => o.pools.some((p) => p.seat !== 'OPEN'))); assert.deepEqual(comedkOptions(data, { rank: 0 }), []);
+  const rv = data.colleges.find(([n]) => n.startsWith('R V College'))[0], cse = seatsAt('comedk', data, rv, 'GM').find((s) => s.course === 'Computer Science and Engineering'); assert.equal(cse.closing[2], 510); assert.ok(plain.some((o) => o.key.startsWith(rv)));
+});
+test('MHT CET: seats follow category, home university, women-only and fee waiver choices', async () => {
+  const { mhtOptions, mhtRank } = await import('../public/engine.js'), data = read('mht'), you = { rank: 15000, category: 'OPEN', home: -1 }, seats = (more) => mhtOptions(data, { ...you, ...more }).flatMap((o) => o.pools.map((p) => ({ ...p, o })));
+  const base = seats({}); assert.ok(base.length > 1000); assert.ok(base.every((p) => p.seat === 'OPEN' && !p.female && p.quota !== 'HU'));
+  assert.ok(seats({ category: 'OBC' }).some((p) => p.seat === 'OBC')); assert.ok(!seats({ category: 'OBC' }).some((p) => p.seat === 'SC')); assert.ok(seats({ female: true }).some((p) => p.female)); assert.ok(seats({ tfws: true }).some((p) => p.seat === 'Tuition fee waiver'));
+  const pune = data.universities.indexOf('Savitribai Phule Pune University'), area = new Map(data.colleges.map((c) => [c[0], c[3]])); assert.ok(pune >= 0);
+  for (const p of seats({ home: pune })) if (p.quota !== 'SL') assert.equal(p.quota === 'HU', area.get(p.o.institute) === pune);
+  assert.equal(mhtRank(data.ladder, 99), 4347); assert.equal(mhtRank(data.ladder, 100), data.ladder[0][1]); assert.equal(mhtRank(data.ladder, 0), null); assert.ok(data.ladder.every(([p, r], i, l) => !i || (p < l[i - 1][0] && r > l[i - 1][1])));
+});

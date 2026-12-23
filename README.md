@@ -2,17 +2,17 @@
 
 # Collego
 
-Enter your JEE, NEET, KCET or VITEEE rank and see which colleges it could get you, using real closing ranks.
+Enter your JEE, NEET, KCET, COMEDK, MHT CET or VITEEE rank and see which colleges it could get you, using real closing ranks.
 
 [![Open Collego](https://img.shields.io/badge/Open%20Collego-a84b00?style=for-the-badge)](https://anasarfeen123.github.io/collego/)
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-59636e)](LICENSE)
 
-![Collego's front page. It asks what rank 15,000 can get you, above a line you drag past well-known colleges.](docs/screenshot.png)
+![Collego's front page, with a photo for each engineering and medical exam to choose from.](docs/screenshot.png)
 
 </div>
 
-Pick your exam and drag the line to your rank. Everything on the white side was still open at that rank in 2026.
+Choose Engineering or Medical, then your exam. Each exam has a page of its own that you can share, like [JEE Main](https://anasarfeen123.github.io/collego/jee-main/).
 
 ## What it does
 
@@ -20,6 +20,8 @@ Pick your exam and drag the line to your rank. Everything on the white side was 
 - **JEE Advanced:** covers the IITs and IISc, from your rank or your marks.
 - **NEET:** covers MBBS and BDS seats at 607 colleges in MCC's all India counselling, from your rank or your marks. State counselling isn't included.
 - **KCET:** covers engineering at 238 Karnataka colleges, with the rural and Kannada medium quotas. Kalyana Karnataka (371(J)) seats aren't included.
+- **COMEDK:** covers engineering at 147 Karnataka colleges, with the Kalyana Karnataka seats.
+- **MHT CET:** covers engineering at 387 Maharashtra colleges, by category, home university, women-only seats and tuition fee waiver. Seats for other states and for minorities aren't included.
 - **VITEEE:** shows your chance at all five fee categories for each branch and campus, with VIT's fees, going by what students reported in 2025.
 - **Marks to percentile:** turns JEE Main marks into a percentile and rank for any shift of 2025 or 2026, and shows how the same marks did in every other shift.
 - **Rank, percentile or marks:** start with whichever you have, on the front page or the exam's own page. JEE Main can add up your three subjects.
@@ -28,7 +30,6 @@ Pick your exam and drag the line to your rank. Everything on the white side was 
 - **Filters and sorting:** pick whole subjects or single courses, then narrow by state, type of college, NIRF rank or degree. Sort by how hard a seat is, NIRF rank, or how much easier it got since 2025.
 - **Colleges:** browse every college with its photos, a short introduction, facts, similar colleges, closing ranks and, for JEE, how each seat moved from round to round.
 - **My list:** put your choices in order, see which seat that list would have won in 2026, and compare up to four side by side.
-
 - **My ranks:** keep your rank for every exam in one place.
 - **College search:** find any college by name or city from the front page.
 
@@ -41,6 +42,8 @@ Your ranks and lists stay on your device. Once sign-in is set up, you can choose
 | JEE | [JoSAA's official closing ranks](https://josaa.admissions.nic.in/applicant/SeatAllotmentResult/CurrentORCR.aspx), last round of 2024, 2025 and 2026 | Official figures. The chances are our own estimate. |
 | NEET | [MCC's official allotment lists](https://mcc.nic.in/ug-medical-counselling/), rounds 1 to 3 of 2024, 2025 and 2026 | We worked out the closing ranks from the lists. The chances are rougher than JEE's. |
 | KCET | KEA's cutoff PDFs for rounds 1 to 3 of 2025 and 2026, and the [r/kcet community's database](https://github.com/r-kcet/kcet-cutoff-data) (MIT) for 2021 to 2024 | 2026 round 3 is the provisional list. We couldn't check 2021 to 2024 against KEA's own files. |
+| COMEDK | [COMEDK's](https://www.comedk.org/) closing rank PDFs for 2024, 2025 and 2026 | Official figures. Predicting 2026 from 2025, seats we'd call Safe stayed open 94% of the time. |
+| MHT CET | [The CET Cell's](https://cetcell.mahacet.org/) CAP cutoff PDFs for 2024, 2025 and 2026 | Official figures. The same test gave 98% for Safe. |
 | VIT | 202 ranks reported by students in 2025, and how full each fee category was after each counselling phase. Fees are from [VIT's fee page](https://vit.ac.in/admission/ug/fee-structure). | Nobody has checked the reports, and many branches have only one or two. VIT doesn't publish cutoffs. |
 
 ### College photos and facts
@@ -48,6 +51,12 @@ Your ranks and lists stay on your device. Once sign-in is set up, you can choose
 Photos, founding years, websites, locations and NIRF ranks come from Wikipedia. `data/college-pages.csv` says which article is about which college, and was checked by hand. Where no article clearly matched, the college has no photo. Only freely licensed photos are used. Their authors and licences are in `data/colleges.csv` and on each college's page, and the MIT licence doesn't cover them. NIRF's own site blocks automated downloads, so its ranks aren't checked against the original.
 
 `data/photo-picks.csv` lists extra photos from Wikimedia Commons, each picked after looking at it. To add one, put in the Wikipedia article's title and the Commons file name, then run `tools/fetch_extras.py` (it needs Pillow) and `tools/build_colleges.py`. Introductions are the first lines of each Wikipedia article, under CC BY-SA 4.0.
+
+Colleges without a photo show their logo if there is one. Logos belong to the colleges and are only there to identify them. `data/logo-skip.txt` and `data/photo-skip.txt` list files we looked at and left out.
+
+### Exam pages
+
+`tools/build_pages.py` makes each exam's page from `public/index.html`. Edit that file or the words in the script, never the pages themselves.
 
 ### Exam dates
 
@@ -65,7 +74,7 @@ NEET colleges' states are worked out from their names and addresses.
 
 To check the JEE Main method, we worked out the rank at the General cutoff for JEE Advanced and compared it with how many people made that list. It was 0.5% out in 2025 and 0.1% out in 2026.
 
-Papers change every year, so the same marks can get a very different rank. In NEET, 560 marks was about rank 8,000 in 2025 and 29,000 in 2026. That's why Collego shows both years. KEA and VIT don't publish marks for ranks, so there's no estimate for KCET or VITEEE.
+Papers change every year, so the same marks can get a very different rank. In NEET, 560 marks was about rank 8,000 in 2025 and 29,000 in 2026. That's why Collego shows both years. KEA, COMEDK and VIT don't publish marks for ranks. For those, Collego shows the range that other sites' estimates cover, and says so. They're in `data/marks-estimates.csv` with their sources. MHT CET percentiles use the percentile and merit number pairs printed in the 2026 cutoff lists.
 
 ### JEE Main marks to percentile
 

@@ -100,6 +100,50 @@ export function kcetOptions(data, you) {
   return rate(list);
 }
 
+const threeSizes = (closing) => (closing < 10000 ? 0 : closing < 40000 ? 1 : 2);
+/** COMEDK engineering. One rank for everyone. you: { rank, kkr } where kkr is the Kalyana Karnataka quota */
+export function comedkOptions(data, you) {
+  if (!you.rank) return [];
+  const list = [];
+  for (const [i, c, cells] of data.rows) {
+    const pools = cells.filter(([s]) => !s || you.kkr).map(([s, now, last, before, first]) => ({ seat: s ? 'Kalyana Karnataka' : 'OPEN', quota: 'AI', female: false, rank: you.rank, closing: [before, last, now], first, p: Math.min(...data.moves.map((m) => stayed(m[`all${threeSizes(now)}`], you.rank / now))), ratio: now / you.rank }));
+    if (!pools.length) continue;
+    const [institute, type, code] = data.colleges[i], [course, field] = data.courses[c];
+    list.push({ key: `${institute}|${course}|COMEDK code ${code}`, institute, kind: type, course, degree: `COMEDK code ${code}`, field, pools });
+  }
+  return rate(list);
+}
+
+const mhtSize = (closing) => (closing < 10000 ? 0 : closing < 40000 ? 1 : closing < 100000 ? 2 : 3);
+export const MHT_GROUPS = { OPEN: 'Open', OBC: 'OBC', SEBC: 'SEBC', EWS: 'EWS', SC: 'SC', ST: 'ST', VJ: 'VJ/DT', NT1: 'NT (B)', NT2: 'NT (C)', NT3: 'NT (D)' };
+/** Which seats at a college someone from this university's area can use: 0 is for its own area, 1 for everyone else's, 2 for the whole state. */
+const mhtScope = (scope, home, university) => scope === 2 || (home >= 0 && university === home ? scope === 0 : scope === 1);
+/** MHT CET engineering, for Maharashtra candidates. One state merit number for everyone. you: { rank, category, female, tfws, home: a university's index or -1 } */
+export function mhtOptions(data, you) {
+  if (!you.rank) return [];
+  const list = [];
+  for (const [i, c, extra, cells] of data.rows) {
+    const [institute, type, code, university] = data.colleges[i], pools = [];
+    for (const [s, now, last, before, first] of cells) {
+      const scope = s >> 5, name = data.types[s & 31], whole = name === 'EWS' || name === 'TFWS', group = whole ? name : name.slice(1), female = !whole && name[0] === 'L';
+      if (group === 'TFWS' ? !you.tfws : group !== 'OPEN' && group !== you.category) continue;
+      if ((female && !you.female) || !mhtScope(scope, you.home, university)) continue;
+      const seat = (group === 'OPEN' ? 'OPEN' : group === 'TFWS' ? 'Tuition fee waiver' : MHT_GROUPS[group]);
+      pools.push({ seat, quota: ['HU', 'OHU', 'SL'][scope], female, rank: you.rank, closing: [before, last, now], first, p: stayed(data.moves[`${group === 'OPEN' ? 'open' : 'res'}${mhtSize(now)}`], you.rank / now), ratio: now / you.rank });
+    }
+    if (!pools.length) continue;
+    const [course, field] = data.courses[c], degree = `CET code ${code}${extra ? `, choice ${extra}` : ''}`;
+    list.push({ key: `${institute}|${course}|${degree}`, institute, kind: type, course, degree, field, pools });
+  }
+  return rate(list);
+}
+/** Turns an MHT CET percentile into a state merit number, from the pairs printed in the 2026 cutoff lists. Null below where they start. */
+export function mhtRank(ladder, percentile) {
+  if (percentile >= ladder[0][0]) return ladder[0][1];
+  const i = ladder.findIndex(([p]) => p <= percentile); if (i < 1) return null;
+  const [[p1, r1], [p2, r2]] = [ladder[i - 1], ladder[i]]; return Math.round(r1 + (r2 - r1) * (p1 - percentile) / (p1 - p2));
+}
+
 /** The first choice on a list that a rank would have won, going by the last round's closing ranks. */
 export const wouldGet = (list) => list.findIndex((o) => o && o.pools.some((p) => p.closing[2] >= p.rank));
 
@@ -175,6 +219,20 @@ export function neetRank(points, marks) {
   return Math.round(r1 * (r2 / r1) ** ((m1 - marks) / (m1 - m2)));
 }
 
+/** KCET ranks go half by the KCET paper (180) and half by Class 12 physics, chemistry and maths (300). Gives a percentage. */
+export const kcetScore = (paper, board) => paper / 180 * 50 + board / 300 * 50;
+/** The range of ranks other sites' estimates give a score, in percent, or null if it's below where they all stop. */
+export function estimated(sources, score) {
+  if (sources.every((p) => score >= p[0][0])) return [1, sources.reduce((a, b) => (b[0][0] > a[0][0] ? b : a))[0][1]];
+  const inside = sources.filter((p) => score < p[0][0] && score >= p.at(-1)[0]).map((points) => {
+    const i = points.findIndex(([s]) => s <= score), [[s1, r1], [s2, r2]] = [points[i - 1], points[i]]; return Math.round(r1 * (r2 / r1) ** ((s1 - score) / (s1 - s2)));
+  });
+  if (!inside.length) return null;
+  // A table that has already stopped still says the rank is later than its last one.
+  // The edges move out by 15%, because these tables are coarse and nobody can check them.
+  return [Math.round(Math.min(...inside) * .85), Math.round(Math.max(...inside, ...sources.filter((p) => score < p.at(-1)[0]).map((p) => p.at(-1)[1])) * 1.15)];
+}
+
 /** The estimates of marks for a percentile are this many marks out, going by the two shifts NTA has given figures for. */
 export const SLACK = 5;
 /**
@@ -216,6 +274,8 @@ export function catalog(exam, data) {
     if (general && (!c.closing || closing[2] > c.closing[2])) c.closing = closing;
   };
   if (exam === 'neet') for (const [i, c, q, s, now, last, before] of data.rows) { const n = data.colleges[i], k = data.courses[c]; add(n, NEET_KINDS[q], k, q === 2 ? 'private seat' : 'government seat', k, `${n}|${k}|${q === 2 ? 'Private' : ''}`, [before, last, now], s === 0); }
+  else if (exam === 'comedk') for (const [i, c, cells] of data.rows) { const [n, type, code] = data.colleges[i], [k, field] = data.courses[c]; for (const [s, now, last, before] of cells) add(n, type, k, `COMEDK code ${code}`, field, `${n}|${k}|COMEDK code ${code}`, [before, last, now], s === 0); }
+  else if (exam === 'mht') for (const [i, c, extra, cells] of data.rows) { const [n, type, code] = data.colleges[i], [k, field] = data.courses[c], degree = `CET code ${code}${extra ? `, choice ${extra}` : ''}`; for (const [s, now, last, before] of cells) add(n, type, k, degree, field, `${n}|${k}|${degree}`, [before, last, now], data.types[s & 31] === 'GOPEN'); }
   else if (exam === 'kcet') for (const [i, c, cells] of data.rows) { const [n, type, code] = data.colleges[i], [k, field] = data.courses[c]; for (const [s, now, last, before] of cells) add(n, type, k, `KEA code ${code}`, field, `${n}|${k}|KEA code ${code}`, [before, last, now], data.categories[s] === 'GMG'); }
   else for (const row of data.rows) {
     const [n, kind] = data.institutes[row[0]], [k, degree, field] = data.courses[row[1]];
@@ -229,6 +289,8 @@ export function seatsAt(exam, data, name, group, female = false) {
   const list = [];
   if (exam === 'neet') { for (const [i, c, q, s, now, last, before, first] of data.rows) if (data.colleges[i] === name && data.categories[s] === group) list.push({ key: `${name}|${data.courses[c]}|${q === 2 ? 'Private' : ''}`, course: data.courses[c], field: data.courses[c], degree: q === 2 ? 'private seat' : 'government seat', quota: '', closing: [before, last, now], first }); }
   else if (exam === 'kcet') { for (const [i, c, cells] of data.rows) if (data.colleges[i][0] === name) for (const [s, now, last, before, first] of cells) if (data.categories[s] === group) list.push({ key: `${name}|${data.courses[c][0]}|KEA code ${data.colleges[i][2]}`, course: data.courses[c][0], field: data.courses[c][1], degree: `KEA code ${data.colleges[i][2]}`, quota: '', closing: [before, last, now], first }); }
+  else if (exam === 'comedk') { for (const [i, c, cells] of data.rows) if (data.colleges[i][0] === name) for (const [s, now, last, before, first] of cells) if (data.categories[s] === group) list.push({ key: `${name}|${data.courses[c][0]}|COMEDK code ${data.colleges[i][2]}`, course: data.courses[c][0], field: data.courses[c][1], degree: `COMEDK code ${data.colleges[i][2]}`, quota: '', closing: [before, last, now], first }); }
+  else if (exam === 'mht') { for (const [i, c, extra, cells] of data.rows) if (data.colleges[i][0] === name) for (const [s, now, last, before, first] of cells) { const type = data.types[s & 31], women = type[0] === 'L', degree = `CET code ${data.colleges[i][2]}${extra ? `, choice ${extra}` : ''}`; if ((type === group || type.slice(1) === group) && (!women || female)) list.push({ key: `${name}|${data.courses[c][0]}|${degree}`, course: data.courses[c][0], field: data.courses[c][1], degree, quota: ['HU', 'OHU', 'SL'][s >> 5], female: women, closing: [before, last, now], first }); } }
   else data.rows.forEach((row, at) => {
     const [i, c, q, s] = row;
     if (data.institutes[i][0] !== name || data.seats[s] !== group || (row[FEMALE] && !female)) return;
@@ -239,7 +301,9 @@ export function seatsAt(exam, data, name, group, female = false) {
 }
 
 /** The highest rank anyone could have, a little above how many people sit each exam. */
-export const MOST = { main: 2000000, advanced: 250000, neet: 3000000, kcet: 500000, vit: 500000 };
+/** The most marks each box can take. */
+export const FULL = { main: 300, advanced: 360, neet: 720, kcet: 180, board: 300, vit: 400, comedk: 180, mht: 200 };
+export const MOST = { main: 2000000, advanced: 250000, neet: 3000000, kcet: 500000, vit: 500000, comedk: 200000, mht: 500000 };
 /** What's in a rank box: a whole number, 0 if it's empty, NaN if it can't be right. */
 export function readRank(text, most) { const t = String(text).replace(/[,\s]/g, ''); if (!t) return 0; const n = /^\d+$/.test(t) ? +t : NaN; return n >= 1 && n <= most ? n : NaN; }
 /** What's in a marks or percentile box: a number, null if it's empty, NaN if it can't be right. */

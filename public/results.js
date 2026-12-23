@@ -2,10 +2,11 @@
 import { EXAMS, check } from './check.js';
 import { SUPABASE_KEY, SUPABASE_URL, TURNSTILE_KEY } from './config.js';
 
-const ready = !!(SUPABASE_URL && SUPABASE_KEY && TURNSTILE_KEY);
+const linked = !!(SUPABASE_URL && SUPABASE_KEY), ready = linked && !!TURNSTILE_KEY;
 /** On your own computer, without keys, the form still works but only saves in this browser. */
-export const preview = !ready && ['localhost', '127.0.0.1'].includes(location.hostname);
-export const on = ready || preview;
+export const preview = !linked && ['localhost', '127.0.0.1'].includes(location.hostname);
+/** Signing in needs Supabase. Adding a result also needs Cloudflare's check that you're a person. */
+export const accounts = linked || preview, on = ready || preview;
 
 const store = (name) => ({ get: () => { try { return JSON.parse(localStorage.getItem(name)); } catch { return null; } }, set: (v) => { try { if (v) localStorage.setItem(name, JSON.stringify(v)); else localStorage.removeItem(name); } catch { /* private browsing */ } } });
 const session = store('collego-google'), draft = store('collego-draft'), verifier = store('collego-verifier'), fake = store('collego-preview'), fakeRanks = store('collego-preview-ranks');
@@ -24,7 +25,7 @@ const keep = (d) => session.set({ access: d.access_token, refresh: d.refresh_tok
 /** Finishes a sign-in when Google sends someone back. Gives their half-filled form, 'failed', or null if this is an ordinary visit. */
 export async function finishSignIn() {
   const q = new URLSearchParams(location.search), code = q.get('code'), secret = verifier.get();
-  if (!ready || !secret || !(code || q.get('error'))) return null;
+  if (!linked || !secret || !(code || q.get('error'))) return null;
   verifier.set(null); history.replaceState(null, '', location.pathname + (draft.get()?.back || ''));
   if (!code) return 'failed';
   const r = await ask('/auth/v1/token?grant_type=pkce', { method: 'POST', body: JSON.stringify({ auth_code: code, code_verifier: secret }) }).catch(() => null);
@@ -87,7 +88,7 @@ export async function keepRanks(ranks) {
 const asked = {};
 /** What at least five students said, in bands. Empty when nobody has yet. */
 export function bands(exam, year, shift = '') {
-  if (!ready) return Promise.resolve([]);
+  if (!linked) return Promise.resolve([]);
   return asked[`${exam} ${year} ${shift}`] ??= ask('/rest/v1/rpc/student_bands', { method: 'POST', body: JSON.stringify({ p_exam: exam, p_year: +year, p_shift: shift }) }).then((r) => (r.ok ? r.json() : []), () => []);
 }
 export const bandAt = (list, kind, value) => list.find((b) => b.kind === kind && value >= +b.starts && value < +b.starts + +b.width + 1e-9);

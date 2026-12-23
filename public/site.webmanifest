@@ -1,7 +1,7 @@
 {
  "name": "Collego",
  "short_name": "Collego",
- "description": "See which colleges your JEE, NEET, KCET or VITEEE rank could reach.",
+ "description": "See which engineering and medical colleges your rank could reach.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

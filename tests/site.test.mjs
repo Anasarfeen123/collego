@@ -16,7 +16,7 @@ test('a marks or percentile box only takes what the exam can give', () => {
 });
 test('exam dates are real days in order, and each guide names an official site', () => {
   for (const [id, g] of Object.entries(GUIDES)) {
-    assert.match(g.site, /^https:\/\/[\w.]+\.(nic\.in|ac\.in|gov\.in)\//, id); assert.match(g.source[0], /^https:/);
+    assert.match(g.site, /^https:\/\/[\w.]+\.(nic\.in|ac\.in|gov\.in|comedk\.org|mahacet\.org)\//, id); assert.match(g.source[0], /^https:/);
     for (const [start, end] of g.dates) { for (const d of [start, end || start]) assert.equal(new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10), d); assert.ok((end || start) >= start); }
   }
   assert.ok(CHECKED <= today());
@@ -30,7 +30,17 @@ test('every icon and file the page asks for exists', () => {
   const ids = new Set([...file('icons.svg').matchAll(/id="([\w-]+)"/g)].map((m) => m[1]));
   for (const m of (file('index.html') + file('app.js')).matchAll(/icons\.svg#([\w-]+)|icon\('([\w-]+)'\)|, '([a-z]+)'\)[,)]/g)) { const name = m[1] || m[2]; if (name) assert.ok(ids.has(name), name); }
   for (const list of [/EXAM_ICONS = \{([^}]+)/, /FIELD_ICONS = \{([^}]+)/]) for (const m of file('app.js').match(list)[1].matchAll(/: '([a-z]+)'/g)) assert.ok(ids.has(m[1]), m[1]);
-  for (const f of file('sw.js').match(/addAll\(\[([^\]]+)/)[1].matchAll(/'([^']+)'/g)) assert.ok(f[1] === './' || has(f[1]), f[1]);
+  for (const f of file('sw.js').match(/addAll\(\[([^\]]+)/)[1].matchAll(/'([^']+)'/g)) assert.ok(f[1] === './' || has(f[1].endsWith('/') ? `${f[1]}index.html` : f[1]), f[1]);
   for (const i of JSON.parse(file('site.webmanifest')).icons) assert.ok(has(i.src), i.src);
   for (const m of file('index.html').matchAll(/(?:href|src)="([\w./-]+\.\w+)"/g)) assert.ok(has(m[1]), m[1]);
+});
+test('every exam has a page of its own, made from the front page, with working links', () => {
+  const slugs = Object.fromEntries([...file('app.js').match(/SLUGS = \{([^}]+)/)[1].matchAll(/(\w+): '([\w-]+)'/g)].map((m) => [m[1], m[2]])), titles = new Set(); assert.deepEqual(Object.keys(slugs).sort(), Object.keys(GUIDES).sort());
+  for (const [id, slug] of Object.entries(slugs)) {
+    const page = file(`${slug}/index.html`); assert.match(page, new RegExp(`<html lang="en" data-exam="${id}">`)); assert.match(page, new RegExp(`<section class="exam own" id="${id}">`)); assert.match(page, new RegExp(`rel="canonical" href="https://anasarfeen123.github.io/collego/${slug}/"`));
+    titles.add(page.match(/<title>(.*?)</)[1]); assert.ok(file('sitemap.xml').includes(`/${slug}/<`)); assert.ok(has(page.match(/og:image" content="[^"]*collego\/([^"]+)"/)[1]), slug);
+    for (const m of page.matchAll(/(?:href|src)="\.\.\/([\w./-]+)[#"]/g)) assert.ok(has(m[1].endsWith('/') ? `${m[1]}index.html` : m[1]), m[1]);
+    assert.ok(!/(?:href|src)="(?!https?:|#|\.\.\/|data:)/.test(page), `${slug} has a link that only works from the front page`);
+  }
+  assert.equal(titles.size, 7);
 });

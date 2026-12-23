@@ -1,0 +1,638 @@
+code,college,seat,course_code,course,rank
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",GM,AE,Aeronautical Engineering,65930
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,97132
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",KKR,AE,Aeronautical Engineering,97600
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",KKR,AI,Artificial Intelligence & Machine Learning,86498
+E003,"A.C.S. College of Engineering-Kambipura Mysore Road, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,80971
+E003,"A.C.S. College of Engineering-Kambipura Mysore Road, Bengaluru",GM,AS,Aerospace Engineering,90119
+E004,Adichunchanagiri Institute of Technology,GM,AI,Artificial Intelligence & Machine Learning,106484
+E005,"Akash Institute of Engineering and Technology- Devanahalli, Bengaluru Rural",GM,AD,Artificial Intelligence & Data Science,84613
+E007,"AMC Engineering College-Bannerghatta Rd, Bengaluru",GM,AE,Aeronautical Engineering,95021
+E007,"AMC Engineering College-Bannerghatta Rd, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,105341
+E012,"Atria Institute of Technology-Hebbal, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,91512
+E012,"Atria Institute of Technology-Hebbal, Bengaluru",KKR,AI,Artificial Intelligence & Machine Learning,106136
+E014,"Anuvartik Mirji Bharatesh Institute of Technology- Shindhollicross, Belagavi",GM,AI,Artificial Intelligence & Machine Learning,108895
+E015,"B.N.M. Institute of Technology-Banashankari, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,43182
+E015,"B.N.M. Institute of Technology-Banashankari, Bengaluru",KKR,AI,Artificial Intelligence & Machine Learning,57776
+E016,"KLE Technological University Formerly known as BVBCET- Vidyanagar, Hubballi",GM,AR,Automation & Robotics Engineering,97544
+E016,"KLE Technological University Formerly known as BVBCET- Vidyanagar, Hubballi",KKR,AR,Automation & Robotics Engineering,66578
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,22868
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",KKR,AI,Artificial Intelligence & Machine Learning,33260
+E021,"Bapuji Institute of Engineering and Technology-Shamanur Road, Davangere",GM,AI,Artificial Intelligence & Machine Learning,111412
+E021,"Bapuji Institute of Engineering and Technology-Shamanur Road, Davangere",KKR,AI,Artificial Intelligence & Machine Learning,78883
+E024,"Basaveshwar Engineering College-Vidya Nagar, Bagalkote",GM,AI,Artificial Intelligence & Machine Learning,101501
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",GM,AD,Artificial Intelligence & Data Science,5776
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,6670
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",KKR,AD,Artificial Intelligence & Data Science,17172
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",KKR,AI,Artificial Intelligence & Machine Learning,16435
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,26119
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",KKR,AI,Artificial Intelligence & Machine Learning,41835
+E032,"CMR Institute of Technology-Brookefield, Bengaluru",GM,AD,Artificial Intelligence & Data Science,36348
+E032,"CMR Institute of Technology-Brookefield, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,34791
+E032,"CMR Institute of Technology-Brookefield, Bengaluru",KKR,AD,Artificial Intelligence & Data Science,63963
+E032,"CMR Institute of Technology-Brookefield, Bengaluru",KKR,AI,Artificial Intelligence & Machine Learning,59185
+E033,"Cambridge Institute of Technology-K R Puram, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,103809
+E033,"Cambridge Institute of Technology-K R Puram, Bengaluru",KKR,AI,Artificial Intelligence & Machine Learning,96946
+E035,"Channabasaveshwara Institute of Technology- Gubbi, Tumakuru",GM,AD,Artificial Intelligence & Data Science,106098
+E037,"City Engineering College-Doddakalasandra, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,90335
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,AE,Aeronautical Engineering,34681
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,9622
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,AU,Automobile Engineering,63821
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",KKR,AE,Aeronautical Engineering,59439
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",KKR,AI,Artificial Intelligence & Machine Learning,19685
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,84409
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",KKR,AI,Artificial Intelligence & Machine Learning,57701
+E045,Dr H N National College of Engineering,GM,AD,Artificial Intelligence & Data Science,92178
+E048,"East West Institute of Technology-BEL Layout, Bengaluru",GM,AD,Artificial Intelligence & Data Science,58938
+E048,"East West Institute of Technology-BEL Layout, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,80438
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",GM,AD,Artificial Intelligence & Data Science,80024
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",GM,AE,Aeronautical Engineering,76592
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,99801
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",KKR,AD,Artificial Intelligence & Data Science,83910
+E051,"GM Institute of Technology-P B Road, Davangere",GM,AI,Artificial Intelligence & Machine Learning,107653
+E055,GSSS Institute of Engineering and Technology for Women,GM,AD,Artificial Intelligence & Data Science,74720
+E055,GSSS Institute of Engineering and Technology for Women,KKR,AD,Artificial Intelligence & Data Science,97455
+E056,"H.K.E.Societys P.D.A. College of Engineering-Aiwan E Shahi area, Kalaburgi",GM,AI,Artificial Intelligence & Machine Learning,82697
+E059,"Jawaharlal Nehru New College of Engineering JNNCE- Swalanga Road, Shivamogga",GM,AI,Artificial Intelligence & Machine Learning,92925
+E066,"KLE College of Engineering and Technology-Chikodi Dist., Belagavi",GM,AD,Artificial Intelligence & Data Science,67808
+E067,"K.S School of Engineering And Management-Off Kanakapura Road, Bengaluru",GM,AD,Artificial Intelligence & Data Science,100842
+E068,K.S. INSTITUTE OF TECHNOLOGY,GM,AI,Artificial Intelligence & Machine Learning,102605
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",GM,AE,Aeronautical Engineering,101565
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",GM,BDC,Bachelor of Design (Communication & Design),96497
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,AD,Artificial Intelligence & Data Science,3422
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,3244
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,AS,Aerospace Engineering,13510
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",KKR,AD,Artificial Intelligence & Data Science,14044
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",KKR,AI,Artificial Intelligence & Machine Learning,5102
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",KKR,AS,Aerospace Engineering,25650
+E080,"Mangalore Institute of Technology and Engineering- Moodbidri, Mangaluru",GM,AE,Aeronautical Engineering,47158
+E082,"Maharaja Institute of Technology-Thandavapura, Mysuru",GM,AD,Artificial Intelligence & Data Science,88161
+E083,"Mysuru Royal Institute of Technology-Palahallli, Mandya District",GM,AI,Artificial Intelligence & Machine Learning,94076
+E090,PES Institute of Technology and Management,GM,AI,Artificial Intelligence & Machine Learning,73263
+E095,"R V College of Engineering-Mysore Road, Bengaluru",GM,AS,Aerospace Engineering,5890
+E095,"R V College of Engineering-Mysore Road, Bengaluru",KKR,AS,Aerospace Engineering,24703
+E099,"Raja Rajeswari College of Engineering-Kumbalgodu, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,78511
+E101,"Rajiv Gandhi Institute of Technology-R T Nagar Post, Bengaluru",GM,BM,Bio-Medical Engineering,66371
+E107,"SJB Institute of Technology-Kengeri, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,103454
+E107,"SJB Institute of Technology-Kengeri, Bengaluru",KKR,AI,Artificial Intelligence & Machine Learning,110166
+E108,"SJC Institute of Technology-BB Road, Chikkaballapur",GM,AD,Artificial Intelligence & Data Science,93830
+E109,"S.E.A. College of Engineering and Technology-K R Puram, Bengaluru",GM,AD,Artificial Intelligence & Data Science,96811
+E110,"SSETs S.G. Balekundri Institute of Technology-Shivabasva Nagar, Belagavi",GM,AD,Artificial Intelligence & Data Science,87331
+E117,"SDM College of Engineering and Technology, Tulu Minority- Kalaghatagi, Dharwad",GM,AI,Artificial Intelligence & Machine Learning,75645
+E117,"SDM College of Engineering and Technology, Tulu Minority- Kalaghatagi, Dharwad",KKR,AI,Artificial Intelligence & Machine Learning,69916
+E121,"Sri Sairam College of Engineering-Anekal, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,95798
+E121,"Sri Sairam College of Engineering-Anekal, Bengaluru",KKR,AI,Artificial Intelligence & Machine Learning,110453
+E123,"Shri Madhwa Vadiraja Institute of Technology and Management-Bantakal, Udupi",GM,AD,Artificial Intelligence & Data Science,62552
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,41579
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",KKR,AI,Artificial Intelligence & Machine Learning,63803
+E132,"Sri Krishna Institute of Technology-Chikkabanavara, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,77870
+E141,"T. John Institute of Technology-Bannerghatta Road, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,83430
+E145,"Vemana Institute of Technology-Koramangala, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,85684
+E156,"Jyothy Institute of Technology-Tathguni, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,80103
+E164,"REVA University-Yelahanka, Bengaluru",GM,AD,Artificial Intelligence & Data Science,61900
+E164,"REVA University-Yelahanka, Bengaluru",KKR,AD,Artificial Intelligence & Data Science,84760
+E164,"REVA University-Yelahanka, Bengaluru",KKR,AG,Agricultural Engineering,86205
+E165,"Alliance University-Anekal, Bengaluru",GM,AS,Aerospace Engineering,81226
+E194,"Jain College of Engineering and Technology-Unkal, Hubballi",GM,AI,Artificial Intelligence & Machine Learning,108652
+E207,"BGS College of Engineering and Technology- Mahalaxmipuram, Bengaluru",GM,AD,Artificial Intelligence & Data Science,106934
+E207,"BGS College of Engineering and Technology- Mahalaxmipuram, Bengaluru",GM,AI,Artificial Intelligence & Machine Learning,93228
+E212,"Seshadripuram Institute of Technology - Kadakola Industrial Area, Mysuru",GM,AI,Artificial Intelligence & Machine Learning,104925
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",GM,BT,Bio- technology,82087
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),103486
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",KKR,CD,Computer Science & Engineering (Data Science),102464
+E004,Adichunchanagiri Institute of Technology,GM,CD,Computer Science & Engineering (Data Science),64466
+E005,"Akash Institute of Engineering and Technology- Devanahalli, Bengaluru Rural",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),84459
+E007,"AMC Engineering College-Bannerghatta Rd, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),77210
+E007,"AMC Engineering College-Bannerghatta Rd, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),110976
+E011,"APS College of Engineering-Kanakapura Road, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),56624
+E012,"Atria Institute of Technology-Hebbal, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),105457
+E016,"KLE Technological University Formerly known as BVBCET- Vidyanagar, Hubballi",GM,BT,Bio- technology,97734
+E016,"KLE Technological University Formerly known as BVBCET- Vidyanagar, Hubballi",GM,CA,Computer Science & Engineering (Artificial Intelligence),47299
+E016,"KLE Technological University Formerly known as BVBCET- Vidyanagar, Hubballi",KKR,BT,Bio- technology,68738
+E016,"KLE Technological University Formerly known as BVBCET- Vidyanagar, Hubballi",KKR,CA,Computer Science & Engineering (Artificial Intelligence),48608
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),18272
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",KKR,CD,Computer Science & Engineering (Data Science),32551
+E020,"Bangalore Technological Institute-Chikkanayakanahalli Dinne, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),37912
+E021,"Bapuji Institute of Engineering and Technology-Shamanur Road, Davangere",GM,BT,Bio- technology,50201
+E021,"Bapuji Institute of Engineering and Technology-Shamanur Road, Davangere",GM,CD,Computer Science & Engineering (Data Science),94910
+E026,"BLDEAs V.P. Dr.P.G.Halakatti College of Engineering and Technology-Ashram Road, Vijayapura",GM,CA,Computer Science & Engineering (Artificial Intelligence),103425
+E026,"BLDEAs V.P. Dr.P.G.Halakatti College of Engineering and Technology-Ashram Road, Vijayapura",GM,CD,Computer Science & Engineering (Data Science),108471
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",GM,BT,Bio- technology,39302
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",GM,CB,Computer Science & Business Systems,6650
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),5610
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",GM,CH,Chemical Engineering,44244
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",KKR,BT,Bio- technology,76894
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",KKR,CB,Computer Science & Business Systems,17793
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",KKR,CD,Computer Science & Engineering (Data Science),17078
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",KKR,CH,Chemical Engineering,106796
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",GM,CB,Computer Science & Business Systems,22972
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",KKR,CB,Computer Science & Business Systems,43905
+E032,"CMR Institute of Technology-Brookefield, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),29052
+E032,"CMR Institute of Technology-Brookefield, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),26892
+E032,"CMR Institute of Technology-Brookefield, Bengaluru",KKR,CD,Computer Science & Engineering (Data Science),69259
+E032,"CMR Institute of Technology-Brookefield, Bengaluru",KKR,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),50674
+E033,"Cambridge Institute of Technology-K R Puram, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),85816
+E033,"Cambridge Institute of Technology-K R Puram, Bengaluru",KKR,CD,Computer Science & Engineering (Data Science),76918
+E039,Dayananda Sagar Academy of Technology and Management,GM,CD,Computer Science & Engineering (Data Science),68225
+E039,Dayananda Sagar Academy of Technology and Management,GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),54107
+E039,Dayananda Sagar Academy of Technology and Management,KKR,CD,Computer Science & Engineering (Data Science),73575
+E039,Dayananda Sagar Academy of Technology and Management,KKR,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),69830
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,BT,Bio- technology,80468
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),8322
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,CG,Computer Science & Design,11125
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,CH,Chemical Engineering,53019
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",KKR,CD,Computer Science & Engineering (Data Science),19473
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",KKR,CG,Computer Science & Design,31502
+E041,"DON BOSCO Institute of Technology-Kumbalgodu, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),86990
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",GM,CB,Computer Science & Business Systems,59929
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),110247
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",KKR,CB,Computer Science & Business Systems,76839
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",KKR,CD,Computer Science & Engineering (Data Science),79646
+E046,East Point College of Engineering and Technology,GM,CD,Computer Science & Engineering (Data Science),98372
+E046,East Point College of Engineering and Technology,GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),99416
+E048,"East West Institute of Technology-BEL Layout, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),64384
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),94669
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",KKR,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),80161
+E053,Gopalan College of Engineering And Management,GM,CD,Computer Science & Engineering (Data Science),50257
+E053,Gopalan College of Engineering And Management,GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),110929
+E055,GSSS Institute of Engineering and Technology for Women,GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),56718
+E055,GSSS Institute of Engineering and Technology for Women,KKR,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),85204
+E059,"Jawaharlal Nehru New College of Engineering JNNCE- Swalanga Road, Shivamogga",GM,CD,Computer Science & Engineering (Data Science),104928
+E060,"JSS Academy of Technical Education-Kengeri Main Road, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),68273
+E060,"JSS Academy of Technical Education-Kengeri Main Road, Bengaluru",KKR,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),90991
+E061,JSS Science and Technology University-Mysuru,GM,BT,Bio- technology,109696
+E061,JSS Science and Technology University-Mysuru,GM,CB,Computer Science & Business Systems,26810
+E061,JSS Science and Technology University-Mysuru,GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),16101
+E061,JSS Science and Technology University-Mysuru,KKR,CB,Computer Science & Business Systems,30660
+E061,JSS Science and Technology University-Mysuru,KKR,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),24850
+E062,"Jain College of Engineering-T.S Nagar, Belagavi",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),96545
+E064,"Jain College of Engineering and Research-Udyambag, Belagavi",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),76775
+E065,"KLE Technological University, Belagavi Campus. Formerly known as KLE Dr. M.S. Sheshgiri College of Engineering and",GM,CA,Computer Science & Engineering (Artificial Intelligence),101670
+E065,"KLE Technological University, Belagavi Campus. Formerly known as KLE Dr. M.S. Sheshgiri College of Engineering and",GM,CH,Chemical Engineering,67577
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),43970
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",KKR,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),100293
+E074,"KLS Vishwanathrao Deshpande Institute of Technology- Dandeli Road, Haliyal",GM,CA,Computer Science & Engineering (Artificial Intelligence),111074
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,BT,Bio- technology,38302
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,CH,Chemical Engineering,40176
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),2098
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",KKR,BT,Bio- technology,93008
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",KKR,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),11499
+E078,"Maharaja Institute of Technology-Belawadi, Mandya",GM,CA,Computer Science & Engineering (Artificial Intelligence),101827
+E078,"Maharaja Institute of Technology-Belawadi, Mandya",GM,CB,Computer Science & Business Systems,109740
+E078,"Maharaja Institute of Technology-Belawadi, Mandya",GM,CD,Computer Science & Engineering (Data Science),106871
+E078,"Maharaja Institute of Technology-Belawadi, Mandya",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),98718
+E079,"Malnad College of Engineering-Rangoli Halla, Hassan",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),88213
+E082,"Maharaja Institute of Technology-Thandavapura, Mysuru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),86203
+E084,"Nagarjuna College of Engineering And Technology- Devanahalli, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),110636
+E085,"The National Institute of Engineering North Campus- Koorgalli, Mysuru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),25039
+E085,"The National Institute of Engineering North Campus- Koorgalli, Mysuru",KKR,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),29233
+E089,"P.E.S.College of Engineering, Mandya",GM,CD,Computer Science & Engineering (Data Science),70443
+E089,"P.E.S.College of Engineering, Mandya",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),33228
+E090,PES Institute of Technology and Management,GM,CD,Computer Science & Engineering (Data Science),73527
+E095,"R V College of Engineering-Mysore Road, Bengaluru",GM,BT,Bio- technology,18547
+E095,"R V College of Engineering-Mysore Road, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),890
+E095,"R V College of Engineering-Mysore Road, Bengaluru",GM,CH,Chemical Engineering,13038
+E095,"R V College of Engineering-Mysore Road, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),975
+E095,"R V College of Engineering-Mysore Road, Bengaluru",KKR,BT,Bio- technology,47177
+E095,"R V College of Engineering-Mysore Road, Bengaluru",KKR,CD,Computer Science & Engineering (Data Science),2557
+E095,"R V College of Engineering-Mysore Road, Bengaluru",KKR,CH,Chemical Engineering,76609
+E095,"R V College of Engineering-Mysore Road, Bengaluru",KKR,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),2388
+E099,"Raja Rajeswari College of Engineering-Kumbalgodu, Bengaluru",GM,CG,Computer Science & Design,107629
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),48497
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),46906
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",KKR,CD,Computer Science & Engineering (Data Science),64916
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",KKR,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),58192
+E107,"SJB Institute of Technology-Kengeri, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),111065
+E108,"SJC Institute of Technology-BB Road, Chikkaballapur",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),91872
+E112,"Sahyadri College of Engineering and Management-Adyar, Mangaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),83348
+E113,"Sai Vidya Institute of Technology-Rajan Kunte, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),110575
+E116,"Sapthagiri NPS University-Hesarghatta Main Road, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),62074
+E117,"SDM College of Engineering and Technology, Tulu Minority- Kalaghatagi, Dharwad",GM,CH,Chemical Engineering,84163
+E125,"Siddaganga Institute of Technology-B H Road, Tumakuru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),20772
+E125,"Siddaganga Institute of Technology-B H Road, Tumakuru",KKR,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),27910
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",GM,BT,Bio- technology,72665
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),37549
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",KKR,CD,Computer Science & Engineering (Data Science),65534
+E128,"Smt. Kamala and Sri Venkappa M. Agadi College of Engineering and Technology-Laxmeswar, Gadag",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),85586
+E137,"Sri Venkateshwara College of Engineering-KIAL Road, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),84255
+E145,"Vemana Institute of Technology-Koramangala, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),87855
+E147,Vidyavardhaka College of Engineering,GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),80591
+E147,Vidyavardhaka College of Engineering,KKR,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),95881
+E152,"ATME College of Engineering-Bannur Road, Mysuru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),86632
+E161,"Cambridge Institute of Technology North Campus- Kundana, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),78588
+E164,"REVA University-Yelahanka, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),42895
+E165,"Alliance University-Anekal, Bengaluru",GM,BT,Bio- technology,104073
+E171,"GITAM Deemed to be University-Dodaballapur taluk, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),53533
+E173,"Presidency University-Yelahanka, Bengaluru",GM,CBD,Computer Science & Technology (Big Data),73997
+E173,"Presidency University-Yelahanka, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),70513
+E173,"Presidency University-Yelahanka, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),69049
+E187,"CMR University-Bagalur-Chagalatti, Bengaluru",GM,CD,Computer Science & Engineering (Data Science),91982
+E187,"CMR University-Bagalur-Chagalatti, Bengaluru",GM,CE,Computer Engineering,79385
+E187,"CMR University-Bagalur-Chagalatti, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),69153
+E187,"CMR University-Bagalur-Chagalatti, Bengaluru",KKR,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),92917
+E198,"R V Institute of Technology and Management-J P Nagar, Bengaluru",GM,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),24673
+E198,"R V Institute of Technology and Management-J P Nagar, Bengaluru",KKR,CI,Computer Science & Engineering (Artificial Intelligence & Machine Learning),33761
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",GM,CS,Computer Science & Engineering,109781
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",KKR,CS,Computer Science & Engineering,95420
+E003,"A.C.S. College of Engineering-Kambipura Mysore Road, Bengaluru",GM,CS,Computer Science & Engineering,81816
+E004,Adichunchanagiri Institute of Technology,GM,CS,Computer Science & Engineering,96642
+E005,"Akash Institute of Engineering and Technology- Devanahalli, Bengaluru Rural",GM,CS,Computer Science & Engineering,64460
+E005,"Akash Institute of Engineering and Technology- Devanahalli, Bengaluru Rural",GM,CY,Computer Science & Engineering (Cyber Security),104762
+E006,"Alvas Institute of Engineering and Technology-Moodbidri, Mangaluru",GM,CS,Computer Science & Engineering,107287
+E007,"AMC Engineering College-Bannerghatta Rd, Bengaluru",GM,CS,Computer Science & Engineering,106002
+E007,"AMC Engineering College-Bannerghatta Rd, Bengaluru",GM,CV,Civil Engineering,62003
+E007,"AMC Engineering College-Bannerghatta Rd, Bengaluru",KKR,CS,Computer Science & Engineering,108388
+E009,"Angadi Institute of Technology and Management-Savagaon Road, Belagavi",GM,CS,Computer Science & Engineering,76135
+E012,"Atria Institute of Technology-Hebbal, Bengaluru",GM,CS,Computer Science & Engineering,99556
+E012,"Atria Institute of Technology-Hebbal, Bengaluru",KKR,CS,Computer Science & Engineering,89608
+E014,"Anuvartik Mirji Bharatesh Institute of Technology- Shindhollicross, Belagavi",GM,CS,Computer Science & Engineering,97950
+E015,"B.N.M. Institute of Technology-Banashankari, Bengaluru",GM,CS,Computer Science & Engineering,36964
+E015,"B.N.M. Institute of Technology-Banashankari, Bengaluru",KKR,CS,Computer Science & Engineering,52860
+E016,"KLE Technological University Formerly known as BVBCET- Vidyanagar, Hubballi",GM,CS,Computer Science & Engineering,41897
+E016,"KLE Technological University Formerly known as BVBCET- Vidyanagar, Hubballi",GM,CV,Civil Engineering,111127
+E016,"KLE Technological University Formerly known as BVBCET- Vidyanagar, Hubballi",KKR,CS,Computer Science & Engineering,41231
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",GM,CS,Computer Science & Engineering,16385
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",GM,CV,Civil Engineering,99127
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",KKR,CS,Computer Science & Engineering,28602
+E020,"Bangalore Technological Institute-Chikkanayakanahalli Dinne, Bengaluru",GM,CS,Computer Science & Engineering,53793
+E021,"Bapuji Institute of Engineering and Technology-Shamanur Road, Davangere",GM,CS,Computer Science & Engineering,111716
+E021,"Bapuji Institute of Engineering and Technology-Shamanur Road, Davangere",KKR,CS,Computer Science & Engineering,109579
+E024,"Basaveshwar Engineering College-Vidya Nagar, Bagalkote",GM,CS,Computer Science & Engineering,103197
+E024,"Basaveshwar Engineering College-Vidya Nagar, Bagalkote",KKR,CS,Computer Science & Engineering,83003
+E026,"BLDEAs V.P. Dr.P.G.Halakatti College of Engineering and Technology-Ashram Road, Vijayapura",GM,CS,Computer Science & Engineering,105699
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",GM,CS,Computer Science & Engineering,5312
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",GM,CV,Civil Engineering,47626
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",KKR,CS,Computer Science & Engineering,14570
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",KKR,CV,Civil Engineering,68362
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",GM,CS,Computer Science & Engineering,19940
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",GM,CV,Civil Engineering,98771
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",KKR,CS,Computer Science & Engineering,40297
+E032,"CMR Institute of Technology-Brookefield, Bengaluru",GM,CS,Computer Science & Engineering,26223
+E032,"CMR Institute of Technology-Brookefield, Bengaluru",KKR,CS,Computer Science & Engineering,45058
+E033,"Cambridge Institute of Technology-K R Puram, Bengaluru",GM,CS,Computer Science & Engineering,110484
+E033,"Cambridge Institute of Technology-K R Puram, Bengaluru",KKR,CS,Computer Science & Engineering,106519
+E035,"Channabasaveshwara Institute of Technology- Gubbi, Tumakuru",GM,CS,Computer Science & Engineering,77710
+E037,"City Engineering College-Doddakalasandra, Bengaluru",GM,CS,Computer Science & Engineering,99239
+E039,Dayananda Sagar Academy of Technology and Management,GM,CS,Computer Science & Engineering,58956
+E039,Dayananda Sagar Academy of Technology and Management,GM,CY,Computer Science & Engineering (Cyber Security),70639
+E039,Dayananda Sagar Academy of Technology and Management,KKR,CS,Computer Science & Engineering,65823
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,CS,Computer Science & Engineering,7819
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,CV,Civil Engineering,65128
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,CY,Computer Science & Engineering (Cyber Security),9105
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",KKR,CS,Computer Science & Engineering,18974
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",KKR,CY,Computer Science & Engineering (Cyber Security),21259
+E041,"DON BOSCO Institute of Technology-Kumbalgodu, Bengaluru",GM,CS,Computer Science & Engineering,78693
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",GM,CS,Computer Science & Engineering,82800
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",KKR,CS,Computer Science & Engineering,70948
+E045,Dr H N National College of Engineering,GM,CS,Computer Science & Engineering,77721
+E046,East Point College of Engineering and Technology,GM,CS,Computer Science & Engineering,87819
+E048,"East West Institute of Technology-BEL Layout, Bengaluru",GM,CS,Computer Science & Engineering,88757
+E049,"Garden City University-Old Madras Road, Bengaluru",GM,CN,Computer Science & Technology,79136
+E049,"Garden City University-Old Madras Road, Bengaluru",GM,CS,Computer Science & Engineering,71823
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",GM,CS,Computer Science & Engineering,110697
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",KKR,CS,Computer Science & Engineering,107333
+E051,"GM Institute of Technology-P B Road, Davangere",GM,CS,Computer Science & Engineering,106190
+E053,Gopalan College of Engineering And Management,GM,CS,Computer Science & Engineering,50971
+E055,GSSS Institute of Engineering and Technology for Women,GM,CS,Computer Science & Engineering,54607
+E055,GSSS Institute of Engineering and Technology for Women,KKR,CS,Computer Science & Engineering,92793
+E056,"H.K.E.Societys P.D.A. College of Engineering-Aiwan E Shahi area, Kalaburgi",GM,CS,Computer Science & Engineering,106601
+E056,"H.K.E.Societys P.D.A. College of Engineering-Aiwan E Shahi area, Kalaburgi",KKR,CS,Computer Science & Engineering,67538
+E058,Sri Jayachamarajendra College of Engineering constituent college of JSS Science and Technology University-,GM,CS,Computer Science & Engineering,7039
+E058,Sri Jayachamarajendra College of Engineering constituent college of JSS Science and Technology University-,KKR,CS,Computer Science & Engineering,13042
+E059,"Jawaharlal Nehru New College of Engineering JNNCE- Swalanga Road, Shivamogga",GM,CS,Computer Science & Engineering,101133
+E059,"Jawaharlal Nehru New College of Engineering JNNCE- Swalanga Road, Shivamogga",GM,CV,Civil Engineering,103564
+E059,"Jawaharlal Nehru New College of Engineering JNNCE- Swalanga Road, Shivamogga",KKR,CS,Computer Science & Engineering,93683
+E060,"JSS Academy of Technical Education-Kengeri Main Road, Bengaluru",GM,CS,Computer Science & Engineering,61454
+E060,"JSS Academy of Technical Education-Kengeri Main Road, Bengaluru",KKR,CS,Computer Science & Engineering,88206
+E061,JSS Science and Technology University-Mysuru,GM,CS,Computer Science & Engineering,15742
+E061,JSS Science and Technology University-Mysuru,GM,CV,Civil Engineering,81346
+E061,JSS Science and Technology University-Mysuru,KKR,CS,Computer Science & Engineering,22916
+E062,"Jain College of Engineering-T.S Nagar, Belagavi",GM,CS,Computer Science & Engineering,99303
+E064,"Jain College of Engineering and Research-Udyambag, Belagavi",GM,CS,Computer Science & Engineering,110996
+E065,"KLE Technological University, Belagavi Campus. Formerly known as KLE Dr. M.S. Sheshgiri College of Engineering and",GM,CS,Computer Science & Engineering,98364
+E066,"KLE College of Engineering and Technology-Chikodi Dist., Belagavi",GM,CS,Computer Science & Engineering,108707
+E067,"K.S School of Engineering And Management-Off Kanakapura Road, Bengaluru",GM,CS,Computer Science & Engineering,106267
+E068,K.S. INSTITUTE OF TECHNOLOGY,GM,CM,Computer & Communi-cation Engineering,102147
+E068,K.S. INSTITUTE OF TECHNOLOGY,GM,CS,Computer Science & Engineering,87857
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",GM,CS,Computer Science & Engineering,65197
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",GM,CV,Civil Engineering,68426
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",KKR,CS,Computer Science & Engineering,85330
+E074,"KLS Vishwanathrao Deshpande Institute of Technology- Dandeli Road, Haliyal",GM,CS,Computer Science & Engineering,110111
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,CS,Computer Science & Engineering,1667
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,CV,Civil Engineering,45412
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,CY,Computer Science & Engineering (Cyber Security),2845
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",KKR,CS,Computer Science & Engineering,6671
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",KKR,CV,Civil Engineering,83820
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",KKR,CY,Computer Science & Engineering (Cyber Security),16304
+E078,"Maharaja Institute of Technology-Belawadi, Mandya",GM,CS,Computer Science & Engineering,111099
+E078,"Maharaja Institute of Technology-Belawadi, Mandya",GM,CV,Civil Engineering,105541
+E079,"Malnad College of Engineering-Rangoli Halla, Hassan",GM,CS,Computer Science & Engineering,111070
+E080,"Mangalore Institute of Technology and Engineering- Moodbidri, Mangaluru",GM,CS,Computer Science & Engineering,109490
+E082,"Maharaja Institute of Technology-Thandavapura, Mysuru",GM,CS,Computer Science & Engineering,98578
+E084,"Nagarjuna College of Engineering And Technology- Devanahalli, Bengaluru",GM,CS,Computer Science & Engineering,110315
+E085,"The National Institute of Engineering North Campus- Koorgalli, Mysuru",GM,CS,Computer Science & Engineering,24347
+E085,"The National Institute of Engineering North Campus- Koorgalli, Mysuru",KKR,CS,Computer Science & Engineering,36455
+E088,"Navodaya Institute of Technology-Bijangera, Raichur",GM,CS,Computer Science & Engineering,76817
+E089,"P.E.S.College of Engineering, Mandya",GM,CS,Computer Science & Engineering,76458
+E095,"R V College of Engineering-Mysore Road, Bengaluru",GM,CS,Computer Science & Engineering,692
+E095,"R V College of Engineering-Mysore Road, Bengaluru",GM,CV,Civil Engineering,20599
+E095,"R V College of Engineering-Mysore Road, Bengaluru",GM,CY,Computer Science & Engineering (Cyber Security),1091
+E095,"R V College of Engineering-Mysore Road, Bengaluru",KKR,CS,Computer Science & Engineering,1133
+E095,"R V College of Engineering-Mysore Road, Bengaluru",KKR,CV,Civil Engineering,77467
+E095,"R V College of Engineering-Mysore Road, Bengaluru",KKR,CY,Computer Science & Engineering (Cyber Security),3368
+E099,"Raja Rajeswari College of Engineering-Kumbalgodu, Bengaluru",GM,CS,Computer Science & Engineering,86038
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",GM,CS,Computer Science & Engineering,42678
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",GM,CY,Computer Science & Engineering (Cyber Security),50778
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",KKR,CS,Computer Science & Engineering,52821
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",KKR,CY,Computer Science & Engineering (Cyber Security),69057
+E107,"SJB Institute of Technology-Kengeri, Bengaluru",GM,CS,Computer Science & Engineering,96234
+E107,"SJB Institute of Technology-Kengeri, Bengaluru",KKR,CS,Computer Science & Engineering,85620
+E108,"SJC Institute of Technology-BB Road, Chikkaballapur",GM,CS,Computer Science & Engineering,109667
+E110,"SSETs S.G. Balekundri Institute of Technology-Shivabasva Nagar, Belagavi",GM,CS,Computer Science & Engineering,100695
+E112,"Sahyadri College of Engineering and Management-Adyar, Mangaluru",GM,CS,Computer Science & Engineering,104962
+E113,"Sai Vidya Institute of Technology-Rajan Kunte, Bengaluru",GM,CS,Computer Science & Engineering,107167
+E116,"Sapthagiri NPS University-Hesarghatta Main Road, Bengaluru",GM,CS,Computer Science & Engineering,103645
+E117,"SDM College of Engineering and Technology, Tulu Minority- Kalaghatagi, Dharwad",GM,CS,Computer Science & Engineering,68774
+E117,"SDM College of Engineering and Technology, Tulu Minority- Kalaghatagi, Dharwad",KKR,CS,Computer Science & Engineering,56441
+E121,"Sri Sairam College of Engineering-Anekal, Bengaluru",GM,CS,Computer Science & Engineering,105651
+E125,"Siddaganga Institute of Technology-B H Road, Tumakuru",GM,CS,Computer Science & Engineering,19599
+E125,"Siddaganga Institute of Technology-B H Road, Tumakuru",KKR,CS,Computer Science & Engineering,32955
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",GM,CS,Computer Science & Engineering,36563
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",GM,CV,Civil Engineering,110094
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",KKR,CS,Computer Science & Engineering,59585
+E128,"Smt. Kamala and Sri Venkappa M. Agadi College of Engineering and Technology-Laxmeswar, Gadag",GM,CS,Computer Science & Engineering,91192
+E132,"Sri Krishna Institute of Technology-Chikkabanavara, Bengaluru",GM,CS,Computer Science & Engineering,85160
+E137,"Sri Venkateshwara College of Engineering-KIAL Road, Bengaluru",GM,CS,Computer Science & Engineering,109058
+E137,"Sri Venkateshwara College of Engineering-KIAL Road, Bengaluru",GM,CY,Computer Science & Engineering (Cyber Security),101019
+E141,"T. John Institute of Technology-Bannerghatta Road, Bengaluru",GM,CS,Computer Science & Engineering,106939
+E145,"Vemana Institute of Technology-Koramangala, Bengaluru",GM,CS,Computer Science & Engineering,105410
+E145,"Vemana Institute of Technology-Koramangala, Bengaluru",GM,CY,Computer Science & Engineering (Cyber Security),96196
+E147,Vidyavardhaka College of Engineering,GM,CS,Computer Science & Engineering,106778
+E147,Vidyavardhaka College of Engineering,GM,CV,Civil Engineering,110523
+E147,Vidyavardhaka College of Engineering,KKR,CS,Computer Science & Engineering,106835
+E152,"ATME College of Engineering-Bannur Road, Mysuru",GM,CS,Computer Science & Engineering,105603
+E156,"Jyothy Institute of Technology-Tathguni, Bengaluru",GM,CS,Computer Science & Engineering,109278
+E161,"Cambridge Institute of Technology North Campus- Kundana, Bengaluru",GM,CS,Computer Science & Engineering,77553
+E164,"REVA University-Yelahanka, Bengaluru",GM,CIT,Computer Science & Information Technology,71315
+E164,"REVA University-Yelahanka, Bengaluru",GM,CV,Civil Engineering,52607
+E164,"REVA University-Yelahanka, Bengaluru",KKR,CIT,Computer Science & Information Technology,110659
+E165,"Alliance University-Anekal, Bengaluru",GM,CO,Computer Science & Engineering (IOT),80186
+E165,"Alliance University-Anekal, Bengaluru",GM,CSB,Computer Science & Engineering (Block Chain),99531
+E165,"Alliance University-Anekal, Bengaluru",GM,CS,Computer Science & Engineering,103869
+E165,"Alliance University-Anekal, Bengaluru",GM,CSD,Computer Science & Technology (Devops),79698
+E165,"Alliance University-Anekal, Bengaluru",GM,CV,Civil Engineering,89912
+E165,"Alliance University-Anekal, Bengaluru",GM,CY,Computer Science & Engineering (Cyber Security),104802
+E165,"Alliance University-Anekal, Bengaluru",KKR,CSB,Computer Science & Engineering (Block Chain),63261
+E165,"Alliance University-Anekal, Bengaluru",KKR,CS,Computer Science & Engineering,58887
+E171,"GITAM Deemed to be University-Dodaballapur taluk, Bengaluru",GM,CS,Computer Science & Engineering,32484
+E171,"GITAM Deemed to be University-Dodaballapur taluk, Bengaluru",GM,CY,Computer Science & Engineering (Cyber Security),56380
+E171,"GITAM Deemed to be University-Dodaballapur taluk, Bengaluru",KKR,CS,Computer Science & Engineering,58837
+E173,"Presidency University-Yelahanka, Bengaluru",GM,CO,Computer Science & Engineering (IOT),107590
+E173,"Presidency University-Yelahanka, Bengaluru",GM,CSB,Computer Science & Engineering (Block Chain),81718
+E173,"Presidency University-Yelahanka, Bengaluru",GM,CS,Computer Science & Engineering,105662
+E173,"Presidency University-Yelahanka, Bengaluru",GM,CSD,Computer Science & Technology (Devops),86039
+E173,"Presidency University-Yelahanka, Bengaluru",GM,CY,Computer Science & Engineering (Cyber Security),69316
+E187,"CMR University-Bagalur-Chagalatti, Bengaluru",GM,CN,Computer Science & Technology,68213
+E187,"CMR University-Bagalur-Chagalatti, Bengaluru",GM,CS,Computer Science & Engineering,108898
+E187,"CMR University-Bagalur-Chagalatti, Bengaluru",KKR,CS,Computer Science & Engineering,100067
+E194,"Jain College of Engineering and Technology-Unkal, Hubballi",GM,CS,Computer Science & Engineering,91832
+E194,"Jain College of Engineering and Technology-Unkal, Hubballi",KKR,CS,Computer Science & Engineering,108783
+E197,"M.S. Ramaiah University of Applied Sciences-MSR Nagar, Bengaluru",GM,CV,Civil Engineering,72815
+E198,"R V Institute of Technology and Management-J P Nagar, Bengaluru",GM,CS,Computer Science & Engineering,21189
+E198,"R V Institute of Technology and Management-J P Nagar, Bengaluru",KKR,CS,Computer Science & Engineering,31537
+E203,"Amruta Institute of Engineering and Management Science- Bidadi,",GM,CS,Computer Science & Engineering,89035
+E205,"Vijaya Vittala Institution of Technology-Kothanur, Bengaluru",GM,CS,Computer Science & Engineering,89038
+E207,"BGS College of Engineering and Technology- Mahalaxmipuram, Bengaluru",GM,CS,Computer Science & Engineering,97348
+E207,"BGS College of Engineering and Technology- Mahalaxmipuram, Bengaluru",KKR,CS,Computer Science & Engineering,83726
+E211,"East West College of Engineering-Yelahanka, Bengaluru",GM,CS,Computer Science & Engineering,40862
+E212,"Seshadripuram Institute of Technology - Kadakola Industrial Area, Mysuru",GM,CS,Computer Science & Engineering,102501
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",GM,EC,Electronics & Communication Engineering,87722
+E007,"AMC Engineering College-Bannerghatta Rd, Bengaluru",GM,EC,Electronics & Communication Engineering,82721
+E007,"AMC Engineering College-Bannerghatta Rd, Bengaluru",GM,EE,Electrical & Electronics Engineering,79806
+E012,"Atria Institute of Technology-Hebbal, Bengaluru",GM,EC,Electronics & Communication Engineering,110946
+E015,"B.N.M. Institute of Technology-Banashankari, Bengaluru",GM,EC,Electronics & Communication Engineering,63350
+E015,"B.N.M. Institute of Technology-Banashankari, Bengaluru",GM,EE,Electrical & Electronics Engineering,91589
+E015,"B.N.M. Institute of Technology-Banashankari, Bengaluru",KKR,EC,Electronics & Communication Engineering,63087
+E016,"KLE Technological University Formerly known as BVBCET- Vidyanagar, Hubballi",GM,EC,Electronics & Communication Engineering,68078
+E016,"KLE Technological University Formerly known as BVBCET- Vidyanagar, Hubballi",GM,EE,Electrical & Electronics Engineering,110273
+E016,"KLE Technological University Formerly known as BVBCET- Vidyanagar, Hubballi",KKR,EC,Electronics & Communication Engineering,97034
+E016,"KLE Technological University Formerly known as BVBCET- Vidyanagar, Hubballi",KKR,EE,Electrical & Electronics Engineering,107292
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",GM,EC,Electronics & Communication Engineering,32446
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",GM,EE,Electrical & Electronics Engineering,50967
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",GM,EI,Electronics & Instrumentation Engineering,59325
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",GM,ET,Electronics & Telecommunicati on Engineering,49542
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",GM,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),24466
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",KKR,EC,Electronics & Communication Engineering,43337
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",KKR,ET,Electronics & Telecommunicati on Engineering,61358
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",KKR,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),33647
+E021,"Bapuji Institute of Engineering and Technology-Shamanur Road, Davangere",GM,EC,Electronics & Communication Engineering,101288
+E021,"Bapuji Institute of Engineering and Technology-Shamanur Road, Davangere",GM,EE,Electrical & Electronics Engineering,91353
+E024,"Basaveshwar Engineering College-Vidya Nagar, Bagalkote",GM,EC,Electronics & Communication Engineering,99134
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",GM,EC,Electronics & Communication Engineering,7904
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",GM,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),6143
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",KKR,EC,Electronics & Communication Engineering,19669
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",KKR,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),17185
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",GM,EC,Electronics & Communication Engineering,29885
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",GM,EE,Electrical & Electronics Engineering,45384
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",KKR,EC,Electronics & Communication Engineering,54977
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",KKR,EE,Electrical & Electronics Engineering,57136
+E032,"CMR Institute of Technology-Brookefield, Bengaluru",GM,EC,Electronics & Communication Engineering,63591
+E033,"Cambridge Institute of Technology-K R Puram, Bengaluru",GM,EC,Electronics & Communication Engineering,91125
+E033,"Cambridge Institute of Technology-K R Puram, Bengaluru",GM,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),93618
+E039,Dayananda Sagar Academy of Technology and Management,GM,EC,Electronics & Communication Engineering,108621
+E039,Dayananda Sagar Academy of Technology and Management,GM,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),84560
+E039,Dayananda Sagar Academy of Technology and Management,KKR,EC,Electronics & Communication Engineering,93584
+E039,Dayananda Sagar Academy of Technology and Management,KKR,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),74251
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,EC,Electronics & Communication Engineering,17582
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,EE,Electrical & Electronics Engineering,35492
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,ET,Electronics & Telecommunicati on Engineering,30129
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),10204
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",KKR,EC,Electronics & Communication Engineering,28677
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",KKR,EE,Electrical & Electronics Engineering,49381
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",KKR,ET,Electronics & Telecommunicati on Engineering,44678
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",KKR,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),25934
+E041,"DON BOSCO Institute of Technology-Kumbalgodu, Bengaluru",GM,EC,Electronics & Communication Engineering,81250
+E041,"DON BOSCO Institute of Technology-Kumbalgodu, Bengaluru",GM,EE,Electrical & Electronics Engineering,32466
+E041,"DON BOSCO Institute of Technology-Kumbalgodu, Bengaluru",GM,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),78827
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",GM,EC,Electronics & Communication Engineering,82392
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",GM,ECV,Electronics and Communication Engineering (VLSI Design & Technology),70725
+E046,East Point College of Engineering and Technology,GM,EC,Electronics & Communication Engineering,74935
+E046,East Point College of Engineering and Technology,GM,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),69574
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",GM,EC,Electronics & Communication Engineering,111800
+E055,GSSS Institute of Engineering and Technology for Women,GM,EC,Electronics & Communication Engineering,110904
+E059,"Jawaharlal Nehru New College of Engineering JNNCE- Swalanga Road, Shivamogga",GM,EC,Electronics & Communication Engineering,93811
+E060,"JSS Academy of Technical Education-Kengeri Main Road, Bengaluru",GM,EC,Electronics & Communication Engineering,101277
+E060,"JSS Academy of Technical Education-Kengeri Main Road, Bengaluru",GM,EI,Electronics & Instrumentation Engineering,68371
+E062,"Jain College of Engineering-T.S Nagar, Belagavi",GM,EC,Electronics & Communication Engineering,89690
+E064,"Jain College of Engineering and Research-Udyambag, Belagavi",GM,EC,Electronics & Communication Engineering,93964
+E065,"KLE Technological University, Belagavi Campus. Formerly known as KLE Dr. M.S. Sheshgiri College of Engineering and",GM,EC,Electronics & Communication Engineering,109669
+E068,K.S. INSTITUTE OF TECHNOLOGY,GM,EC,Electronics & Communication Engineering,91733
+E068,K.S. INSTITUTE OF TECHNOLOGY,GM,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),78493
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",GM,EC,Electronics & Communication Engineering,79437
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",GM,EE,Electrical & Electronics Engineering,90429
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",KKR,EC,Electronics & Communication Engineering,80116
+E074,"KLS Vishwanathrao Deshpande Institute of Technology- Dandeli Road, Haliyal",GM,EC,Electronics & Communication Engineering,108632
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,EC,Electronics & Communication Engineering,4402
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,EE,Electrical & Electronics Engineering,8320
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,EI,Electronics & Instrumentation Engineering,9737
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,ET,Electronics & Telecommunicati on Engineering,6753
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,IM,Industrial Engineering & Management,46626
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",KKR,EC,Electronics & Communication Engineering,17711
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",KKR,EE,Electrical & Electronics Engineering,30384
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",KKR,EI,Electronics & Instrumentation Engineering,33237
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",KKR,ET,Electronics & Telecommunicati on Engineering,23863
+E078,"Maharaja Institute of Technology-Belawadi, Mandya",GM,EC,Electronics & Communication Engineering,110498
+E078,"Maharaja Institute of Technology-Belawadi, Mandya",GM,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),98560
+E079,"Malnad College of Engineering-Rangoli Halla, Hassan",GM,EC,Electronics & Communication Engineering,37198
+E084,"Nagarjuna College of Engineering And Technology- Devanahalli, Bengaluru",GM,EC,Electronics & Communication Engineering,96890
+E089,"P.E.S.College of Engineering, Mandya",GM,ECV,Electronics and Communication Engineering (VLSI Design & Technology),71028
+E095,"R V College of Engineering-Mysore Road, Bengaluru",GM,EC,Electronics & Communication Engineering,1399
+E095,"R V College of Engineering-Mysore Road, Bengaluru",GM,EE,Electrical & Electronics Engineering,2424
+E095,"R V College of Engineering-Mysore Road, Bengaluru",GM,ET,Electronics & Telecommunicati on Engineering,1621
+E095,"R V College of Engineering-Mysore Road, Bengaluru",GM,IM,Industrial Engineering & Management,17533
+E095,"R V College of Engineering-Mysore Road, Bengaluru",KKR,EC,Electronics & Communication Engineering,3758
+E095,"R V College of Engineering-Mysore Road, Bengaluru",KKR,EE,Electrical & Electronics Engineering,11783
+E095,"R V College of Engineering-Mysore Road, Bengaluru",KKR,ET,Electronics & Telecommunicati on Engineering,4923
+E095,"R V College of Engineering-Mysore Road, Bengaluru",KKR,IM,Industrial Engineering & Management,49268
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",GM,EC,Electronics & Communication Engineering,68259
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",GM,EE,Electrical & Electronics Engineering,82622
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",KKR,EC,Electronics & Communication Engineering,80616
+E107,"SJB Institute of Technology-Kengeri, Bengaluru",GM,EC,Electronics & Communication Engineering,89447
+E110,"SSETs S.G. Balekundri Institute of Technology-Shivabasva Nagar, Belagavi",GM,EC,Electronics & Communication Engineering,86914
+E113,"Sai Vidya Institute of Technology-Rajan Kunte, Bengaluru",GM,EC,Electronics & Communication Engineering,106707
+E117,"SDM College of Engineering and Technology, Tulu Minority- Kalaghatagi, Dharwad",GM,EC,Electronics & Communication Engineering,88474
+E117,"SDM College of Engineering and Technology, Tulu Minority- Kalaghatagi, Dharwad",GM,EE,Electrical & Electronics Engineering,107627
+E117,"SDM College of Engineering and Technology, Tulu Minority- Kalaghatagi, Dharwad",KKR,EC,Electronics & Communication Engineering,85876
+E118,"SDM Institute of Technology, Tulu Minority-Ujjire, Dakshina Kannada",GM,EC,Electronics & Communication Engineering,97963
+E121,"Sri Sairam College of Engineering-Anekal, Bengaluru",GM,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),99579
+E125,"Siddaganga Institute of Technology-B H Road, Tumakuru",GM,EC,Electronics & Communication Engineering,35776
+E125,"Siddaganga Institute of Technology-B H Road, Tumakuru",KKR,EC,Electronics & Communication Engineering,47005
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",GM,EC,Electronics & Communication Engineering,74734
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",GM,EE,Electrical & Electronics Engineering,96996
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",GM,ET,Electronics & Telecommunicati on Engineering,54587
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",GM,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),43786
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",KKR,EC,Electronics & Communication Engineering,81180
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",KKR,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),89775
+E141,"T. John Institute of Technology-Bannerghatta Road, Bengaluru",GM,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),85908
+E142,"The National Institute of Engineering South Campus- Mananthavady Road, Mysuru",GM,EC,Electronics & Communication Engineering,30072
+E142,"The National Institute of Engineering South Campus- Mananthavady Road, Mysuru",GM,EE,Electrical & Electronics Engineering,31668
+E142,"The National Institute of Engineering South Campus- Mananthavady Road, Mysuru",KKR,EC,Electronics & Communication Engineering,39277
+E147,Vidyavardhaka College of Engineering,GM,EC,Electronics & Communication Engineering,109543
+E147,Vidyavardhaka College of Engineering,GM,EE,Electrical & Electronics Engineering,86250
+E147,Vidyavardhaka College of Engineering,KKR,EC,Electronics & Communication Engineering,88965
+E164,"REVA University-Yelahanka, Bengaluru",GM,EC,Electronics & Communication Engineering,100240
+E164,"REVA University-Yelahanka, Bengaluru",GM,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),85739
+E164,"REVA University-Yelahanka, Bengaluru",KKR,EC,Electronics & Communication Engineering,76983
+E164,"REVA University-Yelahanka, Bengaluru",KKR,IC,Computer Science & Engineering (IOT & Cyber Security Including Block Chain Technology),100736
+E165,"Alliance University-Anekal, Bengaluru",GM,EC,Electronics & Communication Engineering,88288
+E165,"Alliance University-Anekal, Bengaluru",GM,EE,Electrical & Electronics Engineering,61682
+E165,"Alliance University-Anekal, Bengaluru",GM,IDA,Information Technology (Data Analytics),55444
+E171,"GITAM Deemed to be University-Dodaballapur taluk, Bengaluru",GM,ECE,Electrical & Computer Engineering,99933
+E171,"GITAM Deemed to be University-Dodaballapur taluk, Bengaluru",KKR,EC,Electronics & Communication Engineering,99036
+E173,"Presidency University-Yelahanka, Bengaluru",GM,EC,Electronics & Communication Engineering,101410
+E173,"Presidency University-Yelahanka, Bengaluru",GM,EE,Electrical & Electronics Engineering,97479
+E173,"Presidency University-Yelahanka, Bengaluru",KKR,EC,Electronics & Communication Engineering,97035
+E187,"CMR University-Bagalur-Chagalatti, Bengaluru",GM,EC,Electronics & Communication Engineering,55825
+E194,"Jain College of Engineering and Technology-Unkal, Hubballi",GM,EC,Electronics & Communication Engineering,100382
+E198,"R V Institute of Technology and Management-J P Nagar, Bengaluru",GM,EC,Electronics & Communication Engineering,22166
+E198,"R V Institute of Technology and Management-J P Nagar, Bengaluru",KKR,EC,Electronics & Communication Engineering,45563
+E212,"Seshadripuram Institute of Technology - Kadakola Industrial Area, Mysuru",GM,EC,Electronics & Communication Engineering,105585
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",GM,IS,Information Science & Engineering,75128
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",GM,ME,Mechanical Engineering,55904
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",GM,RI,Robotics & Artificial Intelligence,68534
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",KKR,IS,Information Science & Engineering,85319
+E001,"Acharya Institute of Technology-Soladevanahalli, Bengaluru",KKR,ME,Mechanical Engineering,83862
+E004,Adichunchanagiri Institute of Technology,GM,IS,Information Science & Engineering,104380
+E005,"Akash Institute of Engineering and Technology- Devanahalli, Bengaluru Rural",GM,IS,Information Science & Engineering,30473
+E012,"Atria Institute of Technology-Hebbal, Bengaluru",GM,IS,Information Science & Engineering,94561
+E015,"B.N.M. Institute of Technology-Banashankari, Bengaluru",GM,IS,Information Science & Engineering,45911
+E015,"B.N.M. Institute of Technology-Banashankari, Bengaluru",GM,ME,Mechanical Engineering,61633
+E015,"B.N.M. Institute of Technology-Banashankari, Bengaluru",KKR,IS,Information Science & Engineering,59005
+E016,"KLE Technological University Formerly known as BVBCET- Vidyanagar, Hubballi",GM,ME,Mechanical Engineering,103984
+E016,"KLE Technological University Formerly known as BVBCET- Vidyanagar, Hubballi",GM,VLS,VLSI,73602
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",GM,IS,Information Science & Engineering,24965
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",GM,ME,Mechanical Engineering,89065
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",GM,RI,Robotics & Artificial Intelligence,30233
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",GM,VL,Electronics Engineering (VLSI Design & Technology),41382
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",KKR,IS,Information Science & Engineering,35811
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",KKR,RI,Robotics & Artificial Intelligence,58765
+E019,"Bangalore Institute of Technology-V V Puram, Bengaluru",KKR,VL,Electronics Engineering (VLSI Design & Technology),70401
+E020,"Bangalore Technological Institute-Chikkanayakanahalli Dinne, Bengaluru",GM,RI,Robotics & Artificial Intelligence,65090
+E021,"Bapuji Institute of Engineering and Technology-Shamanur Road, Davangere",GM,IS,Information Science & Engineering,106067
+E021,"Bapuji Institute of Engineering and Technology-Shamanur Road, Davangere",KKR,IS,Information Science & Engineering,102127
+E024,"Basaveshwar Engineering College-Vidya Nagar, Bagalkote",GM,IS,Information Science & Engineering,109052
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",GM,ME,Mechanical Engineering,21793
+E027,"BMS College of Engineering-Basavanagudi, Bengaluru",KKR,ME,Mechanical Engineering,73003
+E028,"BMS Institute of Technology and Management-Yelahanka, Bengaluru",GM,ME,Mechanical Engineering,68406
+E030,"Brindavan College of Engineering-Yelahanka, Bengaluru",GM,ME,Mechanical Engineering,32957
+E032,"CMR Institute of Technology-Brookefield, Bengaluru",GM,IS,Information Science & Engineering,39306
+E032,"CMR Institute of Technology-Brookefield, Bengaluru",KKR,IS,Information Science & Engineering,74304
+E036,"Chanakya University-Devanahalli, Bengaluru Rural",GM,VL,Electronics Engineering (VLSI Design & Technology),95562
+E037,"City Engineering College-Doddakalasandra, Bengaluru",GM,ME,Mechanical Engineering,87100
+E039,Dayananda Sagar Academy of Technology and Management,GM,IS,Information Science & Engineering,94407
+E039,Dayananda Sagar Academy of Technology and Management,KKR,IS,Information Science & Engineering,79199
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,IS,Information Science & Engineering,10627
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,MD,Medical Electronics Engineering,70191
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,ME,Mechanical Engineering,55934
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",GM,RI,Robotics & Artificial Intelligence,12335
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",KKR,IS,Information Science & Engineering,22788
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",KKR,ME,Mechanical Engineering,108484
+E040,"Dayananda Sagar College of Engineering-Kumaraswamy Layout, Bengaluru",KKR,RI,Robotics & Artificial Intelligence,32330
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",GM,IS,Information Science & Engineering,109945
+E042,"Dr. Ambedkar Institute of Technology-Malathahalli, Bengaluru",KKR,IS,Information Science & Engineering,102626
+E046,East Point College of Engineering and Technology,GM,IS,Information Science & Engineering,108885
+E048,"East West Institute of Technology-BEL Layout, Bengaluru",GM,ME,Mechanical Engineering,104180
+E049,"Garden City University-Old Madras Road, Bengaluru",GM,IS,Information Science & Engineering,81367
+E049,"Garden City University-Old Madras Road, Bengaluru",GM,ROB,Robotics,73658
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",GM,IS,Information Science & Engineering,93051
+E050,"Global Academy of Technology-Rajarajeshwari Nagar, Bengaluru",KKR,IS,Information Science & Engineering,102628
+E055,GSSS Institute of Engineering and Technology for Women,GM,IS,Information Science & Engineering,88717
+E055,GSSS Institute of Engineering and Technology for Women,KKR,IS,Information Science & Engineering,94706
+E059,"Jawaharlal Nehru New College of Engineering JNNCE- Swalanga Road, Shivamogga",GM,IS,Information Science & Engineering,108163
+E060,"JSS Academy of Technical Education-Kengeri Main Road, Bengaluru",GM,IS,Information Science & Engineering,107604
+E060,"JSS Academy of Technical Education-Kengeri Main Road, Bengaluru",GM,ME,Mechanical Engineering,49588
+E060,"JSS Academy of Technical Education-Kengeri Main Road, Bengaluru",GM,RA,Robotics & Automation,50204
+E060,"JSS Academy of Technical Education-Kengeri Main Road, Bengaluru",KKR,IS,Information Science & Engineering,93651
+E061,JSS Science and Technology University-Mysuru,GM,IS,Information Science & Engineering,26486
+E061,JSS Science and Technology University-Mysuru,GM,ME,Mechanical Engineering,93758
+E061,JSS Science and Technology University-Mysuru,KKR,IS,Information Science & Engineering,30991
+E073,"KLS Gogte Institute of Technology-Udyambag, Belagavi",GM,ME,Mechanical Engineering,85421
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,IS,Information Science & Engineering,3030
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,MD,Medical Electronics Engineering,50220
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",GM,ME,Mechanical Engineering,25278
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",KKR,IS,Information Science & Engineering,12096
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",KKR,MD,Medical Electronics Engineering,82849
+E077,"M.S. Ramaiah Institute of Technology-MSR Nagar, Bengaluru",KKR,ME,Mechanical Engineering,54256
+E078,"Maharaja Institute of Technology-Belawadi, Mandya",GM,IS,Information Science & Engineering,109852
+E089,"P.E.S.College of Engineering, Mandya",GM,IS,Information Science & Engineering,92865
+E089,"P.E.S.College of Engineering, Mandya",GM,RI,Robotics & Artificial Intelligence,49355
+E095,"R V College of Engineering-Mysore Road, Bengaluru",GM,ME,Mechanical Engineering,7032
+E095,"R V College of Engineering-Mysore Road, Bengaluru",KKR,ME,Mechanical Engineering,39827
+E099,"Raja Rajeswari College of Engineering-Kumbalgodu, Bengaluru",GM,IS,Information Science & Engineering,92310
+E104,"RNS Institute of Technology-R R Nagar Post, Bengaluru",GM,ME,Mechanical Engineering,89591
+E107,"SJB Institute of Technology-Kengeri, Bengaluru",GM,IS,Information Science & Engineering,94373
+E107,"SJB Institute of Technology-Kengeri, Bengaluru",KKR,IS,Information Science & Engineering,104865
+E112,"Sahyadri College of Engineering and Management-Adyar, Mangaluru",GM,IS,Information Science & Engineering,67187
+E112,"Sahyadri College of Engineering and Management-Adyar, Mangaluru",GM,RA,Robotics & Automation,55193
+E117,"SDM College of Engineering and Technology, Tulu Minority- Kalaghatagi, Dharwad",GM,IS,Information Science & Engineering,79990
+E117,"SDM College of Engineering and Technology, Tulu Minority- Kalaghatagi, Dharwad",GM,ME,Mechanical Engineering,106615
+E117,"SDM College of Engineering and Technology, Tulu Minority- Kalaghatagi, Dharwad",KKR,IS,Information Science & Engineering,60443
+E125,"Siddaganga Institute of Technology-B H Road, Tumakuru",GM,IS,Information Science & Engineering,27637
+E125,"Siddaganga Institute of Technology-B H Road, Tumakuru",KKR,IS,Information Science & Engineering,41547
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",GM,IS,Information Science & Engineering,53971
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",GM,ME,Mechanical Engineering,84225
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",GM,RI,Robotics & Artificial Intelligence,73039
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",GM,UE,Electronics & Computer Engineering,102189
+E126,"Sir M.Visvesvaraya Institute of Technology-Yelahanka, Bengaluru",KKR,IS,Information Science & Engineering,72787
+E137,"Sri Venkateshwara College of Engineering-KIAL Road, Bengaluru",GM,IS,Information Science & Engineering,85021
+E142,"The National Institute of Engineering South Campus- Mananthavady Road, Mysuru",GM,ME,Mechanical Engineering,65094
+E145,"Vemana Institute of Technology-Koramangala, Bengaluru",GM,IS,Information Science & Engineering,97398
+E147,Vidyavardhaka College of Engineering,GM,ME,Mechanical Engineering,87033
+E164,"REVA University-Yelahanka, Bengaluru",GM,IS,Information Science & Engineering,81333
+E165,"Alliance University-Anekal, Bengaluru",KKR,INT,Information Technology,94377
+E171,"GITAM Deemed to be University-Dodaballapur taluk, Bengaluru",GM,ME,Mechanical Engineering,95156
+E171,"GITAM Deemed to be University-Dodaballapur taluk, Bengaluru",GM,VL,Electronics Engineering (VLSI Design & Technology),55985
+E173,"Presidency University-Yelahanka, Bengaluru",GM,IS,Information Science & Engineering,70713
+E197,"M.S. Ramaiah University of Applied Sciences-MSR Nagar, Bengaluru",GM,IS,Information Science & Engineering,38695
+E197,"M.S. Ramaiah University of Applied Sciences-MSR Nagar, Bengaluru",KKR,IS,Information Science & Engineering,110168
+E207,"BGS College of Engineering and Technology- Mahalaxmipuram, Bengaluru",GM,IS,Information Science & Engineering,72898

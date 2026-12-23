@@ -62,6 +62,16 @@ for sources in shifts.values():
 shifts = {key: list(sources.values()) for key, sources in sorted(shifts.items())}
 assert len(shifts) == 38, 'there were 19 shifts in each of 2025 and 2026'
 
+# KEA, VIT and COMEDK publish no marks at all, so these are other sites' estimates: the score (a percentage for KCET and VITEEE, marks for COMEDK and MHT CET), and the last rank it might get.
+# MindzSpark gives percentiles for MHT CET, so those rows hold the merit number the 2026 cutoff lists print beside that percentile.
+estimates = {'kcet': {}, 'vit': {}, 'comedk': {}, 'mht': {}}
+for r in rows('marks-estimates.csv'):
+    estimates[r['exam']].setdefault(r['source'], []).append((float(r['score']), int(r['rank'])))
+for exam, sources in estimates.items():
+    for name, points in sources.items():
+        assert all(a[0] > b[0] and a[1] < b[1] for a, b in zip(points, points[1:])), f'{exam}, {name}: fewer marks must mean a later rank'
+    estimates[exam] = list(sources.values())
+
 out = ROOT / 'public/data/marks.json'
-out.write_text(json.dumps({'main': main, 'advanced': advanced, 'neet': neet, 'shifts': shifts}, separators=(',', ':')) + '\n')
+out.write_text(json.dumps({'main': main, 'advanced': advanced, 'neet': neet, **estimates, 'shifts': shifts}, separators=(',', ':')) + '\n')
 print(f'{out.stat().st_size:,} bytes')

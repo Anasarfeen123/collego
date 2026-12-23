@@ -7,8 +7,8 @@ import json
 from pathlib import Path
 
 DATA = Path(__file__).parent.parent / 'public/data'
-CSE, MECH, CIVIL, IT = 'Computer Science and Engineering', 'Mechanical Engineering', 'Civil Engineering', 'Information Technology'
-SHORT = {CSE: 'Computer Science', MECH: 'Mechanical', CIVIL: 'Civil', IT: 'IT', 'MBBS': 'MBBS'}
+CE, CSE, MECH, CIVIL, IT = 'Computer Engineering', 'Computer Science and Engineering', 'Mechanical Engineering', 'Civil Engineering', 'Information Technology'
+SHORT = {CE: 'Computer', CSE: 'Computer Science', MECH: 'Mechanical', CIVIL: 'Civil', IT: 'IT', 'MBBS': 'MBBS'}
 PICKS = {
     'main': [('NIT Tiruchirappalli (Trichy)', CSE, 'NIT Trichy'), ('NIT Warangal', CSE, ''), ('MNNIT Allahabad', CSE, ''), ('NIT Tiruchirappalli (Trichy)', MECH, 'NIT Trichy'),
              ('IIIT Lucknow', IT, ''), ('NIT Silchar', CSE, ''), ('MNIT Jaipur', MECH, ''), ('NIT Agartala', CSE, ''), ('NIT Jalandhar', MECH, ''),
@@ -25,6 +25,13 @@ PICKS = {
              ('Siddaganga Institute of Technology, Tumkur', CSE, 'Siddaganga, Tumkur'), ('The National Institute of Engineering, Mysore', CSE, 'NIE Mysuru'),
              ('REVA University, Bengaluru', CSE, 'REVA University'), ('Sir M.Visvesvaraya Institute of Technology, Bengaluru', CSE, 'Sir MVIT'),
              ('New Horizon College of Engineering, Varthur, Bengaluru', CSE, 'New Horizon'), ('Visvesvaraya Technological University, Belagavi Campus', CSE, 'VTU Belagavi'), ('CMR University, Bengaluru', CSE, 'CMR University')],
+    'comedk': [('R V College of Engineering, Bengaluru', CSE, 'RV College'), ('M.S. Ramaiah Institute of Technology, Bengaluru', CSE, 'Ramaiah'), ('BMS College of Engineering, Bengaluru', CSE, 'BMS College'),
+               ('Dayananda Sagar College of Engineering, Bengaluru', CSE, 'Dayananda Sagar'), ('Bangalore Institute of Technology, Bengaluru', CSE, 'BIT Bengaluru'), ('Siddaganga Institute of Technology, Tumakuru', CSE, 'Siddaganga, Tumakuru'),
+               ('CMR Institute of Technology, ITPL Main Road, Kundalahalli, Bengaluru', CSE, 'CMR Institute'), ('Sir M.Visvesvaraya Institute of Technology, Bengaluru', CSE, 'Sir MVIT'), ('BMS College of Engineering, Bengaluru', MECH, 'BMS College'),
+               ('R V College of Engineering, Bengaluru', MECH, 'RV College'), ('Atria Institute of Technology, Bengaluru', CSE, 'Atria')],
+    'mht': [('Veermata Jijabai Technological Institute(VJTI), Matunga, Mumbai', CE, 'VJTI Mumbai'), ('COEP Technological University', CSE, 'COEP Pune'), ('Sardar Patel Institute of Technology, Andheri, Mumbai', CE, 'SPIT Mumbai'), ('Walchand College of Engineering, Sangli', CSE, 'Walchand, Sangli'),
+            ('Vishwakarma Institute of Technology, Bibwewadi, Pune', CE, 'VIT Pune'), ('Vivekanand Education Society\'s Institute of Technology, Chembur, Mumbai', CE, 'VESIT Mumbai'), ('Government College of Engineering, Amravati', CSE, 'GCOE Amravati'),
+            ('K. K. Wagh Institute of Engineering Education and Research, Nashik', CE, 'K. K. Wagh, Nashik'), ('COEP Technological University', MECH, 'COEP Pune'), ('Walchand Institute of Technology, Solapur', CSE, 'Walchand, Solapur'), ('G.H.Raisoni College of Engineering, Nagpur', MECH, 'Raisoni Nagpur')],
 }
 VIT = [('Vellore', 'CSE (AI and Machine Learning)', 'AI and ML'), ('Vellore', 'CSE (Data Science)', 'Data Science'), ('Vellore', 'Computer Science (core)', 'Computer Science'),
        ('Vellore', 'Electronics and Communication', 'Electronics'), ('Vellore', 'Information Technology', 'IT'), ('Chennai', 'Computer Science (core)', 'Computer Science'),
@@ -36,7 +43,7 @@ def load(name):
     return json.loads((DATA / f'{name}.json').read_text())
 
 
-josaa, neet, kcet, vit = load('josaa'), load('neet'), load('kcet'), load('vit')
+josaa, neet, kcet, comedk, mht, vit = (load(n) for n in ('josaa', 'neet', 'kcet', 'comedk', 'mht', 'vit'))
 ranks = {}
 for i, c, q, s, female, now, *_ in josaa['rows']:
     if josaa['seats'][s] == 'OPEN' and not female and josaa['quotas'][q] in ('AI', 'OS') and josaa['courses'][c][1] == '4-year BTech':
@@ -49,6 +56,12 @@ for i, c, cells in kcet['rows']:
         if kcet['categories'][s] == 'GMG':
             key = 'kcet', kcet['colleges'][i][0], kcet['courses'][c][0]
             ranks[key] = max(now, ranks.get(key, 0))
+for i, c, cells in comedk['rows']:
+    if cells[0][0] == 0: ranks['comedk', comedk['colleges'][i][0], comedk['courses'][c][0]] = cells[0][1]
+def general(cells): return max((now for s, now, *_ in cells if mht['types'][s & 31] == 'GOPEN'), default=0)
+for i, c, _, cells in mht['rows']:
+    key = 'mht', mht['colleges'][i][0], mht['courses'][c][0]
+    ranks[key] = max(general(cells), ranks.get(key, 0))
 
 start = {}
 for exam, picks in PICKS.items():
@@ -61,7 +74,7 @@ for exam, items in start.items():
     print(exam, [(a, b, r) for a, b, r, _ in items])
 
 # Every general closing rank by subject, for the bars on the front page. Seats anyone in India can take, so not home state ones.
-subjects = {k: {} for k in ('main', 'advanced', 'neet', 'kcet')}
+subjects = {k: {} for k in ('main', 'advanced', 'neet', 'kcet', 'comedk', 'mht')}
 def add(exam, subject, now):
     if now: subjects[exam].setdefault(subject, []).append(now)
 for i, c, q, s, female, now, *_ in josaa['rows']:
@@ -72,6 +85,9 @@ for i, c, q, s, now, *_ in neet['rows']:
 for i, c, cells in kcet['rows']:
     for s, now, *_ in cells:
         if kcet['categories'][s] == 'GMG': add('kcet', kcet['courses'][c][1], now)
+for i, c, cells in comedk['rows']:
+    if cells[0][0] == 0: add('comedk', comedk['courses'][c][1], cells[0][1])
+for i, c, _, cells in mht['rows']: add('mht', mht['courses'][c][1], general(cells))
 start['subjects'] = {e: {k: sorted(v) for k, v in s.items()} for e, s in subjects.items()}
 for e, s in subjects.items(): print(e, {k: (len(v), min(v), max(v)) for k, v in s.items()})
 (DATA / 'start.json').write_text(json.dumps(start, ensure_ascii=False, separators=(',', ':')) + '\n')
