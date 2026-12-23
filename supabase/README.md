@@ -1,4 +1,4 @@
-# Results students add
+# Sign-in and results students add
 
 Off until you do this once. It takes a Supabase project, a Google sign-in key and a Cloudflare Turnstile key, and all three have free plans.
 
@@ -41,7 +41,7 @@ In Supabase's table editor, open `results`, filter `status` to `held` and read `
 
 ## Privacy
 
-It stores the Google account's email (in `auth.users`), the result, and for up to a week after the next visitor a keyed hash of the network. People can delete one result or everything from the form. Many students are under 18, and India's data protection law asks for a parent's consent for them, so read up on that before switching this on.
+It stores the Google account's email (in `auth.users`), the ranks and choices people keep in their account (in `profiles`, which only they can read), any result they add, and for up to a week after the next visitor a keyed hash of the network. People can delete one result or everything from the form. Many students are under 18, and India's data protection law asks for a parent's consent for them, so read up on that before switching this on.
 
 ## Tests
 

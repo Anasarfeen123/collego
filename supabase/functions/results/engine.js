@@ -103,14 +103,53 @@ export function kcetOptions(data, you) {
 /** The first choice on a list that a rank would have won, going by the last round's closing ranks. */
 export const wouldGet = (list) => list.findIndex((o) => o && o.pools.some((p) => p.closing[2] >= p.rank));
 
-/** VIT: the cheapest fee category in which somebody with this rank or a later one reported a seat. */
-export function vitOptions(vit, rank) {
-  return vit.map(([campus, branch, categories]) => {
-    const got = categories.findIndex((ranks) => ranks.some((r) => r >= rank));
-    const all = categories.flat();
-    return { campus, branch, categories, category: got + 1, proof: got < 0 ? null : Math.min(...categories[got].filter((r) => r >= rank)), last: Math.max(...all), reports: all.length };
-  }).sort((a, b) => (a.category === 0) - (b.category === 0) || b.reports - a.reports || a.last - b.last);
+/* ---------- VITEEE ---------- */
+// VIT doesn't publish cutoffs, so this is a guide and not a tested chance. It comes from the VIT Counselling Predictor.
+export const PHASES = [20000, 45000, 70000, 100000];
+export const VIT_FEES = [195000, 304000, 402000, 445000, 490000]; // Group B, a year, from vit.ac.in/admission/ug/fee-structure
+export const VIT_CHANCES = [{ id: 'likely', from: 75, name: 'Likely' }, { id: 'possible', from: 40, name: 'Possible' }, { id: 'reach', from: 15, name: 'Reach' }, { id: 'unlikely', from: 0, name: 'Unlikely' }];
+const vitBand = (p) => VIT_CHANCES.find((c) => p >= c.from).id;
+/** The rank nine in ten reports are within, so one odd report doesn't move it much. */
+export function ninetieth(ranks) { const at = (ranks.length - 1) * .9, i = Math.floor(at); return Math.round(ranks[i] + (at - i) * ((ranks[i + 1] ?? ranks[i]) - ranks[i])); }
+/** How far inside or outside the last rank you are, out of 100. Fewer reports, or ones that are far apart, bring it down. */
+export function vitScore(rank, ranks) {
+  const last = ninetieth(ranks), room = last - rank, part = room / last, n = ranks.length;
+  const base = room < 0 ? (room >= -500 ? 35 : room >= -2000 ? 25 : room >= -5000 ? 15 : 8) : room >= 25000 || part >= .65 ? 94 : room >= 10000 || part >= .45 ? 88 : room >= 5000 || part >= .25 ? 80 : room >= 2000 || part >= .12 ? 70 : room >= 500 || part >= .04 ? 58 : 46;
+  const few = n >= 12 ? 0 : n >= 6 ? 2 : n >= 3 ? 3 : n === 2 ? 5 : 6, mean = ranks.reduce((a, b) => a + b, 0) / n, apart = n > 1 ? Math.sqrt(ranks.reduce((a, r) => a + (r - mean) ** 2, 0) / (n - 1)) / last : 0;
+  return Math.max(1, Math.min(98, base - (apart >= .35 ? 6 : apart >= .2 ? 4 : apart >= .1 ? 2 : 0) - (room >= 5000 || part >= .25 ? Math.min(few, 3) : few)));
 }
+/** Which counselling phase a rank is called in, counting from 0. */
+export const phaseOf = (rank) => { const i = PHASES.findIndex((p) => rank <= p); return i < 0 ? 3 : i; };
+/** One entry per campus and branch, with all five fee categories. `band` is missing where nothing is known. */
+export function vitOptions(vit, rank) {
+  const k = phaseOf(rank), from = k ? PHASES[k - 1] : 0, along = Math.min(1, (rank - from) / (PHASES[k] - from));
+  return vit.map(([campus, branch, reports, phases]) => {
+    let best = 0;
+    const categories = reports.map((ranks, c) => {
+      const after = phases?.[k][c] || 0, before = rank > PHASES[3] ? after : k ? phases?.[k - 1][c] || 0 : phases ? 4 : 0, further = ranks.some((r) => r >= rank);
+      let p = ranks.length ? vitScore(rank, ranks) : null;
+      if (after >= 3) p = Math.max(p, after === 4 ? 85 : 75); else if (after === 2) p = Math.max(p, 50);
+      else if (before === 1) p = further ? Math.min(p, 35) : 5; // full before your phase began
+      else if (after === 1 && p === null) p = before === 4 ? 60 - 45 * along : before === 3 ? 40 - 30 * along : before === 2 ? 25 - 20 * along : null;
+      if (p !== null) best = p = Math.max(p, best); // if a cheaper category would take you, a dearer one would too
+      const last = ranks.length ? ninetieth(ranks) : 0;
+      return { category: c + 1, ranks, last, after, p, band: p === null ? '' : vitBand(p) };
+    });
+    // A dearer category should close later. When reports say otherwise, one of them is probably wrong.
+    const known = categories.filter((c) => c.last), odd = known.some((c, i) => known.slice(0, i).some((b) => b.last > c.last));
+    return { campus, branch, categories, odd, reports: reports.flat().length };
+  });
+}
+/** The cheapest category worth hoping for, up to the most you'd pay. */
+export const vitPick = (o, most = 5) => { const c = o.categories.slice(0, most); return c.find((x) => x.p >= 40) || c.findLast((x) => x.p >= 15) || null; };
+const CAMPUSES = ['Vellore', 'Chennai', 'Amaravati', 'Bhopal'], WANTED = ['Computer Science (core)', 'CSE (AI and Machine Learning)', 'CSE (Data Science)', 'CSE (Cyber Security)', 'CSE and Business Systems', 'CSE (AI and Robotics)', 'CSE (AI and Data Engineering)', 'CSE (Bioinformatics)', 'CSE (Cloud Computing)', 'CSE (Cyber Physical Systems)', 'CSE (specialisation not given)', 'Information Technology', 'Electronics and Communication', 'Electronics and Computer', 'Electronics and Computer Science', 'Electrical and Electronics', 'Electronics (VLSI)', 'Electronics and Instrumentation', 'Mechatronics', 'Mechanical'];
+const popular = (a, b) => CAMPUSES.indexOf(a.campus) - CAMPUSES.indexOf(b.campus) || WANTED.indexOf(a.branch) - WANTED.indexOf(b.branch);
+export const VIT_SORTS = {
+  popular: ['Popular first', () => popular],
+  cheap: ['Lowest fee first', (most) => (a, b) => (vitPick(a, most)?.p >= 40 ? vitPick(a, most).category : 9) - (vitPick(b, most)?.p >= 40 ? vitPick(b, most).category : 9) || popular(a, b)],
+  chance: ['Best chance first', (most) => (a, b) => (b.categories[most - 1].p ?? -1) - (a.categories[most - 1].p ?? -1) || popular(a, b)],
+  reports: ['Most reports first', () => (a, b) => b.reports - a.reports || popular(a, b)],
+};
 
 /* ---------- marks to rank ---------- */
 /** Three figures is as exact as a guess from marks deserves. */
@@ -198,6 +237,13 @@ export function seatsAt(exam, data, name, group, female = false) {
   });
   return list.sort((a, b) => a.closing[2] - b.closing[2]);
 }
+
+/** The highest rank anyone could have, a little above how many people sit each exam. */
+export const MOST = { main: 2000000, advanced: 250000, neet: 3000000, kcet: 500000, vit: 500000 };
+/** What's in a rank box: a whole number, 0 if it's empty, NaN if it can't be right. */
+export function readRank(text, most) { const t = String(text).replace(/[,\s]/g, ''); if (!t) return 0; const n = /^\d+$/.test(t) ? +t : NaN; return n >= 1 && n <= most ? n : NaN; }
+/** What's in a marks or percentile box: a number, null if it's empty, NaN if it can't be right. */
+export function readScore(text, most, decimals = 0) { const t = String(text ?? '').trim(); if (!t) return null; return (decimals ? new RegExp(`^\\d{1,3}(\\.\\d{0,${decimals}})?$`) : /^\d{1,3}$/).test(t) && +t <= most ? +t : NaN; }
 
 export const NO_FILTERS = { words: '', kinds: [], fields: [], courses: [], places: [], degrees: [], nirf: 0 };
 /** Keeps what matches every filter. `about(name)` gives a college's { place, nirf }. Ticking several things in one group means any of them. */

@@ -54,9 +54,24 @@ start = {}
 for exam, picks in PICKS.items():
     data = 'josaa' if exam in ('main', 'advanced') else exam
     start[exam] = [[label or name, SHORT[course], ranks[data, name, course], name] for name, course, label in picks]
-reports = {(campus, branch): max(r for ranks_ in categories for r in ranks_) for campus, branch, categories in vit}
+reports = {(campus, branch): max(r for ranks_ in categories for r in ranks_) for campus, branch, categories, _ in vit if any(categories)}
 start['vit'] = [[f'VIT {campus}', label, reports[campus, branch], campus] for campus, branch, label in VIT]
 for exam, items in start.items():
     items.sort(key=lambda item: item[2])
     print(exam, [(a, b, r) for a, b, r, _ in items])
+
+# Every general closing rank by subject, for the bars on the front page. Seats anyone in India can take, so not home state ones.
+subjects = {k: {} for k in ('main', 'advanced', 'neet', 'kcet')}
+def add(exam, subject, now):
+    if now: subjects[exam].setdefault(subject, []).append(now)
+for i, c, q, s, female, now, *_ in josaa['rows']:
+    if josaa['seats'][s] == 'OPEN' and not female and josaa['quotas'][q] in ('AI', 'OS'):
+        add('advanced' if josaa['institutes'][i][1] == 'iit' else 'main', josaa['courses'][c][2], now)
+for i, c, q, s, now, *_ in neet['rows']:
+    if neet['categories'][s] == 'Open': add('neet', f"{neet['courses'][c]}|{q}", now)
+for i, c, cells in kcet['rows']:
+    for s, now, *_ in cells:
+        if kcet['categories'][s] == 'GMG': add('kcet', kcet['courses'][c][1], now)
+start['subjects'] = {e: {k: sorted(v) for k, v in s.items()} for e, s in subjects.items()}
+for e, s in subjects.items(): print(e, {k: (len(v), min(v), max(v)) for k, v in s.items()})
 (DATA / 'start.json').write_text(json.dumps(start, ensure_ascii=False, separators=(',', ':')) + '\n')

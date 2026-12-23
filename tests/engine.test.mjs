@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { NO_FILTERS, SORTS, advancedRank, band, catalog, chance, eligible, kcetOptions, mainRank, marksFor, narrow, neetOptions, neetRank, options, order, roughly, seatsAt, shift, shiftPercentile, vitOptions, wouldGet } from '../public/engine.js';
+import { NO_FILTERS, SORTS, advancedRank, band, catalog, chance, eligible, kcetOptions, mainRank, marksFor, narrow, neetOptions, neetRank, options, order, roughly, seatsAt, shift, shiftPercentile, VIT_FEES, vitOptions, vitPick, wouldGet } from '../public/engine.js';
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../public/data/${f}.json`, import.meta.url)));
 const data = read('josaa'), vit = read('vit'), neet = read('neet'), kcet = read('kcet'), marks = read('marks');
@@ -62,12 +62,27 @@ test('a choice list gives the first seat that was still open, not the best chanc
   assert.equal(wouldGet(list), 1);
   assert.equal(wouldGet([list[0]]), -1);
 });
-test('VIT: every claim is backed by a report', () => {
-  const list = vitOptions(vit, 8000), core = list.find((v) => v.campus === 'Vellore' && v.branch.includes('core'));
-  assert.equal(core.category, 4); assert.equal(core.proof, 8500);
-  for (const v of list) if (v.proof) assert.ok(v.categories[v.category - 1].includes(v.proof) && v.proof >= 8000);
+test('VIT: fee categories get likelier as they cost more, and later ranks never do better', () => {
   assert.equal(vit.flatMap((v) => v[2].flat()).length, 202);
-  assert.ok(vitOptions(vit, 200000).every((v) => v.category === 0));
+  for (const rank of [500, 8000, 20000, 20001, 33000, 60000, 90000, 200000]) for (const o of vitOptions(vit, rank)) {
+    const known = o.categories.filter((c) => c.p !== null); assert.equal(o.categories.length, 5);
+    known.forEach((c, i) => assert.ok(c.p >= 1 && c.p <= 98 && (!i || c.p >= known[i - 1].p), `${o.campus} ${o.branch} ${rank}`));
+  }
+  const core = (rank) => vitOptions(vit, rank).find((v) => v.campus === 'Vellore' && v.branch.includes('core')).categories;
+  assert.equal(core(300)[4].band, 'likely'); assert.ok(core(60000).every((c) => c.band === 'unlikely'));
+  assert.ok(core(15000)[0].p < 15 && core(15000)[4].p >= 40);
+});
+test('VIT: for most past reports, the category they got was one we\'d call possible', () => {
+  let right = 0, cheaper = 0, all = 0, below = 0;
+  vit.forEach(([, , cats], i) => cats.forEach((ranks, c) => ranks.forEach((rank, n) => {
+    const less = structuredClone(vit); less[i][2][c].splice(n, 1); const got = vitOptions(less, rank)[i].categories;
+    all++; if (got[c].p >= 40) right++; if (c) { below++; if (got[c - 1].p >= 40) cheaper++; }
+  })));
+  assert.ok(right / all > .75, `${right} of ${all}`); assert.ok(cheaper / below < .15, `${cheaper} of ${below}`);
+});
+test('VIT: the pick stays inside what you\'d pay', () => {
+  for (const o of vitOptions(vit, 15000)) for (let most = 1; most <= 5; most++) { const p = vitPick(o, most); assert.ok(!p || p.category <= most); }
+  assert.deepEqual(VIT_FEES, [...VIT_FEES].sort((a, b) => a - b));
 });
 test('VIT: Cyber Security is not counted as core Computer Science', () => assert.ok(vit.some(([c, b]) => c === 'Vellore' && b === 'CSE (Cyber Security)')));
 test('no two institutes share a short name', () => assert.equal(new Set(data.institutes.map((i) => i[0])).size, data.institutes.length));
@@ -190,6 +205,13 @@ test('rounds line up with the seats', () => {
   assert.equal(rounds.length, data.rows.length);
   // The best rank admitted can't be later than where the last round closed.
   assert.ok(rounds.every(([open], i) => open <= data.rows[i][5]));
+});
+test('introductions and extra photos are whole and credited', () => {
+  const notes = JSON.parse(readFileSync(new URL('../public/data/notes.json', import.meta.url))), articles = new Set(Object.values(colleges).flatMap((l) => Object.values(l).map((c) => c.article)));
+  for (const [name, n] of Object.entries(notes)) {
+    assert.ok(articles.has(name), name); if (n.text) assert.ok(n.text.length <= 420 && /[.!)]$/.test(n.text) && !/[<{|]/.test(n.text), `${name}: ${n.text}`); if (n.acres) assert.ok(n.acres >= 2 && n.acres <= 5000, name);
+    for (const p of n.photos || []) { assert.ok(p.by && p.license && /^https:/.test(p.page), name); assert.ok(existsSync(new URL(`../public/photos/${p.photo}.webp`, import.meta.url)), p.photo); }
+  }
 });
 test('every photo is on disk and says who took it', () => {
   for (const list of Object.values(colleges)) for (const [name, c] of Object.entries(list)) if (c.photo) { assert.ok(c.by && c.license && c.page, name); assert.ok(existsSync(new URL(`../public/photos/${c.photo}.webp`, import.meta.url)), name); }

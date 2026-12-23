@@ -1,0 +1,122 @@
+phase,campus,branch,cat1,cat2,cat3,cat4,cat5
+1,Vellore,CSE Core,full,full,full,full,some left
+1,Vellore,IT,full,full,full,some left,open
+1,Vellore,CSE (DS),full,full,full,nearly full,some left
+1,Vellore,CSE (AI & ML),full,full,full,nearly full,some left
+1,Vellore,CSE (AI & DE),full,full,full,nearly full,some left
+1,Vellore,CSE (Cyber Security),full,full,nearly full,some left,open
+1,Vellore,CSE & Business Systems,full,full,full,some left,open
+1,Vellore,CSE & Bio Informatics,full,full,full,nearly full,some left
+1,Vellore,ECE,full,full,nearly full,some left,open
+1,Vellore,EIE,full,nearly full,,,
+1,Vellore,ECSE,full,full,full,some left,open
+1,Vellore,EE (VLSI),full,nearly full,open,open,open
+1,Vellore,EEE,nearly full,open,open,open,open
+1,Vellore,Mechanical,full,some left,open,open,open
+1,Chennai,CSE Core,full,full,nearly full,open,open
+1,Chennai,CSE (DS),full,nearly full,open,open,open
+1,Chennai,CSE (AI & ML),full,nearly full,open,open,open
+1,Chennai,CSE (AI & Robotics),full,nearly full,open,open,open
+1,Chennai,CSE (Cyber Security),,,,,
+1,Chennai,CSE (Cyber Physical Systems),nearly full,,open,open,open
+1,Chennai,ECE,nearly full,,open,open,open
+1,Chennai,EEE,,,,,
+1,Chennai,EE (VLSI),nearly full,open,open,open,open
+1,Chennai,ECM,nearly full,,open,open,open
+1,Chennai,Mechanical,open,open,open,open,open
+1,Bhopal,CSE Core,some left,open,open,open,open
+1,Bhopal,CSE Spec,open,open,open,open,open
+1,AP,CSE Core,nearly full,open,open,open,open
+1,AP,CSE Spec,open,open,open,open,open
+2,Vellore,CSE Core,full,full,full,full,full
+2,Vellore,IT,full,full,full,full,nearly full
+2,Vellore,CSE (DS),full,full,full,full,full
+2,Vellore,CSE (AI & ML),full,full,full,full,full
+2,Vellore,CSE (AI & DE),full,full,full,full,full
+2,Vellore,CSE (Cyber Security),full,full,full,full,full
+2,Vellore,CSE & Business Systems,full,full,full,full,full
+2,Vellore,CSE & Bio Informatics,full,full,full,full,full
+2,Vellore,ECE,full,full,full,full,full
+2,Vellore,EIE,full,full,,,
+2,Vellore,ECSE,full,full,full,,
+2,Vellore,EE (VLSI),full,full,full,nearly full,open
+2,Vellore,EEE,full,full,full,nearly full,open
+2,Vellore,Mechanical,full,nearly full,open,open,open
+2,Chennai,CSE Core,full,full,full,full,full
+2,Chennai,CSE (DS),full,full,full,full,full
+2,Chennai,CSE (AI & ML),full,full,full,full,full
+2,Chennai,CSE (AI & Robotics),full,full,full,full,full
+2,Chennai,CSE (Cyber Security),full,full,full,full,full
+2,Chennai,CSE (Cyber Physical Systems),full,full,full,full,full
+2,Chennai,ECE,full,full,full,full,some left
+2,Chennai,EEE,full,full,some left,open,open
+2,Chennai,EE (VLSI),full,nearly full,some left,open,open
+2,Chennai,ECM,full,full,some left,open,open
+2,Chennai,Mechatronics,nearly full,open,open,open,open
+2,Chennai,Mechanical,nearly full,open,open,open,open
+2,Bhopal,CSE Core,nearly full,open,open,open,open
+2,Bhopal,CSE Spec,,open,open,open,open
+2,AP,CSE Core,full,some left,open,open,open
+2,AP,CSE Spec,nearly full,some left,open,open,open
+3,Vellore,CSE Core,full,full,full,full,full
+3,Vellore,IT,full,full,full,full,full
+3,Vellore,CSE (DS),full,full,full,full,full
+3,Vellore,CSE (AI & ML),full,full,full,full,full
+3,Vellore,CSE (AI & DE),full,full,full,full,full
+3,Vellore,CSE (Cyber Security),full,full,full,full,full
+3,Vellore,CSE & Business Systems,full,full,full,full,full
+3,Vellore,CSE & Bio Informatics,full,full,full,full,full
+3,Vellore,ECE,full,full,full,full,full
+3,Vellore,EIE,full,full,,,
+3,Vellore,ECSE,full,full,full,,
+3,Vellore,EE (VLSI),full,full,full,full,full
+3,Vellore,EEE,full,full,full,full,full
+3,Vellore,Mechanical,full,full,full,full,full
+3,Chennai,CSE Core,full,full,full,full,full
+3,Chennai,CSE (DS),full,full,full,full,full
+3,Chennai,CSE (AI & ML),full,full,full,full,full
+3,Chennai,CSE (AI & Robotics),full,full,full,full,full
+3,Chennai,CSE (Cyber Security),full,full,full,full,full
+3,Chennai,CSE (Cyber Physical Systems),full,full,full,full,full
+3,Chennai,ECE,full,full,full,full,full
+3,Chennai,EEE,full,full,full,full,full
+3,Chennai,EE (VLSI),full,full,full,full,full
+3,Chennai,ECM,full,full,full,full,full
+3,Chennai,Mechatronics,full,full,full,full,full
+3,Chennai,Mechanical,full,full,full,full,full
+3,Bhopal,CSE Core,full,some left,open,open,open
+3,Bhopal,CSE Spec,nearly full,some left,open,open,open
+3,AP,CSE Core,full,full,nearly full,open,open
+3,AP,CSE Spec,full,full,some left,open,open
+3,AP,ECE,full,nearly full,some left,open,open
+4,Vellore,CSE Core,full,full,full,full,full
+4,Vellore,IT,full,full,full,full,full
+4,Vellore,CSE (DS),full,full,full,full,full
+4,Vellore,CSE (AI & ML),full,full,full,full,full
+4,Vellore,CSE (AI & DE),full,full,full,full,full
+4,Vellore,CSE (Cyber Security),full,full,full,full,full
+4,Vellore,CSE & Business Systems,full,full,full,full,full
+4,Vellore,CSE & Bio Informatics,full,full,full,full,full
+4,Vellore,ECE,full,full,full,full,full
+4,Vellore,EIE,full,full,,,
+4,Vellore,ECSE,full,full,full,,
+4,Vellore,EE (VLSI),full,full,full,full,full
+4,Vellore,EEE,full,full,full,full,full
+4,Vellore,Mechanical,full,full,full,full,full
+4,Chennai,CSE Core,full,full,full,full,full
+4,Chennai,CSE (DS),full,full,full,full,full
+4,Chennai,CSE (AI & ML),full,full,full,full,full
+4,Chennai,CSE (AI & Robotics),full,full,full,full,full
+4,Chennai,CSE (Cyber Security),full,full,full,full,full
+4,Chennai,CSE (Cyber Physical Systems),full,full,full,full,full
+4,Chennai,ECE,full,full,full,full,full
+4,Chennai,EEE,full,full,full,full,full
+4,Chennai,EE (VLSI),full,full,full,full,full
+4,Chennai,ECM,full,full,full,full,full
+4,Chennai,Mechatronics,full,full,full,full,full
+4,Chennai,Mechanical,full,full,full,full,full
+4,Bhopal,CSE Core,full,nearly full,open,open,open
+4,Bhopal,CSE Spec,nearly full,some left,open,open,open
+4,AP,CSE Core,full,full,nearly full,open,open
+4,AP,CSE Spec,full,full,some left,open,open
+4,AP,ECE,full,nearly full,some left,open,open

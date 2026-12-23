@@ -17,7 +17,11 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Collego: What can your rank get you?">
   <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://*.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="data/start.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -28,8 +32,8 @@
   <header class="top">
     <a class="brand" href="#"><img src="icon.svg" alt="" width="36" height="36">Collego</a>
     <nav aria-label="Pages">
-      <a href="#colleges">Colleges</a><a href="#percentile" aria-label="Marks to percentile"><span class="wide">Marks to percentile</span><span class="slim">Percentile</span></a>
-      <a href="#list">My list <b id="count"></b></a>
+      <a href="#colleges"><svg class="ico" aria-hidden="true"><use href="icons.svg#college"/></svg>Colleges</a><a href="#dates" aria-label="Exam dates"><svg class="ico" aria-hidden="true"><use href="icons.svg#calendar"/></svg><span class="wide">Exam dates</span><span class="slim">Dates</span></a>
+      <a href="#percentile" aria-label="Marks to percentile"><svg class="ico" aria-hidden="true"><use href="icons.svg#chart"/></svg><span class="wide">Marks to percentile</span><span class="slim">Marks</span></a><a href="#list"><svg class="ico" aria-hidden="true"><use href="icons.svg#list"/></svg>My list <b id="count"></b></a><a href="#ranks" aria-label="My ranks"><svg class="ico" aria-hidden="true"><use href="icons.svg#person"/></svg><span class="wide">My ranks</span><span class="slim">Ranks</span></a>
     </nav>
   </header>
   <p id="status" class="unseen" role="status"></p>
@@ -40,7 +44,9 @@
       <h1 class="unseen">What can your rank get you?</h1>
       <form id="start" autocomplete="off">
         <fieldset class="pick" id="pick"><legend class="unseen">Your exam</legend></fieldset>
-        <label class="ask" for="startrank">What can rank <input id="startrank" inputmode="numeric" maxlength="9" aria-label="Your rank"> get you?</label>
+        <fieldset class="modes how" id="how"><legend>I have my</legend></fieldset>
+        <label class="ask" for="startrank">What can <span id="askbefore">rank </span><input id="startrank" inputmode="numeric" maxlength="9" aria-describedby="asknote"><span id="askafter"></span> get you?</label>
+        <div class="asked"><select id="shift3" aria-label="Your shift" hidden></select><p id="asknote" aria-live="polite"></p></div>
         <div class="stage" id="stage">
           <div class="climb" id="climb" aria-hidden="true"></div>
           <input type="range" id="drag" min="0" max="1000" aria-label="Drag to change your rank">
@@ -48,17 +54,37 @@
         <div class="go">
           <button class="main" id="startgo">See all JEE Main colleges</button>
           <button class="second" type="button" id="startpick">Choose courses and filters</button>
-          <button class="second" type="button" id="startmarks">I only have my marks</button>
         </div>
       </form>
+      <section class="seek" aria-labelledby="seekfor">
+        <h2 id="seekfor">Have a college in mind?</h2>
+        <div class="seekbox"><input type="search" id="seek" maxlength="80" placeholder="Type a name or city" aria-labelledby="seekfor" autocomplete="off"><ul id="found" aria-live="polite"></ul></div>
+      </section>
       <section class="lit" aria-labelledby="openfor">
         <div class="headline"><h2 id="openfor"></h2><a class="second" href="#colleges">Browse every college</a></div>
         <div class="shots" id="shots"></div>
       </section>
+      <section class="lit subjects" id="subjects" aria-labelledby="subjectsfor">
+        <div class="headline"><h2 id="subjectsfor">What could you study?</h2><p id="subjectsnote"></p></div>
+        <div class="tracks" id="tracks"></div>
+      </section>
+      <section class="lit soon" id="soon" aria-labelledby="soonfor">
+        <div class="headline"><h2 id="soonfor">Coming up</h2><a class="second" href="#dates">All exam dates</a></div>
+        <ol class="days" id="soondays"></ol>
+      </section>
+      <section class="lit faq" aria-labelledby="faqfor">
+        <h2 id="faqfor">Common questions</h2>
+        <details><summary>How close is the rank from my marks?</summary><p>For JEE Main, pick your shift and you'll get a range, because the same marks are worth more in a hard shift. A percentile gives a much closer rank. NTA doesn't publish marks for each shift, so nobody can tell you exactly before your result.</p></details>
+        <details><summary>What do Safe, Good chance and Reach mean?</summary><p>They say how often seats like that one stayed open to a rank like yours a year later. When we checked our JEE method against 2026, seats it called safe stayed open 96% of the time.</p></details>
+        <details><summary>Should I use my common rank or my category rank?</summary><p>Both, if you have them. Open seats go by common rank and reserved seats go by category rank. Your scorecard shows both. We don't guess a category rank from your marks, because NTA doesn't publish enough to do it well.</p></details>
+        <details><summary>Can a JEE Main rank get me into an IIT?</summary><p>No. IITs only use JEE Advanced ranks. JEE Main decides whether you can sit JEE Advanced, and it's the rank used by NITs, IIITs and many other colleges.</p></details>
+        <details><summary>Why does my home state matter?</summary><p>NITs keep half their seats for students who passed Class 12 in that state, and those seats have their own closing ranks. Choose your state on the JEE Main page to see the right ones.</p></details>
+        <details><summary>Do you keep my rank?</summary><p id="keepfaq">No. Your ranks and your list stay in this browser.</p></details>
+      </section>
       <section class="doors" aria-label="Tools">
-        <a href="#percentile"><b>Marks to percentile</b><span>Any JEE Main shift of 2025 or 2026.</span><i class="mini bars" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></i></a>
-        <a href="#colleges"><b>Browse colleges</b><span>Photos, NIRF ranks, courses and cutoffs.</span><i class="mini tiles" aria-hidden="true"><u></u><u></u><u></u><u></u></i></a>
-        <a href="#list"><b>Order your choices</b><span>See which seat your list would have won, and compare them side by side.</span><i class="mini rows" aria-hidden="true"><u></u><u></u><u></u></i></a>
+        <a href="#percentile"><svg class="ico" aria-hidden="true"><use href="icons.svg#chart"/></svg><b>Marks to percentile</b><span>Any JEE Main shift of 2025 or 2026.</span><i class="mini bars" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></i></a>
+        <a href="#colleges"><svg class="ico" aria-hidden="true"><use href="icons.svg#college"/></svg><b>Browse colleges</b><span>Photos, NIRF ranks, courses and cutoffs.</span><i class="mini tiles" aria-hidden="true"><u></u><u></u><u></u><u></u></i></a>
+        <a href="#list"><svg class="ico" aria-hidden="true"><use href="icons.svg#list"/></svg><b>Order your choices</b><span>See which seat your list would have won, and compare them side by side.</span><i class="mini rows" aria-hidden="true"><u></u><u></u><u></u></i></a>
       </section>
     </section>
 
@@ -68,7 +94,7 @@
         <fieldset class="modes" id="mainmodes"><legend>I have my</legend><label><input type="radio" name="mainmode" value="rank" checked><span>Rank</span></label><label><input type="radio" name="mainmode" value="percentile"><span>Percentile</span></label><label><input type="radio" name="mainmode" value="marks"><span>Marks</span></label></fieldset>
         <div class="fields" data-mode="rank" id="mainranks"></div>
         <div class="fields" data-mode="percentile" hidden><label>JEE Main percentile <input id="mainscore" class="big" inputmode="decimal" placeholder="like 98.5" maxlength="11"></label></div>
-        <div class="fields" data-mode="marks" hidden><label>JEE Main marks <input id="mainmarks2" class="big" inputmode="numeric" placeholder="out of 300" maxlength="3"></label><label>Your shift <select id="shift2"></select></label></div>
+        <div class="fields" data-mode="marks" hidden><label>JEE Main marks <input id="mainmarks2" class="big" inputmode="numeric" placeholder="out of 300" maxlength="3"></label><label>Your shift <select id="shift2"></select></label><details class="subjects3"><summary>Add up my three subjects</summary><div class="fields three" data-for="mainmarks2"></div></details></div>
         <div class="guesses" id="mainguess" aria-live="polite"></div>
         <div class="fields"><label>Category <select id="maincategory"><option value="GEN">General</option><option value="EWS">EWS</option><option value="OBC-NCL">OBC-NCL</option><option>SC</option><option>ST</option></select></label><label>State where you passed Class 12 <select id="mainstate"><option value="">Choose a state</option></select></label></div>
         <div class="ticks">
@@ -162,20 +188,35 @@
     </section>
 
     <section class="exam" id="vit" hidden>
-      <h1 tabindex="-1">Your VIT fees</h1>
+      <h1 tabindex="-1">Your VIT options</h1>
       <form class="card" id="vitform" autocomplete="off">
         <div class="fields">
           <label>VITEEE rank <input id="vitrank" class="big" inputmode="numeric" placeholder="8,000" maxlength="9"></label>
-          <label>Campus <select id="campus"><option value="">All campuses</option><option>Vellore</option><option>Chennai</option><option>Amaravati</option><option>Bhopal</option></select></label>
+          <label>Most you'd pay <select id="vitfee"></select></label>
         </div>
         <p class="oops" id="vitoops" role="alert"></p>
-        <button class="main">See my fee categories</button>
+        <button class="main">See my branches</button>
       </form>
       <div class="results" id="vitout" hidden>
         <h2 class="for" id="vitfor" tabindex="-1"></h2>
-        <p class="note">The lowest fee category someone with your rank or a later one said they got in 2025. Category 1 costs the least, 5 the most.</p>
+        <p class="nudge" id="vitphase"></p>
+        <div class="bands four" id="vitbands"></div>
+        <p class="note" id="vitnote"></p>
+        <div class="tools" id="vittools">
+          <input type="search" id="vitfind" maxlength="80" placeholder="Search branch" aria-label="Search branch">
+          <select id="campus" aria-label="Campus"><option value="">All campuses</option><option>Vellore</option><option>Chennai</option><option>Amaravati</option><option>Bhopal</option></select>
+          <select id="vitsort" aria-label="Sort by"></select>
+        </div>
+        <p class="key" aria-hidden="true"><span><i class="likely"></i>Likely</span><span><i class="possible"></i>Possible</span><span><i class="reach"></i>Reach</span><span><i class="unlikely"></i>Unlikely</span><span><i></i>Not known</span></p>
         <div id="vitrows"></div>
+        <p class="advice">VIT doesn't let you move up later. Once you're given a branch, campus and fee category, <a href="https://viteee.vit.ac.in/">you can't change it</a>, so put your choices in the right order.</p>
       </div>
+    </section>
+
+    <section class="exam" id="ranks" hidden>
+      <h1 tabindex="-1">My ranks</h1>
+      <div id="account"></div>
+      <form id="ranksform" autocomplete="off"></form>
     </section>
 
     <section class="exam" id="colleges" hidden>
@@ -195,6 +236,7 @@
         <div class="fields">
           <label>Your marks <input id="mainmarks" class="big" inputmode="numeric" placeholder="out of 300" maxlength="3"></label>
           <label>Your shift <select id="shift"></select></label>
+          <details class="subjects3"><summary>Add up my three subjects</summary><div class="fields three" data-for="mainmarks"></div></details>
         </div>
       </form>
       <div id="percentileout" aria-live="polite"></div>
@@ -206,15 +248,22 @@
       <div id="lists"></div>
     </section>
 
+    <section class="exam" id="dates" hidden>
+      <h1 tabindex="-1">Exam dates</h1>
+      <div class="pills" id="datesexam" role="group" aria-label="Exam"></div>
+      <div id="calendar"></div>
+      <div class="guides" id="guides"></div>
+    </section>
+
     <section class="exam about" id="about" hidden>
       <h1 tabindex="-1">About the numbers</h1>
       <section><h2>JEE</h2><p>The official closing ranks from the last JoSAA round of 2024, 2025 and 2026. A chance is how often seats like that one stayed open to a rank like yours a year later. When we tested this on 2026, seats it called safe stayed open 96% of the time.</p></section>
       <section><h2>NEET</h2><p>The official allotment lists for rounds 1 to 3 of MCC's all India counselling in 2024, 2025 and 2026. NEET cutoffs swing more than JEE's. When we predicted 2026 from the year before, only 91% of "safe" seats stayed open, and just 41% of "good chance" ones. So we now judge every seat by the worse of the last two years, but a year could still be worse than both.</p></section>
       <section><h2>KCET</h2><p>KEA's engineering cutoffs for rounds 1 to 3. 2025 and 2026 come straight from KEA's files, and 2021 to 2024 from the <a href="https://github.com/r-kcet/kcet-cutoff-data">r/kcet community</a>. The 2026 round 3 figures are the provisional ones. We tested the groups on 2024, 2025 and 2026 using only earlier years. Between 95 and 99 in 100 "safe" seats stayed open, but "good chance" ranged from 60 to 94, because whole years run easy or hard. SC seats were split into groups for the first time in 2026, so they have no earlier years to show.</p></section>
-      <section><h2>VIT</h2><p>VIT doesn't publish cutoffs. These are 202 ranks that students reported in 2025, which nobody has checked. Many branches have only one or two.</p></section>
+      <section><h2>VITEEE</h2><p>VIT doesn't publish cutoffs. We use 202 ranks that students reported in 2025, and a table of how full each fee category was after every counselling phase. Both came from students, nobody has checked them, and many branches have only one or two reports. We compare your rank with the one nine in ten reports are within, and mark you down where reports are few or far apart. Likely, Possible and Reach are our own judgement, not tested chances. Fees are from <a href="https://vit.ac.in/admission/ug/fee-structure">VIT's fee page</a>, checked on 23 December 2026, for Vellore and Chennai only.</p></section>
       <section><h2>JEE Main marks to percentile</h2><p>NTA doesn't publish this. These are estimates that coaching sites and students made after each result, for all 38 shifts of 2025 and 2026. NTA did say the 99th percentile needed 165 to 196 marks across April 2026's shifts, and the estimates we use say 160 to 195. So we allow 5 marks either way, and show the full range where two estimates disagree. We left 2024 out because its sources are up to 50 marks apart. Your real percentile is always better.</p></section>
       <section><h2>Ranks from marks</h2><p>JEE Advanced uses the marks at every 100th rank in the <a href="https://jeeadv.ac.in/reports/2026.pdf">IITs' official reports</a>, and NEET uses the marks NTA published for certain ranks. JEE Main uses your percentile and how many people sat the exam. On the 2025 and 2026 General cutoffs, that came within 0.5% of the real rank. The same marks get a different rank every year, so these show what yours would have got, not what they will get. KEA and VIT don't publish anything like this, so we don't guess for them.</p></section>
-      <section><h2>College photos and facts</h2><p>The photos, founding years, websites and NIRF ranks come from each college's Wikipedia article, and every photo is credited on the college's page. A NIRF rank shows the year it's from. Where we couldn't be sure an article or photo was about the right college, we left it out. Check anything important on the college's own site.</p></section>
+      <section><h2>College photos and facts</h2><p>The photos, introductions, founding years, websites and NIRF ranks come from each college's Wikipedia article, and every photo is credited on the college's page. A NIRF rank shows the year it's from. Where we couldn't be sure an article or photo was about the right college, we left it out. Check anything important on the college's own site.</p></section>
       <section><h2>Left out</h2><p>For JEE, architecture and planning, which use separate ranks, and CSAB's special rounds. For KCET, Kalyana Karnataka seats, architecture, design, planning, and quotas such as sports, NCC, defence, disability and the fee waiver. For NEET, state counselling, nursing, stray rounds, and seats kept for NRIs, minorities, Delhi residents, ESI families and similar groups.</p></section>
       <section><h2>Before you decide</h2><p>Collego isn't run by JoSAA, MCC, KEA or VIT. Cutoffs move every year, so check <a href="https://josaa.nic.in/">josaa.nic.in</a>, <a href="https://mcc.nic.in/">mcc.nic.in</a>, <a href="https://cetonline.karnataka.gov.in/kea/">KEA</a> and <a href="https://viteee.vit.ac.in/">viteee.vit.ac.in</a> before you decide. The next year's figures are added once its results and counselling are out. Your ranks and list stay on this device.</p></section>
       <section id="added" hidden><h2>Results students add</h2><p>You can add your own marks, percentile and rank. It needs a Google sign-in, so each person counts once. We keep your result and the email on your Google account, which nobody else can see. For a week we also keep a scrambled code for your network, to spot one person using many accounts. Student figures are always labelled, never change the official ones, and only show once at least 5 people have results close together. You can remove your result or delete everything whenever you like.</p></section>
@@ -226,6 +275,6 @@
   <div class="toast" id="toast" role="status"></div>
 
   <footer><p>Real closing ranks from 2024 to 2026. <a href="#about">About the numbers</a></p><p>Made by Anas Arfeen and Daksh Sablok. <a href="https://github.com/Anasarfeen123/collego">Source code</a></p></footer>
-  <noscript><p>Collego needs JavaScript to work.</p></noscript>
+  <noscript><p>Collego needs JavaScript to work out your colleges. Turn it on and reload the page.</p></noscript>
 </body>
 </html>

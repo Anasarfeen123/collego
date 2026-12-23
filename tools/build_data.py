@@ -139,5 +139,13 @@ BRANCH = {'CSE AIML': 'CSE (AI and Machine Learning)', 'CSE DS': 'CSE (Data Scie
 vit = collections.defaultdict(lambda: [[] for _ in range(5)])
 for r in csv.DictReader(open(ROOT / 'data/vit-2025-reports.csv')):
     vit[CAMPUS.get(r['campus'], r['campus']), BRANCH[r['branch']]][int(r['category']) - 1].append(int(r['rank']))
-(ROOT / 'public/data/vit.json').write_text(json.dumps([[c, b, [sorted(x) for x in cats]] for (c, b), cats in sorted(vit.items())], separators=(',', ':')))
+# How full each fee category was after each counselling phase, from the same spreadsheet: 0 not known, 1 full, 2 nearly full, 3 some left, 4 open.
+FULL = ['', 'full', 'nearly full', 'some left', 'open']
+PHASE = {'CSE (DS)': 'CSE DS', 'CSE (AI & ML)': 'CSE AIML', 'CSE (AI & DE)': 'CSE AI/DE', 'CSE (Cyber Security)': 'CSE CS', 'CSE & Business Systems': 'CSBS', 'CSE & Bio Informatics': 'CSE BioInfo', 'EE (VLSI)': 'EE ( VLSI )',
+         'CSE (AI & Robotics)': 'CSE AI/Robo', 'CSE (Cyber Physical Systems)': 'CSE CPS', 'CSE Spec': 'CSE Spec ( Unspecified )'}
+phases = collections.defaultdict(lambda: [[0] * 5 for _ in range(4)])
+for r in csv.DictReader(open(ROOT / 'data/vit-2025-phases.csv')):
+    phases[CAMPUS.get(r['campus'], r['campus']), BRANCH[PHASE.get(r['branch'], r['branch'])]][int(r['phase']) - 1] = [FULL.index(r[f'cat{n}']) for n in range(1, 6)]
+for k in phases: vit[k]
+(ROOT / 'public/data/vit.json').write_text(json.dumps([[*k, [sorted(x) for x in cats], phases.get(k)] for k, cats in sorted(vit.items())], separators=(',', ':')))
 print(len(rows), 'seat pools,', len(institutes), 'institutes,', len(courses), 'courses,', len(vit), 'VIT branches')

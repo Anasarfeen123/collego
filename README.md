@@ -20,14 +20,19 @@ Pick your exam and drag the line to your rank. Everything on the white side was 
 - **JEE Advanced:** covers the IITs and IISc, from your rank or your marks.
 - **NEET:** covers MBBS and BDS seats at 607 colleges in MCC's all India counselling, from your rank or your marks. State counselling isn't included.
 - **KCET:** covers engineering at 238 Karnataka colleges, with the rural and Kannada medium quotas. Kalyana Karnataka (371(J)) seats aren't included.
-- **VITEEE:** shows the fee category that students with ranks near yours said they got in 2025.
+- **VITEEE:** shows your chance at all five fee categories for each branch and campus, with VIT's fees, going by what students reported in 2025.
 - **Marks to percentile:** turns JEE Main marks into a percentile and rank for any shift of 2025 or 2026, and shows how the same marks did in every other shift.
-- **Marks to rank:** in JEE Main, JEE Advanced and NEET, type your marks and go straight to your colleges.
+- **Rank, percentile or marks:** start with whichever you have, on the front page or the exam's own page. JEE Main can add up your three subjects.
+- **Exam dates:** what's coming up for each exam and how the paper works, from the official sites, with a file for your calendar. If a date isn't announced, it says so.
+- **What you could study:** see how much of each subject is open at your rank.
 - **Filters and sorting:** pick whole subjects or single courses, then narrow by state, type of college, NIRF rank or degree. Sort by how hard a seat is, NIRF rank, or how much easier it got since 2025.
-- **Colleges:** browse every college with its photo, facts, closing ranks and, for JEE, how each seat moved from round to round.
+- **Colleges:** browse every college with its photos, a short introduction, facts, similar colleges, closing ranks and, for JEE, how each seat moved from round to round.
 - **My list:** put your choices in order, see which seat that list would have won in 2026, and compare up to four side by side.
 
-Your ranks and list stay on your device.
+- **My ranks:** keep your rank for every exam in one place.
+- **College search:** find any college by name or city from the front page.
+
+Your ranks and lists stay on your device. Once sign-in is set up, you can choose to keep them in a Google account and see them on your other devices.
 
 ## Where the numbers come from
 
@@ -36,11 +41,17 @@ Your ranks and list stay on your device.
 | JEE | [JoSAA's official closing ranks](https://josaa.admissions.nic.in/applicant/SeatAllotmentResult/CurrentORCR.aspx), last round of 2024, 2025 and 2026 | Official figures. The chances are our own estimate. |
 | NEET | [MCC's official allotment lists](https://mcc.nic.in/ug-medical-counselling/), rounds 1 to 3 of 2024, 2025 and 2026 | We worked out the closing ranks from the lists. The chances are rougher than JEE's. |
 | KCET | KEA's cutoff PDFs for rounds 1 to 3 of 2025 and 2026, and the [r/kcet community's database](https://github.com/r-kcet/kcet-cutoff-data) (MIT) for 2021 to 2024 | 2026 round 3 is the provisional list. We couldn't check 2021 to 2024 against KEA's own files. |
-| VIT | 202 ranks reported by students in 2025 | Nobody has checked them, and many branches have only one or two. VIT doesn't publish cutoffs. |
+| VIT | 202 ranks reported by students in 2025, and how full each fee category was after each counselling phase. Fees are from [VIT's fee page](https://vit.ac.in/admission/ug/fee-structure). | Nobody has checked the reports, and many branches have only one or two. VIT doesn't publish cutoffs. |
 
 ### College photos and facts
 
 Photos, founding years, websites, locations and NIRF ranks come from Wikipedia. `data/college-pages.csv` says which article is about which college, and was checked by hand. Where no article clearly matched, the college has no photo. Only freely licensed photos are used. Their authors and licences are in `data/colleges.csv` and on each college's page, and the MIT licence doesn't cover them. NIRF's own site blocks automated downloads, so its ranks aren't checked against the original.
+
+`data/photo-picks.csv` lists extra photos from Wikimedia Commons, each picked after looking at it. To add one, put in the Wikipedia article's title and the Commons file name, then run `tools/fetch_extras.py` (it needs Pillow) and `tools/build_colleges.py`. Introductions are the first lines of each Wikipedia article, under CC BY-SA 4.0.
+
+### Exam dates
+
+These are typed by hand into `public/exams.js` from the official sites. Change `CHECKED` whenever you check them again. KCET's pattern came from Careers360, because KEA's brochure for the new year isn't out.
 
 NEET colleges' states are worked out from their names and addresses.
 
@@ -140,9 +151,9 @@ npm test
 
 Every day, `.github/workflows/watch.yml` runs `tools/watch_exams.py`, which looks for the next year on the official sites. It opens a GitHub issue when an exam is announced, when results seem to be out, and when closing ranks seem to be out. GitHub emails you about the issue if you watch the repo. GitHub pauses scheduled jobs after 60 days without a commit, so if you get an email about that, press the button to turn it back on.
 
-## Results students add
+## Sign-in and results students add
 
-Students can add their own marks, percentile and rank after signing in with Google. It's switched off until you fill in `public/config.js`. [supabase/README.md](supabase/README.md) explains how to set it up, how it stops fakes, and how to review what's held back. On your own computer the form shows without any setup, and saves only in your browser.
+Students can keep their ranks and choices in an account, and add their own marks, percentile and rank to help others, after signing in with Google. It's switched off until you fill in `public/config.js`. [supabase/README.md](supabase/README.md) explains how to set it up, how it stops fakes, and how to review what's held back. On your own computer the form shows without any setup, and saves only in your browser.
 
 ## How it's organised
 
@@ -150,6 +161,8 @@ Students can add their own marks, percentile and rank after signing in with Goog
 |---|---|
 | `public/` | The website |
 | `public/engine.js` | Who can take which seat, and the chances |
+| `public/exams.js` | Exam dates and patterns |
+| `public/sw.js` | Keeps pages you've opened working offline |
 | `public/photos/` | College photos, each under its own licence |
 | `data/` | The original tables, notices and VIT reports |
 | `tools/` | Scripts that download and prepare the data |

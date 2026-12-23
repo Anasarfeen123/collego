@@ -42,4 +42,25 @@ end $$;
 reset role;
 delete from auth.users where id = pg_temp.person(30 + 1);
 select pg_temp.want('deleting an account deletes its results', not exists (select 1 from public.results where user_id = pg_temp.person(31)) and not exists (select 1 from public.attempts where user_id = pg_temp.person(31)));
+-- Ranks and choices people keep in their account.
+set role authenticated;
+select set_config('request.jwt.claim.sub', pg_temp.person(20)::text, false);
+insert into public.profiles (ranks) values ('{"vit": 1}') on conflict (user_id) do update set ranks = excluded.ranks;
+insert into public.profiles (ranks) values ('{"vit": 2}') on conflict (user_id) do update set ranks = excluded.ranks;
+select set_config('request.jwt.claim.sub', pg_temp.person(30 + 2)::text, false);
+insert into public.profiles (ranks) values ('{"vit": 3}');
+do $$ begin
+  if (select string_agg(ranks->>'vit', ',') from public.profiles) <> '3' then raise exception 'FAILED: someone can see another person''s ranks'; end if;
+  update public.profiles set ranks = '{"vit": 9}';
+  begin insert into public.profiles (user_id, ranks) values (gen_random_uuid(), '{}'); raise exception 'FAILED: someone can write as another person'; exception when insufficient_privilege then null; end;
+  begin update public.profiles set ranks = jsonb_build_object('x', repeat('x', 70000)); raise exception 'FAILED: there is no size limit'; exception when check_violation then null; end;
+  begin update public.profiles set ranks = '[]'; raise exception 'FAILED: any shape is allowed'; exception when check_violation then null; end;
+end $$;
+reset role;
+select pg_temp.want('saving again replaces only your own ranks', (select ranks->>'vit' from public.profiles where user_id = pg_temp.person(20)) = '2');
+set role anon;
+do $$ begin perform ranks from public.profiles; raise exception 'FAILED: visitors can read ranks'; exception when insufficient_privilege then null; end $$;
+reset role;
+delete from auth.users where id = pg_temp.person(20);
+select pg_temp.want('deleting an account deletes its ranks', not exists (select 1 from public.profiles where user_id = pg_temp.person(20)));
 \echo all passed

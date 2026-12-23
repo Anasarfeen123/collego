@@ -23,7 +23,7 @@ ONLY = {'KCET': r'UGCET|KCET|engineering'}
 # The furthest stage a notice shows. Each stage is reported once.
 STAGES = [('cutoffs', r'cut-?\s?off|opening (and|&|-) closing|closing rank|orcr|final (seat )?allot|round\s*-?\s*[3-6].*(result|allot)', 'Closing ranks may be out. Follow "Update it for a new year" in the README.'),
           ('results', r'result|score\s?card|rank list|percentile|nta score', 'Results may be out. Check for marks and ranks to add to data/marks-*.csv.'),
-          ('announced', r'', 'The exam has been announced. Nothing to update yet, but note the dates.')]
+          ('announced', r'', 'The exam has been announced. Add its dates to public/exams.js and change CHECKED.')]
 
 def notices(url):
     request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (exam notice check)'})

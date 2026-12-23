@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { MOST, readRank, readScore } from '../public/engine.js';
+import { CHECKED, GUIDES, coming, daysTo, today } from '../public/exams.js';
+
+const file = (p) => readFileSync(new URL(`../public/${p}`, import.meta.url), 'utf8'), has = (p) => existsSync(new URL(`../public/${p}`, import.meta.url));
+
+test('a rank box only takes whole ranks that could exist', () => {
+  for (const [text, want] of [['15,000', 15000], ['1,60,000', 160000], [' 42 ', 42], ['', 0], ['1', 1], ['2000000', 2000000]]) assert.equal(readRank(text, MOST.main), want);
+  for (const text of ['15.5', '-5', '0', '1e4', '0x10', 'abc', '12a', '2000001', '९', '<b>1</b>']) assert.ok(Number.isNaN(readRank(text, MOST.main)), text);
+});
+test('a marks or percentile box only takes what the exam can give', () => {
+  assert.equal(readScore('150', 300), 150); assert.equal(readScore('', 300), null); assert.equal(readScore('0', 300), 0); assert.equal(readScore('98.1234567', 100, 7), 98.1234567); assert.equal(readScore('98.', 100, 7), 98); assert.equal(readScore('100', 100, 7), 100);
+  for (const [t, m, d] of [['301', 300, 0], ['150.5', 300, 0], ['-1', 300, 0], ['1e2', 300, 0], ['100.1', 100, 7], ['98.12345678', 100, 7], ['.', 100, 7], ['abc', 300, 0]]) assert.ok(Number.isNaN(readScore(t, m, d)), t);
+});
+test('exam dates are real days in order, and each guide names an official site', () => {
+  for (const [id, g] of Object.entries(GUIDES)) {
+    assert.match(g.site, /^https:\/\/[\w.]+\.(nic\.in|ac\.in|gov\.in)\//, id); assert.match(g.source[0], /^https:/);
+    for (const [start, end] of g.dates) { for (const d of [start, end || start]) assert.equal(new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10), d); assert.ok((end || start) >= start); }
+  }
+  assert.ok(CHECKED <= today());
+});
+test('dates drop off once they have passed, by the day in India', () => {
+  assert.equal(today(new Date('2026-12-30T19:00:00Z')), '2026-12-31'); assert.equal(daysTo('2027-01-20', '2026-12-23'), 28);
+  assert.ok(coming('2027-01-28').some((d) => d.what === 'Session 1 exam')); assert.ok(!coming('2027-01-29').some((d) => d.what === 'Session 1 exam')); assert.deepEqual(coming('2030-01-01'), []);
+  const all = coming('2026-12-23'); assert.deepEqual(all, [...all].sort((a, b) => a.start.localeCompare(b.start) || a.end.localeCompare(b.end)));
+});
+test('every icon and file the page asks for exists', () => {
+  const ids = new Set([...file('icons.svg').matchAll(/id="([\w-]+)"/g)].map((m) => m[1]));
+  for (const m of (file('index.html') + file('app.js')).matchAll(/icons\.svg#([\w-]+)|icon\('([\w-]+)'\)|, '([a-z]+)'\)[,)]/g)) { const name = m[1] || m[2]; if (name) assert.ok(ids.has(name), name); }
+  for (const list of [/EXAM_ICONS = \{([^}]+)/, /FIELD_ICONS = \{([^}]+)/]) for (const m of file('app.js').match(list)[1].matchAll(/: '([a-z]+)'/g)) assert.ok(ids.has(m[1]), m[1]);
+  for (const f of file('sw.js').match(/addAll\(\[([^\]]+)/)[1].matchAll(/'([^']+)'/g)) assert.ok(f[1] === './' || has(f[1]), f[1]);
+  for (const i of JSON.parse(file('site.webmanifest')).icons) assert.ok(has(i.src), i.src);
+  for (const m of file('index.html').matchAll(/(?:href|src)="([\w./-]+\.\w+)"/g)) assert.ok(has(m[1]), m[1]);
+});

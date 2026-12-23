@@ -8,7 +8,7 @@ export const preview = !ready && ['localhost', '127.0.0.1'].includes(location.ho
 export const on = ready || preview;
 
 const store = (name) => ({ get: () => { try { return JSON.parse(localStorage.getItem(name)); } catch { return null; } }, set: (v) => { try { if (v) localStorage.setItem(name, JSON.stringify(v)); else localStorage.removeItem(name); } catch { /* private browsing */ } } });
-const session = store('collego-google'), draft = store('collego-draft'), verifier = store('collego-verifier'), fake = store('collego-preview');
+const session = store('collego-google'), draft = store('collego-draft'), verifier = store('collego-verifier'), fake = store('collego-preview'), fakeRanks = store('collego-preview-ranks');
 const ask = (path, options = {}) => fetch(SUPABASE_URL + path, { ...options, headers: { apikey: SUPABASE_KEY, 'content-type': 'application/json', ...options.headers } });
 
 /* ---------- Google sign-in, through Supabase ---------- */
@@ -66,9 +66,24 @@ export async function remove(id) {
   const r = await ask(`/rest/v1/results?id=eq.${id}`, { method: 'DELETE', headers: { authorization: `Bearer ${await access()}` } }).catch(() => null); return !!r?.ok;
 }
 export async function forget() {
-  if (preview) { fake.set(null); session.set(null); return true; }
+  if (preview) { fake.set(null); fakeRanks.set(null); session.set(null); return true; }
   const r = await send({ forget: true }); if (r.saved) session.set(null); return !!r.saved;
 }
+/* ---------- your own ranks and choices, on every device ---------- */
+/** What's saved: an object, undefined when there's nothing yet, or null when it couldn't be read. */
+export async function savedRanks() {
+  if (preview) return fakeRanks.get() || undefined;
+  const t = await access(); if (!t) return null;
+  const r = await ask('/rest/v1/profiles?select=ranks', { headers: { authorization: `Bearer ${t}` } }).catch(() => null);
+  return r?.ok ? (await r.json())[0]?.ranks : null;
+}
+export async function keepRanks(ranks) {
+  if (preview) { fakeRanks.set(ranks); return true; }
+  const t = await access(); if (!t) return false;
+  const r = await ask('/rest/v1/profiles?on_conflict=user_id', { method: 'POST', headers: { authorization: `Bearer ${t}`, prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ ranks }) }).catch(() => null);
+  return !!r?.ok;
+}
+
 const asked = {};
 /** What at least five students said, in bands. Empty when nobody has yet. */
 export function bands(exam, year, shift = '') {
