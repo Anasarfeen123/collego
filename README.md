@@ -176,7 +176,6 @@ Students can keep their ranks and choices in an account, and add their own marks
 | `data/` | The original tables, notices and VIT reports |
 | `tools/` | Scripts that download and prepare the data |
 | `supabase/` | The database and server function for results students add |
-| `prototype/` | The first design of Collego, which used made-up data |
 
 ## Credits
 
