@@ -1,10 +1,16 @@
+<div align="center">
+
 # Collego
 
 Enter your JEE, NEET, KCET or VITEEE rank and see which colleges it could get you, using real closing ranks.
 
-**[Open Collego](https://anasarfeen123.github.io/collego/)**
+[![Open Collego](https://img.shields.io/badge/Open%20Collego-a84b00?style=for-the-badge)](https://anasarfeen123.github.io/collego/)
+
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-59636e)](LICENSE)
 
 ![Collego showing colleges for a JEE rank. A vertical line marks the rank, and each college is a dot on one side of it or the other.](docs/screenshot.png)
+
+</div>
 
 Your rank is the line down the page. Seats that closed after it are on the green side, so you'd have got in. Seats that closed before it are on the other side.
 
