@@ -1,0 +1,226 @@
+/** Works out which seats a rank could reach. No page code here, so it can be tested on its own. */
+
+const FEMALE = 4, THIS = 5, LAST = 6, BEFORE = 7, FIRST = 8;
+export const CHANCES = [
+  { id: 'reach', from: 0.08, name: 'Reach' },
+  { id: 'close', from: 0.3, name: 'Could go either way' },
+  { id: 'good', from: 0.6, name: 'Good chance' },
+  { id: 'safe', from: 0.9, name: 'Safe' },
+];
+const size = (closing) => (closing < 100 ? 0 : closing < 1000 ? 1 : closing < 10000 ? 2 : 3);
+
+/** The share of past seats like this one that would have closed at or after your rank, judging by how far closing ranks moved in a year. */
+export const chance = (rank, closing, open, moves) => stayed(moves[`${open ? 'open' : 'reserved'}${size(closing)}`], rank / closing);
+function stayed(spread, need) {
+  if (need <= spread[0]) return 1;
+  if (need > spread.at(-1)) return 0;
+  const i = spread.findIndex((v) => v >= need);
+  const part = spread[i] === spread[i - 1] ? 0 : (need - spread[i - 1]) / (spread[i] - spread[i - 1]);
+  return 1 - (i - 1 + part) / (spread.length - 1);
+}
+export const band = (p) => CHANCES.findLast((c) => p >= c.from)?.id;
+
+// These two split their home-state seats, so people from these places have a quota of their own there.
+const SPLIT = { 'NIT Goa': ['Goa'], 'NIT Srinagar': ['Jammu and Kashmir', 'Ladakh'] };
+
+/** Whether someone from this state can use a quota at an institute. `split` lists states with a quota of their own there. */
+export function eligible(quota, home, state, fixed, split = []) {
+  if (quota === 'AI') return true;
+  if (fixed[quota]) return fixed[quota].includes(state);
+  if (quota === 'HS') return home.includes(state);
+  return !home.includes(state) && !split.includes(state);
+}
+
+/**
+ * you: { main: {crl, category, pwd}, advanced: {crl, category, pwd}, category: 'GEN'|'EWS'|'OBC-NCL'|'SC'|'ST', pwd, female, state }
+ * Returns one entry per course, with the pool that gives the best chance first.
+ */
+export function options(data, you) {
+  const found = new Map();
+  for (const row of data.rows) {
+    const [i, c, q, s] = row;
+    const place = data.institutes[i], seat = data.seats[s], quota = data.quotas[q];
+    if (row[FEMALE] && !you.female) continue;
+    const pwd = seat.endsWith('(PwD)'), group = seat.replace(' (PwD)', '');
+    if (pwd ? !you.pwd || group !== (you.category === 'GEN' ? 'OPEN' : you.category) : group !== 'OPEN' && group !== you.category) continue;
+    const ranks = place[1] === 'iit' ? you.advanced : you.main;
+    const rank = pwd ? ranks.pwd : group === 'OPEN' ? ranks.crl : ranks.category;
+    if (!rank) continue;
+    if (!eligible(quota, place[2], you.state, data.fixed, SPLIT[place[0]])) continue;
+    const pool = { seat, quota, female: !!row[FEMALE], rank, closing: [row[BEFORE], row[LAST], row[THIS]], first: row[FIRST], p: chance(rank, row[THIS], group === 'OPEN', data.moves), ratio: row[THIS] / rank };
+    const key = `${place[0]}|${data.courses[c][0]}|${data.courses[c][1]}`;
+    if (!found.has(key)) found.set(key, { key, institute: place[0], kind: place[1], course: data.courses[c][0], degree: data.courses[c][1], field: data.courses[c][2], pools: [] });
+    found.get(key).pools.push(pool);
+  }
+  return rate([...found.values()]);
+}
+function rate(list) {
+  for (const o of list) { o.pools.sort((a, b) => b.ratio - a.ratio); o.p = Math.max(...o.pools.map((x) => x.p)); o.best = o.pools.find((x) => x.p === o.p); o.ratio = o.best.ratio; o.band = band(o.p); }
+  return list.sort((a, b) => a.ratio - b.ratio);
+}
+
+const NEET_KINDS = ['nit', 'iit', 'other'], NEET_QUOTAS = ['AIQ', 'Open', 'Deemed'];
+const neetSize = (closing) => (closing < 1000 ? 0 : closing < 30000 ? 1 : closing < 200000 ? 2 : 3);
+/** NEET all India counselling. Everyone has one rank here, whatever their category. you: { rank, category, pwd } */
+export function neetOptions(data, you) {
+  const found = new Map();
+  if (!you.rank) return [];
+  for (const [i, c, q, s, now, last, before, first] of data.rows) {
+    const seat = data.categories[s], group = seat.replace(' PwD', '');
+    if (seat.endsWith('PwD') && !you.pwd) continue;
+    if (group !== 'Open' && group !== you.category.replace('-NCL', '')) continue;
+    const type = `${q === 2 ? 'deemed' : s === 0 ? 'open' : s < 5 ? 'reserved' : 'pwd'}${neetSize(now)}`;
+    const pool = { seat: seat === 'Open' ? 'OPEN' : seat.replace(' PwD', ' (PwD)'), quota: NEET_QUOTAS[q], female: false, rank: you.rank, closing: [before, last, now], first, p: Math.min(...data.moves.map((m) => stayed(m[type], you.rank / now))), ratio: now / you.rank };
+    const institute = data.colleges[i], course = data.courses[c], key = `${institute}|${course}|${q === 2 ? 'Private' : ''}`;
+    if (!found.has(key)) found.set(key, { key, institute, kind: NEET_KINDS[q], course, degree: q === 2 ? 'private seat' : 'government seat', field: course, pools: [] });
+    found.get(key).pools.push(pool);
+  }
+  return rate([...found.values()]);
+}
+
+const kcetSize = (closing) => (closing < 5000 ? 0 : closing < 25000 ? 1 : closing < 80000 ? 2 : 3);
+const KCET_GROUPS = { GM: 'General merit', 1: 'Category 1', S1: 'SC (A)', S2: 'SC (B)', S3: 'SC (C, 80% part)', S4: 'SC (C, 20% part)' };
+/** KCET engineering, outside Kalyana Karnataka. One rank for everyone. you: { rank, category: 'GM' | '1' | '2A' ... 'S1' ... 'ST', rural, kannada } */
+export function kcetOptions(data, you) {
+  if (!you.rank) return [];
+  const list = [];
+  for (const [i, c, cells] of data.rows) {
+    const pools = [];
+    for (const [s, now, last, before, first] of cells) {
+      const code = data.categories[s], group = code.slice(0, -1), kind = code.at(-1);
+      if (group !== 'GM' && group !== you.category) continue;
+      if ((kind === 'R' && !you.rural) || (kind === 'K' && !you.kannada)) continue;
+      const seat = code === 'GMG' ? 'OPEN' : (KCET_GROUPS[group] || group) + { G: '', R: ', rural', K: ', Kannada medium' }[kind];
+      pools.push({ seat, quota: 'AI', female: false, rank: you.rank, closing: [before, last, now], first, p: stayed(data.moves[`${group === 'GM' ? 'gm' : 'res'}${kcetSize(now)}`], you.rank / now), ratio: now / you.rank });
+    }
+    if (!pools.length) continue;
+    const [institute, type, code] = data.colleges[i], [course, field] = data.courses[c];
+    list.push({ key: `${institute}|${course}|KEA code ${code}`, institute, kind: type, course, degree: `KEA code ${code}`, field, pools });
+  }
+  return rate(list);
+}
+
+/** The first choice on a list that a rank would have won, going by the last round's closing ranks. */
+export const wouldGet = (list) => list.findIndex((o) => o && o.pools.some((p) => p.closing[2] >= p.rank));
+
+/** VIT: the cheapest fee category in which somebody with this rank or a later one reported a seat. */
+export function vitOptions(vit, rank) {
+  return vit.map(([campus, branch, categories]) => {
+    const got = categories.findIndex((ranks) => ranks.some((r) => r >= rank));
+    const all = categories.flat();
+    return { campus, branch, categories, category: got + 1, proof: got < 0 ? null : Math.min(...categories[got].filter((r) => r >= rank)), last: Math.max(...all), reports: all.length };
+  }).sort((a, b) => (a.category === 0) - (b.category === 0) || b.reports - a.reports || a.last - b.last);
+}
+
+/* ---------- marks to rank ---------- */
+/** Three figures is as exact as a guess from marks deserves. */
+export const roughly = (n) => { const step = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 2); return Math.round(n / step) * step; };
+
+/** JEE Main: a percentile is the share of people at or below you, so the rest are ahead of you. */
+export const mainRank = (percentile, candidates) => Math.max(1, Math.round((100 - percentile) / 100 * candidates));
+
+/** JEE Advanced: the report gives the marks at every 100th rank, so marks fall between two of them. Null means too low for the list. */
+export function advancedRank(points, marks) {
+  if (marks < points.at(-1)[1]) return null;
+  const above = points.findLast(([, m]) => m > marks), below = points.find(([, m]) => m < marks);
+  const from = above ? above[0] + 1 : 1;
+  return [from, Math.max(from, below ? below[0] - 1 : points.at(-1)[0])];
+}
+
+/** NEET: NTA gives the marks at some ranks. Ranks grow by a steady multiple between them. Null means NTA's figures stop before these marks. */
+export function neetRank(points, marks) {
+  if (marks >= points[0][1]) return 1;
+  const i = points.findIndex(([, m]) => m <= marks);
+  if (i < 0) return null;
+  const [r1, m1] = points[i - 1], [r2, m2] = points[i];
+  return Math.round(r1 * (r2 / r1) ** ((m1 - marks) / (m1 - m2)));
+}
+
+/** The estimates of marks for a percentile are this many marks out, going by the two shifts NTA has given figures for. */
+export const SLACK = 5;
+/**
+ * JEE Main marks to percentile. `tables` holds every estimate for the shifts in question, each a list of [percentile, marks] from the top down.
+ * Returns the lowest and highest percentile they allow. Null means it's past the end of the tables: `floor` and `top` say where they end.
+ */
+export function shiftPercentile(tables, marks) {
+  const at = (points, m) => {
+    if (m >= points[0][1]) return m === points[0][1] ? points[0][0] : Infinity;
+    const i = points.findIndex(([, x]) => x <= m);
+    if (i < 0) return -Infinity;
+    const [p1, m1] = points[i - 1], [p2, m2] = points[i];
+    return p2 + (p1 - p2) * (m - m2) / (m1 - m2);
+  };
+  const low = Math.min(...tables.map((t) => at(t, marks - SLACK))), high = Math.max(...tables.map((t) => Math.max(t.at(-1)[0], at(t, marks + SLACK))));
+  const floor = Math.max(...tables.map((t) => t.at(-1)[0])), top = Math.min(...tables.map((t) => t[0][0]));
+  return { low: low === -Infinity ? null : Math.min(low, top), high: high === Infinity ? null : high, floor, top };
+}
+
+/** The marks a percentile took in these shifts, as [fewest, most]. Null if no table reaches it. */
+export function marksFor(tables, percentile) {
+  const found = tables.flatMap((points) => {
+    const i = points.findIndex(([p]) => p <= percentile);
+    if (i < 0 || (i === 0 && points[0][0] < percentile)) return [];
+    if (points[i][0] === percentile) return [points[i][1]];
+    const [p1, m1] = points[i - 1], [p2, m2] = points[i];
+    return [m2 + (m1 - m2) * (percentile - p2) / (p1 - p2)];
+  });
+  return found.length ? [Math.round(Math.min(...found)) - SLACK, Math.round(Math.max(...found)) + SLACK] : null;
+}
+
+/* ---------- browsing, filtering and sorting ---------- */
+/** Every course in a data file, whoever you are, with its general closing ranks (the easiest general pool). `exam` is 'main', 'advanced', 'neet' or 'kcet'. */
+export function catalog(exam, data) {
+  const found = new Map();
+  const add = (institute, kind, course, degree, field, key, closing, general) => {
+    let c = found.get(key);
+    if (!c) found.set(key, c = { key, institute, kind, course, degree, field, closing: null });
+    if (general && (!c.closing || closing[2] > c.closing[2])) c.closing = closing;
+  };
+  if (exam === 'neet') for (const [i, c, q, s, now, last, before] of data.rows) { const n = data.colleges[i], k = data.courses[c]; add(n, NEET_KINDS[q], k, q === 2 ? 'private seat' : 'government seat', k, `${n}|${k}|${q === 2 ? 'Private' : ''}`, [before, last, now], s === 0); }
+  else if (exam === 'kcet') for (const [i, c, cells] of data.rows) { const [n, type, code] = data.colleges[i], [k, field] = data.courses[c]; for (const [s, now, last, before] of cells) add(n, type, k, `KEA code ${code}`, field, `${n}|${k}|KEA code ${code}`, [before, last, now], data.categories[s] === 'GMG'); }
+  else for (const row of data.rows) {
+    const [n, kind] = data.institutes[row[0]], [k, degree, field] = data.courses[row[1]];
+    if ((kind === 'iit') === (exam === 'advanced')) add(n, kind, k, degree, field, `${n}|${k}|${degree}`, [row[BEFORE], row[LAST], row[THIS]], data.seats[row[3]] === 'OPEN' && !row[FEMALE]);
+  }
+  return [...found.values()];
+}
+
+/** Every pool one college offers, for its own page. `group` is a category as the data file spells it, like 'OPEN', 'OBC' or 'GMG'. */
+export function seatsAt(exam, data, name, group, female = false) {
+  const list = [];
+  if (exam === 'neet') { for (const [i, c, q, s, now, last, before, first] of data.rows) if (data.colleges[i] === name && data.categories[s] === group) list.push({ key: `${name}|${data.courses[c]}|${q === 2 ? 'Private' : ''}`, course: data.courses[c], field: data.courses[c], degree: q === 2 ? 'private seat' : 'government seat', quota: '', closing: [before, last, now], first }); }
+  else if (exam === 'kcet') { for (const [i, c, cells] of data.rows) if (data.colleges[i][0] === name) for (const [s, now, last, before, first] of cells) if (data.categories[s] === group) list.push({ key: `${name}|${data.courses[c][0]}|KEA code ${data.colleges[i][2]}`, course: data.courses[c][0], field: data.courses[c][1], degree: `KEA code ${data.colleges[i][2]}`, quota: '', closing: [before, last, now], first }); }
+  else data.rows.forEach((row, at) => {
+    const [i, c, q, s] = row;
+    if (data.institutes[i][0] !== name || data.seats[s] !== group || (row[FEMALE] && !female)) return;
+    const [course, degree, field] = data.courses[c];
+    list.push({ key: `${name}|${course}|${degree}`, course, field, degree, quota: data.quotas[q], female: !!row[FEMALE], closing: [row[BEFORE], row[LAST], row[THIS]], first: row[FIRST], at });
+  });
+  return list.sort((a, b) => a.closing[2] - b.closing[2]);
+}
+
+export const NO_FILTERS = { words: '', kinds: [], fields: [], courses: [], places: [], degrees: [], nirf: 0 };
+/** Keeps what matches every filter. `about(name)` gives a college's { place, nirf }. Ticking several things in one group means any of them. */
+export function narrow(list, filters, about = () => ({})) {
+  const f = { ...NO_FILTERS, ...filters }, words = f.words.toLowerCase().split(/\s+/).filter(Boolean), any = (v, x) => !v.length || v.includes(x);
+  return list.filter((o) => {
+    const info = about(o.institute) || {};
+    return any(f.kinds, o.kind) && any(f.places, info.place) && any(f.degrees, o.degree)
+      && ((!f.fields.length && !f.courses.length) || f.fields.includes(o.field) || f.courses.includes(o.course))
+      && (!f.nirf || (info.nirf && info.nirf <= f.nirf))
+      && (!words.length || words.every((w) => `${o.institute} ${o.course} ${o.kind} ${o.degree} ${info.place || ''}`.toLowerCase().includes(w)));
+  });
+}
+
+const closingOf = (o) => (o.best || o).closing || [0, 0, 0];
+/** How far a seat's closing rank moved in the last year. Over 1 means it got easier. */
+export const shift = (o) => { const [, last, now] = closingOf(o); return last && now ? now / last : 0; };
+export const SORTS = {
+  hard: ['Hardest to get first', (a, b) => (a.ratio ?? closingOf(a)[2]) - (b.ratio ?? closingOf(b)[2])],
+  safe: ['Safest first', (a, b) => (b.ratio ?? closingOf(b)[2]) - (a.ratio ?? closingOf(a)[2])],
+  nirf: ['Best NIRF rank first', (a, b, about) => (about(a.institute)?.nirf || 1e9) - (about(b.institute)?.nirf || 1e9)],
+  easier: ['Got easier since 2025', (a, b) => shift(b) - shift(a)],
+  name: ['College name, A to Z', (a, b) => a.institute.localeCompare(b.institute)],
+};
+/** A sorted copy. Ties fall back to the hardest first. */
+export const order = (list, by, about = () => ({})) => [...list].sort((a, b) => (SORTS[by] || SORTS.hard)[1](a, b, about) || SORTS.hard[1](a, b));

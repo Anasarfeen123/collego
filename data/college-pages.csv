@@ -1,0 +1,964 @@
+exam,college,article,state
+jee,"Assam University, Silchar",Assam University,Assam
+jee,IIIT Gwalior,Atal Bihari Vajpayee Indian Institute of Information Technology and Management,Madhya Pradesh
+jee,"Birla Institute of Technology, Deoghar Off-Campus","Birla Institute of Technology, Deoghar",Jharkhand
+jee,"Birla Institute of Technology, Mesra, Ranchi","Birla Institute of Technology, Mesra",Jharkhand
+jee,"Birla Institute of Technology, Patna Off-Campus","Birla Institute of Technology, Patna",Bihar
+jee,CU Jharkhand,Central University of Jharkhand,Jharkhand
+jee,Central University of Haryana,Central University of Haryana,Haryana
+jee,Central University of Jammu,Central University of Jammu,Jammu and Kashmir
+jee,Central University of Karnataka,Central University of Karnataka,Karnataka
+jee,"Central University of Punjab, Bathinda",Central University of Punjab,Punjab
+jee,"Central University of Rajasthan, Rajasthan",Central University of Rajasthan,Rajasthan
+jee,CIT Kokrajhar,"Central Institute of Technology, Kokrajhar",Assam
+jee,CSVTU Bhilai,Chhattisgarh Swami Vivekanand Technical University,Chhattisgarh
+jee,NIT Jalandhar,Dr. B. R. Ambedkar National Institute of Technology Jalandhar,Punjab
+jee,"Gati Shakti Vishwavidyalaya, Vadodara",Gati Shakti Vishwavidyalaya,Gujarat
+jee,"Ghani Khan Choudhary Institute of Engineering and Technology, Malda, West Bengal",Ghani Khan Choudhury Institute of Engineering & Technology,West Bengal
+jee,"Gurukula Kangri Vishwavidyalaya, Haridwar",Gurukul Kangri University,Uttarakhand
+jee,IIIT Manipur,"Indian Institute of Information Technology, Manipur",Manipur
+jee,"Indian Institute of Carpet Technology, Bhadohi",,Uttar Pradesh
+jee,IIEST Shibpur,"Indian Institute of Engineering Science and Technology, Shibpur",West Bengal
+jee,"Indian Institute of Handloom Technology(IIHT), Varanasi",,Uttar Pradesh
+jee,"Indian Institute of Handloom Technology, Salem",,Tamil Nadu
+jee,IIIT Nagpur,"Indian Institute of Information Technology, Nagpur",Maharashtra
+jee,IIIT Pune,"Indian Institute of Information Technology, Pune",Maharashtra
+jee,IIIT Ranchi,"Indian Institute of Information Technology, Ranchi",Jharkhand
+jee,IIIT Sri City,"Indian Institute of Information Technology, Sri City",Andhra Pradesh
+jee,IIIT Kota,"Indian Institute of Information Technology, Kota",Rajasthan
+jee,IIIT Bhagalpur,"Indian Institute of Information Technology, Bhagalpur",Bihar
+jee,IIIT Bhopal,"Indian Institute of Information Technology, Bhopal",Madhya Pradesh
+jee,IIIT Kurnool,"Indian Institute of Information Technology, Design and Manufacturing, Kurnool",Andhra Pradesh
+jee,IIIT Guwahati,"Indian Institute of Information Technology, Guwahati",Assam
+jee,IIIT Lucknow,"Indian Institute of Information Technology, Lucknow",Uttar Pradesh
+jee,IIIT Surat,"Indian Institute of Information Technology, Surat",Gujarat
+jee,IIIT Tiruchirappalli,"Indian Institute of Information Technology, Tiruchirappalli",Tamil Nadu
+jee,IIIT Dharwad,"Indian Institute of Information Technology, Dharwad",Karnataka
+jee,IIIT Kalyani,"Indian Institute of Information Technology, Kalyani",West Bengal
+jee,IIIT Sonepat,"Indian Institute of Information Technology, Sonepat",Haryana
+jee,IIIT Kottayam,"Indian Institute of Information Technology, Kottayam",Kerala
+jee,IIIT Una,"Indian Institute of Information Technology, Una",Himachal Pradesh
+jee,IIIT Vadodara,"Indian Institute of Information Technology, Vadodara",Gujarat
+jee,IIIT Agartala,"Indian Institute of Information Technology, Agartala",Tripura
+jee,IIIT Allahabad,"Indian Institute of Information Technology, Allahabad",Uttar Pradesh
+jee,IIIT Kancheepuram,"Indian Institute of Information Technology, Design and Manufacturing, Kancheepuram",Tamil Nadu
+jee,"IIIT Vadodara, Diu campus",,Daman and Diu
+jee,IISc Bangalore,Indian Institute of Science,Karnataka
+jee,IIT (BHU) Varanasi,IIT (BHU) Varanasi,Uttar Pradesh
+jee,IIT (ISM) Dhanbad,IIT (ISM) Dhanbad,Jharkhand
+jee,IIT Bhilai,IIT Bhilai,Chhattisgarh
+jee,IIT Bhubaneswar,IIT Bhubaneswar,Odisha
+jee,IIT Bombay,IIT Bombay,Maharashtra
+jee,IIT Delhi,IIT Delhi,Delhi
+jee,IIT Dharwad,IIT Dharwad,Karnataka
+jee,IIT Gandhinagar,IIT Gandhinagar,Gujarat
+jee,IIT Goa,IIT Goa,Goa
+jee,IIT Guwahati,IIT Guwahati,Assam
+jee,IIT Hyderabad,IIT Hyderabad,Telangana
+jee,IIT Indore,IIT Indore,Madhya Pradesh
+jee,IIT Jammu,IIT Jammu,Jammu and Kashmir
+jee,IIT Jodhpur,IIT Jodhpur,Rajasthan
+jee,IIT Kanpur,IIT Kanpur,Uttar Pradesh
+jee,IIT Kharagpur,IIT Kharagpur,West Bengal
+jee,IIT Madras,IIT Madras,Tamil Nadu
+jee,IIT Mandi,IIT Mandi,Himachal Pradesh
+jee,IIT Palakkad,IIT Palakkad,Kerala
+jee,IIT Patna,IIT Patna,Bihar
+jee,IIT Roorkee,IIT Roorkee,Uttarakhand
+jee,IIT Ropar,IIT Ropar,Punjab
+jee,IIT Tirupati,IIT Tirupati,Andhra Pradesh
+jee,IIIT Raichur,"Indian Institute of Information Technology, Raichur",Karnataka
+jee,"ICT Mumbai, Odisha campus",,Odisha
+jee,"Dr. H. S. Gour University, Sagar",Dr. Hari Singh Gour University,Madhya Pradesh
+jee,"Institute of Infrastructure, Technology, Research and Management-Ahmedabad","Institute of Infrastructure, Technology, Research and Management",Gujarat
+jee,International IIIT Bhubaneswar,"International Institute of Information Technology, Bhubaneswar",Odisha
+jee,International IIIT Naya Raipur,"International Institute of Information Technology, Naya Raipur",Chhattisgarh
+jee,Islamic University of Science and Technology Kashmir,Islamic University of Science & Technology,Jammu and Kashmir
+jee,"JK Institute, University of Allahabad",University of Allahabad,Uttar Pradesh
+jee,"Jawaharlal Nehru University, Delhi",Jawaharlal Nehru University,Delhi
+jee,MNIT Jaipur,"Malaviya National Institute of Technology, Jaipur",Rajasthan
+jee,MANIT Bhopal,Maulana Azad National Institute of Technology,Madhya Pradesh
+jee,"Mizoram University, Aizawl",Mizoram University,Mizoram
+jee,MNNIT Allahabad,Motilal Nehru National Institute of Technology Allahabad,Uttar Pradesh
+jee,"National Institute of Advanced Manufacturing Technology, Ranchi",National Institute of Advanced Manufacturing Technology,Jharkhand
+jee,NIELIT Agartala,,Tripura
+jee,NIELIT Aizawl,,Mizoram
+jee,NIELIT Ajmer (Rajasthan),,Rajasthan
+jee,NIELIT Aurangabad (Maharashtra),,Maharashtra
+jee,NIELIT Calicut,,Kerala
+jee,NIELIT Gorakhpur (UP),,Uttar Pradesh
+jee,NIELIT Imphal,,Manipur
+jee,NIELIT Kohima,,Nagaland
+jee,NIELIT Patna (Bihar),,Bihar
+jee,NIELIT Ropar (Punjab),,Punjab
+jee,NIELIT Srinagar,,Jammu and Kashmir
+jee,NIFTEM Kundli,"National Institute of Food Technology Entrepreneurship and Management, Kundli",Haryana
+jee,NIFTEM Thanjavur,"National Institute of Food Technology, Entrepreneurship and Management, Thanjavur",Tamil Nadu
+jee,National Institute of Technical Teachers Training and Research Bhopal,,Madhya Pradesh
+jee,NIT Agartala,"National Institute of Technology, Agartala",Tripura
+jee,NIT Arunachal Pradesh,"National Institute of Technology, Arunachal Pradesh",Arunachal Pradesh
+jee,NIT Calicut,"National Institute of Technology, Calicut",Kerala
+jee,NIT Delhi,"National Institute of Technology, Delhi",Delhi
+jee,NIT Durgapur,"National Institute of Technology, Durgapur",West Bengal
+jee,NIT Goa,"National Institute of Technology, Goa",Goa
+jee,NIT Hamirpur,"National Institute of Technology, Hamirpur",Himachal Pradesh
+jee,"NIT Karnataka, Surathkal","National Institute of Technology, Karnataka",Karnataka
+jee,NIT Meghalaya,"National Institute of Technology, Meghalaya",Meghalaya
+jee,NIT Nagaland,"National Institute of Technology, Nagaland",Nagaland
+jee,NIT Patna,"National Institute of Technology, Patna",Bihar
+jee,NIT Puducherry,"National Institute of Technology, Puducherry",Puducherry
+jee,NIT Raipur,"National Institute of Technology, Raipur",Chhattisgarh
+jee,NIT Sikkim,"National Institute of Technology, Sikkim",Sikkim
+jee,NIT Andhra Pradesh,"National Institute of Technology, Andhra Pradesh",Andhra Pradesh
+jee,NIT Jamshedpur,"National Institute of Technology, Jamshedpur",Jharkhand
+jee,NIT Kurukshetra,"National Institute of Technology, Kurukshetra",Haryana
+jee,NIT Manipur,"National Institute of Technology, Manipur",Manipur
+jee,NIT Mizoram,"National Institute of Technology, Mizoram",Mizoram
+jee,NIT Rourkela,"National Institute of Technology, Rourkela",Odisha
+jee,NIT Silchar,"National Institute of Technology, Silchar",Assam
+jee,NIT Srinagar,"National Institute of Technology, Srinagar",Jammu and Kashmir
+jee,NIT Tiruchirappalli (Trichy),"National Institute of Technology, Tiruchirappalli",Tamil Nadu
+jee,NIT Uttarakhand,"National Institute of Technology, Uttarakhand",Uttarakhand
+jee,NIT Warangal,"National Institute of Technology, Warangal",Telangana
+jee,"NERIST, Arunachal Pradesh",North Eastern Regional Institute of Science and Technology,Arunachal Pradesh
+jee,"North-Eastern Hill University, Shillong",North Eastern Hill University,Meghalaya
+jee,IIIT Jabalpur,"Indian Institute of Information Technology, Design and Manufacturing, Jabalpur",Madhya Pradesh
+jee,"Puducherry Technological University, Puducherry",Puducherry Technological University,Puducherry
+jee,PEC Chandigarh,Punjab Engineering College,Chandigarh
+jee,"Rajiv Gandhi National Aviation University, Fursatganj, Amethi (UP)",Rajiv Gandhi National Aviation University,Uttar Pradesh
+jee,Sant Longowal Institute of Engineering and Technology,Sant Longowal Institute of Engineering and Technology,Punjab
+jee,SVNIT Surat,"Sardar Vallabhbhai National Institute of Technology, Surat",Gujarat
+jee,"School of Engineering, Tezpur University, Napaam, Tezpur",Tezpur University,Assam
+jee,"School of Studies of Engineering and Technology, Guru Ghasidas Vishwavidyalaya, Bilaspur",Guru Ghasidas Vishwavidyalaya,Chhattisgarh
+jee,Shri G. S. Institute of Technology and Science Indore,Shri Govindram Seksaria Institute of Technology and Science,Madhya Pradesh
+jee,"Shri Mata Vaishno Devi University, Katra, Jammu & Kashmir",Shri Mata Vaishno Devi University,Jammu and Kashmir
+jee,University of Hyderabad,University of Hyderabad,Telangana
+jee,VNIT Nagpur,"Visvesvaraya National Institute of Technology, Nagpur",Maharashtra
+neet,"Aarupadai Veedu Medical College, Pondicherry",,Puducherry
+neet,"AB Shetty Memorial Inst. of Dental Sce., Mangaluru",,Karnataka
+neet,"ACS Medical College and Hospital, Chennai",,Tamil Nadu
+neet,ACSR Government Medical College,,Andhra Pradesh
+neet,Agartala Government Dental College,Agartala Government Dental College,Tripura
+neet,Agartala Government Medical College,Agartala Government Medical College,Tripura
+neet,AIIMS Bathinda,"All India Institute of Medical Sciences, Bathinda",Punjab
+neet,"AIIMS Bilaspur Changar Palasiyan, Himachal Pradesh",,Himachal Pradesh
+neet,AIIMS Guwahati,"All India Institute of Medical Sciences, Guwahati",Assam
+neet,AIIMS Jammu,,Jammu and Kashmir
+neet,AIIMS Mangalagiri,"All India Institute of Medical Sciences, Mangalagiri",Andhra Pradesh
+neet,AIIMS Rajkot,"All India Institute of Medical Sciences, Rajkot",Gujarat
+neet,"AIIMS, Bhubaneswar","All India Institute of Medical Sciences, Bhubaneswar",Odisha
+neet,"AIIMS, Bibi Nagar, Hyderabad",,Telangana
+neet,"AIIMS, Deogarh","All India Institute of Medical Sciences, Deoghar",Jharkhand
+neet,"AIIMS, Gorakhpur","All India Institute of Medical Sciences, Gorakhpur",Uttar Pradesh
+neet,"AIIMS, Jodhpur","All India Institute of Medical Sciences, Jodhpur",Rajasthan
+neet,"AIIMS, Kalyani","All India Institute of Medical Sciences, Kalyani",West Bengal
+neet,"AIIMS, Madurai","All India Institute of Medical Sciences, Madurai",Tamil Nadu
+neet,"AIIMS, Nagpur","All India Institute of Medical Sciences, Nagpur",Maharashtra
+neet,"AIIMS, New Delhi","All India Institute of Medical Sciences, Delhi",Delhi
+neet,"AIIMS, Patna","All India Institute of Medical Sciences, Patna",Bihar
+neet,"AIIMS, Rai Bareli",,Uttar Pradesh
+neet,"AIIMS, Raipur","All India Institute of Medical Sciences, Raipur",Chhattisgarh
+neet,"AIIMS, Rishikesh","All India Institute of Medical Sciences, Rishikesh",Uttarakhand
+neet,AIIMS-Bhopal,"All India Institute of Medical Sciences, Bhopal",Madhya Pradesh
+neet,"All India Institute of Medical Sciences, Rewari","All India Institute of Medical Sciences, Rewari",Haryana
+neet,"Amrita School of Dentistry, Kochi",,Kerala
+neet,"Amrita School of Medicine, Elamkara, Kochi",Amrita School of Medicine,Kerala
+neet,"Andaman & Nicobar Islands Institute of Medical Sciences, Port Blair",Andaman and Nicobar Islands Institute of Medical Sciences,Andaman and Nicobar Islands
+neet,"Andhra Medical College, Visakhapatnam",Andhra Medical College,Andhra Pradesh
+neet,"Anugrah Narayan Magadh Medical College, Gaya",,Bihar
+neet,"Assam Medial College, Dibrugarh",Assam Medical College,Assam
+neet,"Atal Bihari Vajpayee Institute of Medical Sciences and Dr. RML Hospital, New Delhi",Atal Bihari Vajpayee Institute of Medical Sciences and Dr. RML Hospital,Delhi
+neet,Autonomous state medical college Amethi,,Uttar Pradesh
+neet,Autonomous State Medical College and Hospital Gonda,,Uttar Pradesh
+neet,Autonomous State Medical College and Hospital Kaushambi,,Uttar Pradesh
+neet,Autonomous State Medical College and Hospital Lakhimpuri kheri,,Uttar Pradesh
+neet,Autonomous State Medical College Kushinagar,,Uttar Pradesh
+neet,Autonomous State Medical College Lalitpur,,Uttar Pradesh
+neet,Autonomous State Medical College Pilibhit,,Uttar Pradesh
+neet,Autonomous State Medical College Pratapgarh,,Uttar Pradesh
+neet,Autonomous State Medical College Society Ghazipur,,Uttar Pradesh
+neet,"Autonomous State Medical College Society, Etah, Uttar Pradesh",,Uttar Pradesh
+neet,"Autonomous State Medical College Society, Fatehpur",,Uttar Pradesh
+neet,"Autonomous State Medical College Society, Hardoi",,Uttar Pradesh
+neet,Autonomous State Medical College Sultanpur,,Uttar Pradesh
+neet,"Autonomous State Medical College, Akbarpur, Kanpur",,Uttar Pradesh
+neet,"Autonomous State Medical College, Siddharthnagar",,Uttar Pradesh
+neet,"Autonomous State Medical College, Sonebhadra",,Uttar Pradesh
+neet,Autonomous State Society Medical College Mirzapur,,Uttar Pradesh
+neet,"B J Medical College, Ahmedabad","B. J. Medical College, Ahmedabad",Gujarat
+neet,"B. J. Government Medical College, Pune","B. J. Medical College, Pune",Maharashtra
+neet,Baba Kina Ram Autonomous State Medical College and Hospital Chandauli,,Uttar Pradesh
+neet,"Bagalkote Medical College and Research Institute Office, Bagalkote",,Karnataka
+neet,"Bangalore Medical College and Research Institute, Bangalore",Bangalore Medical College and Research Institute,Karnataka
+neet,"Bankura Sammilani Medical College, Bankura",Bankura Sammilani Medical College and Hospital,West Bengal
+neet,Barasat Government Medical College & Hospital,Barasat Government Medical College and Hospital,West Bengal
+neet,"Belagavi Institute of Medical Sciences, Belagavi",,Karnataka
+neet,"Bhaarath Medical College & Hospital, Chennai",,Tamil Nadu
+neet,"Bharati Vidyapeeth Deemed University Medical College & Hospital, Sangli",,Maharashtra
+neet,"Bharati Vidyapeeth DU Dental College and Hospt., Pune",,Maharashtra
+neet,"Bharati Vidyapeeth University Medical College, Pune",,Maharashtra
+neet,"Bidar Institute of Medical Sciences, Bidar",Bidar Institute of Medical Sciences,Karnataka
+neet,Bongaigaon Medical College,,Assam
+neet,"BPS Government Medical College for Women, Sonepat",,Haryana
+neet,"BRD Medical College, Gorakhpur",,Uttar Pradesh
+neet,"Bundelkhand Medical College, Sagar",Bundelkhand Medical College,Madhya Pradesh
+neet,"Burdwan Dental College & Hospital, Burdwan",Burdwan Dental College and Hospital,West Bengal
+neet,"Burdwan Medical College, Burdwan",Burdwan Medical College,West Bengal
+neet,"BVDU Dental College and Hospital, Navi Mumbai",,Maharashtra
+neet,"BVDU Dental College and Hospital, Sangli",,Maharashtra
+neet,"Calcutta National Medical College, Kolkata",Calcutta National Medical College,West Bengal
+neet,Central Armed Police Forces Institute of Medical Sciences Maidangarhi (AIIMS CAPFIMS) Asola Delhi,,Delhi
+neet,"Chamrajanagar Institute of Medical Sciences, Karnataka",,Karnataka
+neet,"Chandulal Chandrakar Memorial Government Medical College, Durg",,Chhattisgarh
+neet,"Chengalpattu Medical College, Chengalpattu",Chengalpattu Medical College,Tamil Nadu
+neet,"Chettinad Hospital & Research Institute, Kanchipuram",,Tamil Nadu
+neet,Chettinad Institute of Medical Education and Research,,Tamil Nadu
+neet,"Chhattisgarh Institute of Medical Sciences, Bilaspur",,Chhattisgarh
+neet,"Chikkamagaluru Institute of Medical Sciences, Chikkamagaluru",,Karnataka
+neet,Chitradurga Medical College and Research Institute,,Karnataka
+neet,"Coimbatore Medical College, Coimbatore",Coimbatore Medical College,Tamil Nadu
+neet,"College of Medicine and JNM Hospital, Kalyani, Nadia",College of Medicine & JNM Hospital,West Bengal
+neet,"College of Medicine and Sagore Dutta Hospital, Kolkata",College of Medicine & Sagore Dutta Hospital,West Bengal
+neet,"Coochbehar Government Medical College & Hospital, Coochbehar, WB",,West Bengal
+neet,"Darbhanga Medical College, Lehriasarai",Darbhanga Medical College and Hospital,Bihar
+neet,"Datta Meghe Dental College, Hospital and Research Centre, Wanadongri, Hingna Road, Nagpur",,Maharashtra
+neet,"Datta Meghe Medical College, Nagpur",,Maharashtra
+neet,"DC, RIMS, Imphal",,Manipur
+neet,"Dental Institue, RIMS, Ranchi",,Jharkhand
+neet,"Dhanalakshmi Srinivasan Institute of Medical Sciences and Hospital - Thuraiyur Road, Perambalur",,Tamil Nadu
+neet,"Dharanidhar Medical College and Hospital (previously Government Medical College, Keonjhar)",,Odisha
+neet,"Dhubri Medical College, Dhubri",Dhubri Medical College and Hospital,Assam
+neet,"Diamond Harbour Government Medical College and Hospital, West Bengal",Diamond Harbour Government Medical College and Hospital,West Bengal
+neet,"Diphu Medical College & Hospital, Diphu, Assam",Diphu Medical College and Hospital,Assam
+neet,"Doon Medical College, Dehradun, Uttarakhand",,Uttarakhand
+neet,"Dr B R Ambedkar State Institute of Medical Sciences, SAS Nagar",,Punjab
+neet,"Dr SN Medical College, Jodhpur",Dr. Sampurnanand Medical College,Rajasthan
+neet,"Dr Vaishampayan Memorial Medical College, Solapur",,Maharashtra
+neet,"Dr. Baba Saheb Ambedkar Medical College, Rohini, Delhi",,Delhi
+neet,"Dr. Bhimrao Ramji Ambedkar, Government Medical College, Kannauj, U.P","Dr. Bhimrao Ramji Ambedkar Government Medical College, Kannauj",Uttar Pradesh
+neet,"Dr. D Y Patil Medical College, Hospital and Research Centre, Pimpri, Pune",,Maharashtra
+neet,"Dr. D Y Patil Medical College, Kolhapur",,Maharashtra
+neet,Dr. DY Patil Dental College and Hosp. Navi Mumbai,,Maharashtra
+neet,Dr. DY Patil Dental College and Hosp. Pune,,Maharashtra
+neet,"Dr. Laxminarayan Pandey Government Medical College, Ratlam",,Madhya Pradesh
+neet,Dr. R. Ahmed Dent.Coll & Hosp,,West Bengal
+neet,"Dr. Radhakrishnan Government Medical College, Hamirpur, H.P",Dr. Radhakrishnan Government Medical College,Himachal Pradesh
+neet,"Dr. Rajendar Prasad Government Medical College, Tanda, H.P",,Himachal Pradesh
+neet,Dr. Ram Manohar Lohia Institute of Medical Sciences,Dr. Ram Manohar Lohia Institute of Medical Sciences,Uttar Pradesh
+neet,"Dr. Shankarrao Chavan Government Medical College, Nanded",Dr. Shankarrao Chavan Government Medical College,Maharashtra
+neet,Dr. Ziauddin Ahmed Dental College and Hospital,,Uttar Pradesh
+neet,"Dumka Medical College, Dighi Dumka",,Jharkhand
+neet,"DY Patil University, School of Medicine",,Maharashtra
+neet,"Employees State Insurance Coporation Medical College, Sanath Nagar, Hyderabad",,Telangana
+neet,"Employees State Insurance Corporation Medical College, Bangalore","ESIC Medical College and PGIMSR, Bengaluru",Karnataka
+neet,"Employees State Insurance Corporation Medical College, Faridabad","ESIC Medical College, Faridabad",Haryana
+neet,"Employees State Insurance Corporation Medical College, Gulbarga",,Karnataka
+neet,"Employees State Insurance Corporation Medical College, Joka, Kolkata","ESIC Medical College, Kolkata",West Bengal
+neet,"Employees State Insurance Corporation Medical College, Patna","ESIC Medical College and Hospital, Patna",Bihar
+neet,"ESIC Dental College, Gulbarga",,Karnataka
+neet,"ESIC Medical College & Hospital, Basaidarapur, New Delhi",,Delhi
+neet,"ESIC Medical College & PGIMSR, K.K Nagar, Chennai",,Tamil Nadu
+neet,"ESIC Medical College and Hospital, Andheri",,Maharashtra
+neet,"ESIC Medical College and Hospital, Beltola",,Assam
+neet,"ESIC Medical College and Hospital, Jaipur",,Rajasthan
+neet,"ESIC Medical College and Hospital, Noida",,Uttar Pradesh
+neet,"ESIC Medical College and Hospital, VARANASI",,Uttar Pradesh
+neet,ESIC Medical College Ludhiana,,Punjab
+neet,"ESIC Medical College Naroda Bapunagar, Ahmedabad",,Gujarat
+neet,"Faculty of Den Sci, Kg Med Univ",,Uttar Pradesh
+neet,"Faculty of Dentistry, Jamia Millia Islamia, New Delhi",,Delhi
+neet,"Fakhruddin Ali Ahmed Medical College, Barpeta, Assam",,Assam
+neet,"Gajra Raja Medical College, Gwalior",Gajra Raja Medical College,Madhya Pradesh
+neet,"Gandhi Medical College, Bhopal","Gandhi Medical College, Bhopal",Madhya Pradesh
+neet,"Gandhi Medical College, Secunderabad",Gandhi Medical College and Hospital,Telangana
+neet,"Gauhati Medical College, Guwahati",Gauhati Medical College and Hospital,Assam
+neet,"GITAM Institute of Medical Sciences and Research, Visakhapatnam",,Andhra Pradesh
+neet,"GMERS Medical College, Navsari",,Gujarat
+neet,"GMERS Medical College, Rajpipla",,Gujarat
+neet,"Goa Dental College & Hospital, Goa",,Goa
+neet,"Goa Medical College, Panaji",Goa Medical College,Goa
+neet,"Goverment Dental College & Hospital, Jalgaon",,Maharashtra
+neet,"Goverment Medical College, Sheopur",,Madhya Pradesh
+neet,"Government Allopathic Medical College, Banda, UP",,Uttar Pradesh
+neet,"Government College of Dentistry, Indore",,Madhya Pradesh
+neet,"Government Dc & Research Inst., Bellary",,Karnataka
+neet,Government Den Coll Dental Wing Patiala,,Punjab
+neet,"Government Dental Coll.& Hosp., Jamnagar",,Gujarat
+neet,"Government Dental College & Hospital, Srinagar",,Jammu and Kashmir
+neet,"Government Dental College and Hospital, Vijayawada",,Andhra Pradesh
+neet,Government Dental College Dibrugarh,,Assam
+neet,Government Dental College Hyderabad,,Telangana
+neet,Government Dental College Kannur,,Kerala
+neet,Government dental college Pudukkottai,,Tamil Nadu
+neet,Government Dental College RIMS Kadapa,,Andhra Pradesh
+neet,"Government Dental College, Alappuzha",,Kerala
+neet,"Government Dental College, Jodhpur",,Rajasthan
+neet,"Government Dental College, Kottayam",,Kerala
+neet,"Government Dental College, Kozikode",,Kerala
+neet,"Government Dental College, Raipur",,Chhattisgarh
+neet,"Government Dental College, Shimla",,Himachal Pradesh
+neet,"Government Dental College, Silchar",,Assam
+neet,"Government Dental College, Thrissur",,Kerala
+neet,"Government Dental College, Trivandrum",,Kerala
+neet,"Government Dharmapuri Medical College, Dharmapuri",Government Dharmapuri Medical College,Tamil Nadu
+neet,"Government Erode Medical College & Hospital, Perundurai",Government Erode Medical College,Tamil Nadu
+neet,"Government Institute of Medical Sciences, Kasna, Greater Noida",,Uttar Pradesh
+neet,"Government Medical College & ESIC Hospital, Coimbatore, TamilNadu",,Tamil Nadu
+neet,"Government Medical College & Hospital (Renamed as Bhima Bhoi Medical College & Hospital), Balangir",,Odisha
+neet,"Government Medical College & Hospital (Renamed as Fakir Mohan Medical College & Hospital), Balasore",,Odisha
+neet,Government Medical College & Hospital Cuddalore,Government Cuddalore Medical College,Tamil Nadu
+neet,"Government Medical College & Hospital, Baramati",,Maharashtra
+neet,"Government Medical College & Super facility Hospital, Azamgarh","Government Medical College and Super Facility Hospital, Azamgarh",Uttar Pradesh
+neet,"Government Medical College (Bharat Ratna Shri Atal Bihari Vajpyee Memorial Med. Col.), Rajnandgaon",,Chhattisgarh
+neet,"Government Medical College (Institute of Integrated Medical Sciences), Yakkara, Palakkad",,Kerala
+neet,"Government Medical college and District Hospital, Ratnagiri",,Maharashtra
+neet,Government Medical College Dantewada,,Chhattisgarh
+neet,Government Medical College Handwara,"Government Medical College, Handwara",Jammu and Kashmir
+neet,Government Medical College Jangaon,,Telangana
+neet,"Government Medical College Janjgir, Champa",,Chhattisgarh
+neet,Government Medical College Kasaragod,,Kerala
+neet,Government Medical College Khammam,,Telangana
+neet,Government Medical College Kumuram Bheem Asifafabad,,Telangana
+neet,"Government Medical College L.T. Marg, Near L.T. Marg Police Station, Mumbai - 400001",,Maharashtra
+neet,Government Medical College Medak,,Telangana
+neet,Government Medical College Phulbani,,Odisha
+neet,Government Medical College Singrauli,,Madhya Pradesh
+neet,Government Medical College Udhampur,"Government Medical College, Udhampur",Jammu and Kashmir
+neet,Government Medical College Vikarabad,,Telangana
+neet,"Government Medical College, Akola",,Maharashtra
+neet,"Government Medical College, Alibag","Government Medical College, Alibag",Maharashtra
+neet,"Government Medical College, Alwar",,Rajasthan
+neet,"Government Medical College, Ambernath",,Maharashtra
+neet,"Government Medical College, Amravati",,Maharashtra
+neet,"Government Medical College, Amritsar","Government Medical College, Amritsar",Punjab
+neet,"Government Medical College, Ananthapuram",,Andhra Pradesh
+neet,"Government Medical College, Anantnag","Government Medical College, Anantnag",Jammu and Kashmir
+neet,"Government Medical College, Ariyalur",,Tamil Nadu
+neet,"Government Medical College, Aurangabad","Government Medical College, Aurangabad",Maharashtra
+neet,"Government Medical College, Badaun, U.P","Government Medical College, Badaun",Uttar Pradesh
+neet,"Government Medical College, Banswara",,Rajasthan
+neet,"Government Medical College, Baramulla","Government Medical College, Baramulla",Jammu and Kashmir
+neet,"Government Medical College, Baran",,Rajasthan
+neet,"Government Medical College, Barmer",,Rajasthan
+neet,"Government Medical College, Bettiah",,Bihar
+neet,"Government Medical College, Bhadradri Kothagudem",,Telangana
+neet,"Government Medical College, Bhandara",,Maharashtra
+neet,"Government Medical College, Bharatpur, Rajasthan",,Rajasthan
+neet,"Government Medical College, Bhavnagar","Government Medical College, Bhavnagar",Gujarat
+neet,"Government Medical College, Bhilwara, Rajasthan",,Rajasthan
+neet,"Government Medical College, Buldhana",,Maharashtra
+neet,"Government Medical College, Bundi",,Rajasthan
+neet,"Government Medical College, Chandigarh","Government Medical College and Hospital, Chandigarh",Chandigarh
+neet,"Government Medical College, Chandrapur","Government Medical College, Chandrapur",Maharashtra
+neet,"Government Medical College, Chhindwara, MP","Government Medical College, Chhindwara",Madhya Pradesh
+neet,"Government Medical College, Chittorgarh",,Rajasthan
+neet,"Government Medical College, Churachandpur",,Manipur
+neet,"Government Medical College, Churu",,Rajasthan
+neet,"Government Medical College, Datia, MP","Government Medical College, Datia",Madhya Pradesh
+neet,"Government Medical College, Dausa",,Rajasthan
+neet,"Government Medical College, Dholpur",,Rajasthan
+neet,"Government Medical College, Dindigul",,Tamil Nadu
+neet,"Government Medical College, Doda, Kashmir","Government Medical College, Doda",Jammu and Kashmir
+neet,"Government Medical College, Dungarpur",,Rajasthan
+neet,"Government Medical College, Eluru",,Andhra Pradesh
+neet,"Government Medical College, Ernakulam","Government Medical College, Ernakulam",Kerala
+neet,"Government Medical College, Faizabad",,Uttar Pradesh
+neet,"Government Medical College, Firozabad",,Uttar Pradesh
+neet,"Government Medical College, Gadchiroli",,Maharashtra
+neet,"Government Medical College, Gondia",,Maharashtra
+neet,"Government Medical College, Haldwani","Government Medical College, Haldwani",Uttarakhand
+neet,"Government Medical College, Hanumangarh",,Rajasthan
+neet,"Government Medical College, Haridwar",,Uttarakhand
+neet,"Government Medical College, Hingoli",,Maharashtra
+neet,"Government Medical College, Idukki","Government Medical College, Idukki",Kerala
+neet,"Government Medical College, Jagtial",,Telangana
+neet,"Government Medical College, Jaisalmer",,Rajasthan
+neet,"Government Medical College, Jalgaon","Government Medical College, Jalgaon",Maharashtra
+neet,"Government Medical College, Jalna",,Maharashtra
+neet,"Government Medical College, Jammu","Government Medical College, Jammu",Jammu and Kashmir
+neet,"Government medical college, jashpur-kunkuri",,Chhattisgarh
+neet,"Government Medical College, Jayashankar Bhupalpally",,Telangana
+neet,"Government Medical College, Jhunjhunu",,Rajasthan
+neet,"Government Medical College, Jogulumba Gadwal",,Telangana
+neet,"Government Medical College, Kabeerdham",,Chhattisgarh
+neet,"Government Medical College, Kadapa ( previously Rajiv Gandhi Institute of Medical Sciences, Kadapa)",,Andhra Pradesh
+neet,"Government Medical College, Kallakurichi",,Tamil Nadu
+neet,"Government Medical College, Kamareddy",,Telangana
+neet,"Government Medical College, Kannur","Government Medical College, Kannur",Kerala
+neet,"Government Medical College, Karauli",,Rajasthan
+neet,"Government Medical College, Karimnagar",,Telangana
+neet,"Government Medical College, Karur",,Tamil Nadu
+neet,"Government Medical College, Kathua","Government Medical College, Kathua",Jammu and Kashmir
+neet,"Government Medical College, Khandwa, MP","Government Medical College, Khandwa",Madhya Pradesh
+neet,"Government Medical College, Kodangal",,Telangana
+neet,"Government Medical College, Kollam","Government Medical College, Kollam",Kerala
+neet,"Government Medical College, Konni","Government Medical College, Konni",Kerala
+neet,"Government Medical College, Korba",,Chhattisgarh
+neet,"Government Medical College, Kota",,Rajasthan
+neet,"Government Medical College, Kottayam","Government Medical College, Kottayam",Kerala
+neet,"Government Medical College, Kozhikode, Calicut","Government Medical College, Kozhikode",Kerala
+neet,"Government Medical College, Krishnagiri",,Tamil Nadu
+neet,"Government Medical College, Latur",,Maharashtra
+neet,"Government Medical College, Machilipatnam",,Andhra Pradesh
+neet,"Government Medical College, Mahabubabad",,Telangana
+neet,"Government Medical College, Mahabubnagar",,Telangana
+neet,"Government Medical College, Mahasamund",,Chhattisgarh
+neet,"Government Medical College, Maheshwaram",,Telangana
+neet,"Government Medical College, Mancherial",,Telangana
+neet,"Government Medical College, Manjeri, Malapuram Dist","Government Medical College, Manjeri",Kerala
+neet,"Government Medical College, Miraj","Government Medical College, Miraj",Maharashtra
+neet,"Government Medical College, Morbi",,Gujarat
+neet,"Government Medical College, Mulugu",,Telangana
+neet,"Government Medical College, Nagapattinam",,Tamil Nadu
+neet,"Government Medical College, Nagarkurnool",,Telangana
+neet,"Government Medical College, Nagaur",,Rajasthan
+neet,"Government Medical College, Nagpur","Government Medical College and Hospital, Nagpur",Maharashtra
+neet,"Government Medical College, Nahan, Sirmour H.P",,Himachal Pradesh
+neet,"Government Medical College, Nalgonda",,Telangana
+neet,"Government Medical College, Namakkal",,Tamil Nadu
+neet,"Government Medical College, Nandurbar","Government Medical College and Hospital, Nandurbar",Maharashtra
+neet,"Government Medical College, Nandyal",,Andhra Pradesh
+neet,"Government Medical College, Narayanpet",,Telangana
+neet,"Government Medical College, Narsampet",,Telangana
+neet,"Government Medical College, Nirmal",,Telangana
+neet,"Government Medical College, Nizamabad","Government Medical College, Nizamabad",Telangana
+neet,"Government Medical College, Omandurar",,Tamil Nadu
+neet,"Government Medical College, Ongole","Government Medical College, Ongole",Andhra Pradesh
+neet,"Government Medical College, Osmanabad",,Maharashtra
+neet,"Government Medical College, Paderu",,Andhra Pradesh
+neet,"Government Medical College, Pali, Rajasthan",,Rajasthan
+neet,"Government Medical College, Panchmahal Godhra",,Gujarat
+neet,"Government Medical College, Parbhani",,Maharashtra
+neet,"Government Medical College, Patiala","Government Medical College, Patiala",Punjab
+neet,"Government Medical College, Piduguralla",,Andhra Pradesh
+neet,"Government Medical College, Porbandar",,Gujarat
+neet,"Government Medical College, Pudukottai, Tamil Nadu",,Tamil Nadu
+neet,"Government Medical College, Purnea","Government Medical College and Hospital, Purnea",Bihar
+neet,"Government medical College, Quthbullapur",,Telangana
+neet,"Government Medical College, Rajamahendravaram",,Andhra Pradesh
+neet,"Government Medical College, Rajanna Sircilla",,Telangana
+neet,"Government Medical College, Rajouri, J&K","Government Medical College, Rajouri",Jammu and Kashmir
+neet,"Government Medical College, Ramagundam",,Telangana
+neet,"Government Medical College, Ramanathapuram",,Tamil Nadu
+neet,"Government Medical College, Rampur, Basti",,Uttar Pradesh
+neet,"Government Medical College, Sangareddy","Government Medical College, Sangareddy",Telangana
+neet,"Government Medical College, Satara",,Maharashtra
+neet,"Government Medical College, Satna",,Madhya Pradesh
+neet,"Government Medical College, Sawai Madhopur",,Rajasthan
+neet,"Government Medical College, Seoni",,Madhya Pradesh
+neet,"Government Medical College, Shahdol, MP","Government Medical College, Shahdol",Madhya Pradesh
+neet,"Government Medical College, Shahjahanpur, UP",,Uttar Pradesh
+neet,"Government Medical College, Shivpuri, MP","Government Medical College, Shivpuri",Madhya Pradesh
+neet,"Government Medical College, Siddipet","Government Medical College, Siddipet",Telangana
+neet,"Government Medical College, Sindhudurg","Government Medical College, Sindhudurg",Maharashtra
+neet,"Government Medical College, Sirohi",,Rajasthan
+neet,"Government Medical College, Sri Ganganagar",,Rajasthan
+neet,"Government Medical College, Srinagar","Government Medical College, Srinagar",Jammu and Kashmir
+neet,"Government Medical College, Sundargarh",,Odisha
+neet,"Government Medical College, Surat","Government Medical College, Surat",Gujarat
+neet,"Government Medical College, Suryapet",,Telangana
+neet,"Government Medical College, The Nilgiris",The Nilgiris Government Medical College and Hospital,Tamil Nadu
+neet,"Government Medical College, Thiruvallur",,Tamil Nadu
+neet,"Government Medical College, Thrissur","Government Medical College, Thrissur",Kerala
+neet,"Government Medical College, Tiruppur",,Tamil Nadu
+neet,"Government medical college, tonk, Government Medical College",,Rajasthan
+neet,"Government Medical College, Vidisha, MP",,Madhya Pradesh
+neet,"Government Medical College, Virudhunagar",,Tamil Nadu
+neet,"Government medical college, vizianagaram",,Andhra Pradesh
+neet,"Government Medical College, Wanaparthy",,Telangana
+neet,"Government Medical College, Washim",,Maharashtra
+neet,"Government Medical College, Wayanad",,Kerala
+neet,"Government Medical College, Yadadri",,Telangana
+neet,"Government Mohan Kumaramangalam Medical College, Salem",Government Mohan Kumaramangalam Medical College,Tamil Nadu
+neet,"Government Siddhartha Medical College, Vijaywada",,Andhra Pradesh
+neet,"Government Sivagangai Medical College, Sivaganga",Government Sivagangai Medical College and Hospital,Tamil Nadu
+neet,"Government Thiruvannamalai Medical College, Thiruvannamalai",,Tamil Nadu
+neet,"Government Vellore Medical College, Vellore",Government Vellore Medical College,Tamil Nadu
+neet,"Government Villupuram Medical College, Villupuram",Government Villupuram Medical College,Tamil Nadu
+neet,GovernmentMedical Collage Manendragarh,,Chhattisgarh
+neet,"Grant Medical College, Mumbai",Grant Medical College and Sir Jamshedjee Jeejebhoy Group of Hospitals,Maharashtra
+neet,"Graphic Era Institute of Medical Sciences Dehradun, Uttrakhand",,Uttarakhand
+neet,"GSVM Medical College, Kanpur",Ganesh Shankar Vidyarthi Memorial Medical College,Uttar Pradesh
+neet,"Gulbarga Institute of Medical Sciences, Gulbarga",Gulbarga Institute of Medical Sciences,Karnataka
+neet,"Guntur Medical College, Guntur",Guntur Medical College,Andhra Pradesh
+neet,"Guru Govind Singh Medical College, Faridkot",,Punjab
+neet,"H.B.T. Medical College & Dr. R.N. Cooper Municipal General Hospital, Juhu, Mumbai",,Maharashtra
+neet,"Hamdard Institute of Medical Sciences & Research, New Delhi",,Delhi
+neet,"Hassan Institute of Medical Sciences, Hassan",,Karnataka
+neet,"Haveri Institute of Medical Sciences, Haveri",,Karnataka
+neet,"Hazaribagh Medical College, Hazaribagh",,Jharkhand
+neet,"IMS BHU Dental, Varanasi",,Uttar Pradesh
+neet,"Indira Gandhi Government Dental College, Jammu",,Jammu and Kashmir
+neet,"Indira Gandhi Institute of Dental Sciences, Pondicherry",,Puducherry
+neet,"Indira Gandhi Institute of Medical Sciences, Sheikhpura, Patna",Indira Gandhi Institute of Medical Sciences,Bihar
+neet,"Indira Gandhi Medical College & Hospital, Nagpur",,Maharashtra
+neet,"Indira Gandhi Medical College & Research Institute, Puducherry",,Puducherry
+neet,"Indira Gandhi Medical College, Shimla",Indira Gandhi Medical College and Hospital,Himachal Pradesh
+neet,"Institute of Dental Sciences, Bhubaneswar",,Odisha
+neet,"Institute of Medical Sciences & SUM Hospital, Campus-II, Phulnakhara Bhubaneswar, Odhisha",,Odisha
+neet,"Institute of Medical Sciences, BHU, Varansi",,Uttar Pradesh
+neet,"Institute of Postgraduate Medical Education & Research, Kolkata",,West Bengal
+neet,"Instt. Of Medical Sciences & SUM Hospital, Bhubaneswar",,Odisha
+neet,"J R Medical College and Hospital Villupuram District, Tamilnadu",,Tamil Nadu
+neet,Jagadguru Gangadhar Mahaswamigalu Moorusavirmath Medical College JGMMMC,,Karnataka
+neet,Jalpaiguri Government Medical College,Jalpaiguri Government Medical College and Hospital,West Bengal
+neet,"Jannayak Karpoori Thakur Medical College & Hospital, Madhepura, Bihar","Jannayak Karpoori Thakur Medical College and Hospital, Madhepura",Bihar
+neet,"Jawaharlal Nehru Institute of Dental Sciences, Imphal",,Manipur
+neet,"Jawaharlal Nehru Institute of Medical Sciences, Porompet, Imphal",Jawaharlal Nehru Institute of Medical Sciences,Manipur
+neet,"Jawaharlal Nehru Medical College, Ajmer","Jawaharlal Nehru Medical College, Ajmer",Rajasthan
+neet,"Jawaharlal Nehru Medical College, Aligarh","Jawaharlal Nehru Medical College, Aligarh",Uttar Pradesh
+neet,"Jawaharlal Nehru Medical College, Belgaum","Jawaharlal Nehru Medical College, Belgaum",Karnataka
+neet,"Jawaharlal Nehru Medical College, Bhagalpur","Jawaharlal Nehru Medical College, Bhagalpur",Bihar
+neet,"Jawaharlal Nehru Medical College, Sawangi (Meghe), Wardha",,Maharashtra
+neet,"Jhalawar Medical College, Jhalawar",,Rajasthan
+neet,"Jhargram Government Medical College & Hospital, Jhargram",Jhargram Government Medical College and Hospital,West Bengal
+neet,JIPMER Karaikal,,Puducherry
+neet,JIPMER Puducherry,Jawaharlal Institute of Postgraduate Medical Education and Research,Puducherry
+neet,Jorhat Medical College & Hospital,Jorhat Medical College and Hospital,Assam
+neet,"JSS Dental College, Mysuru",,Karnataka
+neet,"JSS Medical College, Mysore",JSS Medical College,Karnataka
+neet,"K A P Viswanathan Government Medical College, Trichy",,Tamil Nadu
+neet,"K M Shah Dental Collegel, SumanDeep Vidyapeeth Vadodara",,Gujarat
+neet,"K S Hegde Medical Academy, Mangalore",,Karnataka
+neet,"K.H. Patil Institute of Medical Sciences (previously Gadag Institute of Medical Sciences, Mallasamudra, Mulgund Road, Gadag)",,Karnataka
+neet,"Kakatiya Medical College, Warangal",Kakatiya Medical College,Telangana
+neet,"Kalinga Institute of Dental Sciences, Bhubaneswar",,Odisha
+neet,"Kalinga Institute of Medical Sciences, Bhubaneswar",,Odisha
+neet,"Kalpana Chawala Government Medical College, Karnal, Haryana",,Haryana
+neet,Kalyan Singh Government Medical College,,Uttar Pradesh
+neet,"KanyaKumari Government Medical College, Asaripallam",Kanyakumari Government Medical College,Tamil Nadu
+neet,"Karnataka Medical College & Research Institute, Hubballi",Karnataka Medical College and Research Institute,Karnataka
+neet,"Karpaga Vinayaga Institute of Dental sciences, Tamilnadu",,Tamil Nadu
+neet,"Karpaga Vinayaga Institute of Medical Sciences, Maduranthagam, Tamil Nadu",,Tamil Nadu
+neet,"Karwar Institute of Medical Sciences, Karwar",,Karnataka
+neet,"Kasturba Medical College, Mangalore",,Karnataka
+neet,"Kasturba Medical College, Manipal",Kasturba Medical College,Karnataka
+neet,"Kilpauk Medical College, Chennai",Kilpauk Medical College,Tamil Nadu
+neet,"King George Medical University, Lucknow",King George's Medical University,Uttar Pradesh
+neet,KLE VK Inst. of Dental Scie. Belagavi,,Karnataka
+neet,"Kodagu Institute of Medical Sciences, Kodagu",,Karnataka
+neet,Kokrajhar Medical College,Kokrajhar Medical College and Hospital,Assam
+neet,"Koppal Institute of Medical Sciences, Koppal",Koppal Institute of Medical Sciences,Karnataka
+neet,"Krishna Institute of Medical Sciences, Karad",Krishna Institute of Medical Sciences,Maharashtra
+neet,"Kurnool Medical College, Kurnool",Kurnool Medical College,Andhra Pradesh
+neet,"Lady Hardinge Medical College, New Delhi",Lady Hardinge Medical College,Delhi
+neet,Lakhimpur Medical College,Lakhimpur Medical College and Hospital,Assam
+neet,"Late Jagjivan Ram Goverment medical College, Pithoragarh, uttarakhand",,Uttarakhand
+neet,"Late Shri Baliram Kashyap Memorial NDMC Government Medical College, Jagdalpur",,Chhattisgarh
+neet,"Late Shri Lakhi Ram Agrawal Memorial Government Medical College, Raigarh",,Chhattisgarh
+neet,"LLRM Medical College, Meerut",Lala Lajpat Rai Memorial Medical College,Uttar Pradesh
+neet,"Lokmanya Tilak Municipal Medical College, Sion, Mumbai",Lokmanya Tilak Municipal Medical College and General Hospital,Maharashtra
+neet,"M G M Medical College, Indore",,Madhya Pradesh
+neet,"M G M Medical College, Jamshedpur",,Jharkhand
+neet,"M.G.D.C. & Hospital, Puducherry",,Puducherry
+neet,"Madras Medical College, Chennai",Madras Medical College,Tamil Nadu
+neet,"Madurai Medical College, Madurai",Madurai Medical College,Tamil Nadu
+neet,"Mahamaya Rajkiya Allopathic Medical College, Ambedkarnagar",,Uttar Pradesh
+neet,"Maharani Laxmi Bai Medical College, Jhansi",Maharani Laxmi Bai Medical College,Uttar Pradesh
+neet,"Maharishi Chyawan Medical College, Koriawas",,Haryana
+neet,"Maharishi Markandeshwar Institute Of Medical Sciences & Research, Mullana, Ambala",Maharishi Markandeshwar Institute of Medical Sciences and Research,Haryana
+neet,"Maharshi Devraha Baba Autonomous State Medical College, Deoria",,Uttar Pradesh
+neet,"Mahatma Gandhi Institute of Medical Sciences, Sevagram, Wardha",Mahatma Gandhi Institute of Medical Sciences,Maharashtra
+neet,"Mahatma Gandhi Medical College & Research Institute, Pondicherry",Mahatma Gandhi Medical College and Research Institute,Puducherry
+neet,"Mahatma Gandhi Mission Medical College, Vashi",,Maharashtra
+neet,"Mahatma Gandhi Missions Medical College, Aurangabad",,Maharashtra
+neet,"Mahatma Gandhi Missions Medical College, Navi Mumbai",,Maharashtra
+neet,"Mahatma Gandhi Missions Medical College, Nerul, Navi Mumbai",,Maharashtra
+neet,"Mahatma Gandhi Missions Medical College, Panvel",,Maharashtra
+neet,Mahatma Vidur Autonomous State Medical College,,Uttar Pradesh
+neet,"Mahraja Jajati Keshari Medical College (previously Government Medical College and Hospital, Jajpur Odhisha)",,Odisha
+neet,"Malda Medical College & Hospital, Malda",Malda Medical College and Hospital,West Bengal
+neet,"Malla Reddy Dental College For Women, Hyderabad",,Telangana
+neet,"Malla Reddy Institute of Dental Sciences, Hyderabad",,Telangana
+neet,"Malla Reddy Institute of Medical Sciences, Hyderabad",Malla Reddy Institute of Medical Sciences,Telangana
+neet,"Mallareddy Medical College for Women, Hyderabad",,Telangana
+neet,Manav Rachna Dental College Faridabad,,Haryana
+neet,"Mandya Institute of Medical Sciences, Mandya",Mandya Institute of Medical Sciences,Karnataka
+neet,"Manipal College of Dental Sce., Manipal","Manipal College of Dental Sciences, Manipal",Karnataka
+neet,"Manipal College of Dental Science, Mangalore","Manipal College of Dental Sciences, Mangaluru",Karnataka
+neet,Manipal Tata Medical College,,Jharkhand
+neet,"Maulana Azad Institute of Dental Sciences, New Delhi",,Delhi
+neet,"Maulana Azad Medical College, New Delhi",Maulana Azad Medical College,Delhi
+neet,"Medical College, Baroda",Baroda Medical College,Gujarat
+neet,"Medical College, Kolkata","Medical College & Hospital, Kolkata",West Bengal
+neet,"Medical College, Thiruvananthapuram","Government Medical College, Thiruvananthapuram",Kerala
+neet,"Meenakshi Ammal Dental College and Host., Chennai1",,Tamil Nadu
+neet,"Meenakshi Medical College and Research Institute, Enathur",,Tamil Nadu
+neet,"Midnapore Medical College, Midnapore",Midnapore Medical College and Hospital,West Bengal
+neet,"MKCG Medical College, Berhampur",,Odisha
+neet,"MM College of Dental Scie. and Res., Mullana",,Haryana
+neet,"Moti Lal Nehru Medical College, Allahabad",,Uttar Pradesh
+neet,"MP Shah Medical College, Jamnagar",M. P. Shah Medical College,Gujarat
+neet,"Murshidabad Medical College & Hospitals, Murshidabad",Murshidabad Medical College and Hospital,West Bengal
+neet,"Mysore Medical College and Research Instt., Mysore",Mysore Medical College & Research Institute,Karnataka
+neet,Nagaland Institute of Medical Sciences & Research,Nagaland Institute of Medical Science and Research,Nagaland
+neet,Nagaon Medical College,Nagaon Medical College and Hospital,Assam
+neet,Nair Hosp Dental College & Hosp,,Maharashtra
+neet,"Nalanda Medical College, Patna",Nalanda Medical College and Hospital,Bihar
+neet,"Nalbari Medical College, Nalbari",Nalbari Medical College and Hospital,Assam
+neet,"NAMO Medical Education & Research Institute, Government Medical College Silvassa",NAMO Medical Education and Research Institute,Dadra and Nagar Haveli
+neet,Nandi Medical College and Research Institute Chikkaballapura (Chikkaballapura Institute of Medical Sciences Chikkaballapura ),,Karnataka
+neet,"Netaji Subhash Chandra Bose Medical College, Jabalpur",Netaji Subhash Chandra Bose Medical College,Madhya Pradesh
+neet,"Nilratan Sircar Medical College, Kolkata",,West Bengal
+neet,North Bengal Dent.Coll,,West Bengal
+neet,"North Bengal Medical College, Darjeeling",North Bengal Medical College and Hospital,West Bengal
+neet,"North Delhi Muncipal Corporation Medical College, Delhi",,Delhi
+neet,"North Eastern Indira Gandhi Regional Instt. of Health and Medical Sciences, Shillong",,Meghalaya
+neet,"Osmania Medical College, Hyderabad",Osmania Medical College,Telangana
+neet,"Pabitra Mohan Pradhan Medical College, Talcher",Pabitra Mohan Pradhan Medical College and Hospital,Odisha
+neet,"Padmashree Dr. DY. Patil Medical College, Navi Mumbai",,Maharashtra
+neet,"Palamu Medical College, Palamu",,Jharkhand
+neet,"Pandit Deendayal Upadhyay Medical College, Rajkot",,Gujarat
+neet,"Patna Dental College & Hospital, Patna",Patna Dental College,Bihar
+neet,"Patna Medical College, Patna",Patna Medical College and Hospital,Bihar
+neet,Pb. Government Dental College & Hosp,,Punjab
+neet,"Post Graduate Institute of Dental Sciences, Rohtak",,Haryana
+neet,Prafulla Chandra Sen Government Medical College & Hospital,Prafulla Chandra Sen Government Medical College and Hospital,West Bengal
+neet,Pragjyotishpur Medical College,Pragjyotishpur Medical College & Hospital,Assam
+neet,"Pt Neki Ram Sharma Government Medical College, Bhiwani",,Haryana
+neet,"Pt. B D Sharma Postgraduate Institute of Medical Sciences, Rohtak (Haryana)",,Haryana
+neet,"Pt. J N M Medical College, Raipur",,Chhattisgarh
+neet,"Pt. Jawahar Lal Nehru Government Medical College, Chamba","Pt. Jawahar Lal Nehru Government Medical College and Hospital, Chamba",Himachal Pradesh
+neet,"Pt. Raghunath Murmu Medical College and Hospital, Baripada, Odisha",,Odisha
+neet,"Punyashlok Ahilyadevi Holkar Government Medical College, Ahilyanagar, Maharashtra",,Maharashtra
+neet,Punyashloka Lokmata Devi Ahilyabai Holkar Autonomous State Medical College Auraiya,,Uttar Pradesh
+neet,Purulia Government Medical College & Hospital,,West Bengal
+neet,"R N T Medical College, Udaipur",,Rajasthan
+neet,"Raichur Institute of Medical Sciences, Raichur",,Karnataka
+neet,"Raiganj Government Medical College & Hospital, Raiganj",Raiganj Government Medical College and Hospital,West Bengal
+neet,"Raja Rajeswari Medical College & Hospital, Bangalore",,Karnataka
+neet,Rajah Muthiah Dental College and Hos,,Tamil Nadu
+neet,"Rajashree Chatrapati Shahu Maharaj Government Medical College, Kolhapur",,Maharashtra
+neet,"Rajendra Institute of Medical Sciences, Ranchi",Rajendra Institute of Medical Sciences,Jharkhand
+neet,"Rajiv Gandhi Institute of Medical Sciences, adilabad","Rajiv Gandhi Institute of Medical Sciences, Adilabad",Telangana
+neet,"Rajiv Gandhi Institute of Medical Sciences, Srikakulam",,Andhra Pradesh
+neet,"Rajiv Gandhi Medical College and Chhatrapati Shivaji Maharaj Hospital, Thane",,Maharashtra
+neet,"Rajkiya Allopathic Medical College, Bahraich, UP",,Uttar Pradesh
+neet,"Rajkiya Medical College Jalaun, Orai, Uttar Pradesh",,Uttar Pradesh
+neet,"Rajmata Shrimata Devendra Kumari Singhdeo Government Medical College, Ambikapur (Surguja), Chhattisgarh",,Chhattisgarh
+neet,"Rampurhat Government Medical College & Hospital, Rampurhat",Rampurhat Government Medical College and Hospital,West Bengal
+neet,"Rangaraya Medical College, Kakinada",Rangaraya Medical College,Andhra Pradesh
+neet,"Regional Dental College, Guwahati","Regional Dental College, Guwahati",Assam
+neet,"Regional Institute of Medical Sciences, Imphal","Regional Institute of Medical Sciences, Imphal",Manipur
+neet,"RG Kar Medical College, Kolkata",R. G. Kar Medical College and Hospital,West Bengal
+neet,"RUHS College of Dental Science, Jaipur",,Rajasthan
+neet,"RUHS College of Medical Sciences, Jaipur",,Rajasthan
+neet,"Rural Dental College, Loni",,Maharashtra
+neet,"Rural Medical College, Loni",,Maharashtra
+neet,"S N Medical College, Agra",Sarojini Naidu Medical College,Uttar Pradesh
+neet,"S V Medical College, Tirupati",,Andhra Pradesh
+neet,S.C.B. Medical Coll(Dental),,Odisha
+neet,"Saheed Laxman Nayak Medical College & Hospital, Koraput",Saheed Laxman Nayak Medical College and Hospital,Odisha
+neet,"Saheed Rendo Majhi Medical College and Hospital, Bhawanipatna, Kalahandi, Odisha",Saheed Rendo Majhi Medical College and Hospital,Odisha
+neet,"Santosh Dental College and Hospital, Ghaziabad",,Uttar Pradesh
+neet,"Santosh Medical College, Ghaziabad",,Uttar Pradesh
+neet,Sarat Chandra Chattopadhyay Government Medical College & Hospital,Sarat Chandra Chattopadhyay Government Medical College and Hospital,West Bengal
+neet,"Sardar Patel Medical College, Bikaner",Sardar Patel Medical College,Rajasthan
+neet,SATHYABAMA UNIV. Dental College and Hospt. Chennai,,Tamil Nadu
+neet,"Saveetha Dental College, Chennai",,Tamil Nadu
+neet,"Saveetha Medical College and Hospital, Kanchipuram",,Tamil Nadu
+neet,"SBKS Medical Instt. & Research Centre, Vadodra",,Gujarat
+neet,"SCB Medical College, Cuttack",Srirama Chandra Bhanja Medical College and Hospital,Odisha
+neet,"School of Dental Sciences and KIMSDU, Karad",,Maharashtra
+neet,"Seth GS Medical College, Mumbai",Seth Gordhandas Sunderdas Medical College,Maharashtra
+neet,"Shaheed Hasan Khan Mewati Government Medical College, Nalhar",Shaheed Hasan Khan Mewati Government Medical College,Haryana
+neet,"Shaheed Nirmal Mahto Medical College & Hospital, Dhanbad","Shaheed Nirmal Mahto Medical College, Dhanbad",Jharkhand
+neet,"Shaikh-UL-Hind Maulana Mahmood Hasan Medical College, Saharanpur",Shaikh-Ul-Hind Maulana Mahmood Hasan Medical College,Uttar Pradesh
+neet,"Sharad Pawar Dental College and Hospital, Wardha",,Maharashtra
+neet,"Sher-I-Kashmir Instt. Of Medical Sciences, Srinagar",,Jammu and Kashmir
+neet,Shillong Medical College,,Meghalaya
+neet,"Shimoga Institute of Medical Sciences, Shimoga",Shimoga Institute of Medical Sciences,Karnataka
+neet,"Shri Atal Bihari Vajpayee Government Medical College, Faridabad",,Haryana
+neet,Shri Atal Bihari Vajpayee Medical College & Research Institute,,Karnataka
+neet,"Shri B M Patil Medical College, Hospital & Research Centre, Vijayapura (Bijapur",,Karnataka
+neet,"Shri Kalyan Government Medical College, Sikar, Rajasthan",,Rajasthan
+neet,"Shri Krishna Medical College, Muzzafarpur",,Bihar
+neet,"Shri Lal Bahadur Shastri Government Medical College, Mandi, HP",Shri Lal Bahadur Shastri Government Medical College,Himachal Pradesh
+neet,Shri Ram Janki Medical College and Hospital Samastipur,"Shri Ram Janki Medical College and Hospital, Samastipur",Bihar
+neet,"Shri Sathya Sai Medical College and Research Institute, Kancheepuram",,Tamil Nadu
+neet,"Shri Vasant Rao Naik Government Medical College, Yavatmal",,Maharashtra
+neet,"Shrimati Indira Gandhi Memorial Government Medical College, Kanker, Chattisgarh",,Chhattisgarh
+neet,"Shyam Shah Medical College, Rewa",Shyam Shah Medical College,Madhya Pradesh
+neet,Sikkim Government Medical College,,Sikkim
+neet,"Silchar Medical College, Silchar",Silchar Medical College and Hospital,Assam
+neet,"SMS Medical College, Jaipur",Sawai Man Singh Medical College,Rajasthan
+neet,"Soban Singh jeena Government institute of Medical science & Research, Almora",,Uttarakhand
+neet,"Sree Balaji Dental College and Hospital, Chennai",,Tamil Nadu
+neet,"Sree Balaji Medical College and Hospital, Chennai",,Tamil Nadu
+neet,"Sri Bhausaheb Hire Government Medical College, Dhule",,Maharashtra
+neet,"Sri Devaraj URS Medical College, Kolar",,Karnataka
+neet,"Sri Jagannath Medical College & Hospital, Puri",,Odisha
+neet,"Sri Lakshmi Narayana Institute of Medical Sciences, Pondicherry",,Puducherry
+neet,"Sri Ramachandra Dental and Hospt., Chennai",,Tamil Nadu
+neet,"Sri Ramachandra Medical College & Research Institute, Chennai",Sri Ramachandra Institute of Higher Education and Research,Tamil Nadu
+neet,"Sri Siddhartha DentalCollege, Tumkur",,Karnataka
+neet,"Sri siddhartha Institute of Medical Sciences & Research Centre, Bangalore",,Karnataka
+neet,"Sri Siddhartha Medical College, Tumkur",Sri Siddhartha Medical College,Karnataka
+neet,Srinivasan Medical College and Hospital,,Tamil Nadu
+neet,"SRM Dental College, Chennai",,Tamil Nadu
+neet,SRM Katt. Dental College and Hospt. Chennai,,Tamil Nadu
+neet,"SRM Medical College Hospital & Research Centre, Kancheepuram",,Tamil Nadu
+neet,"SRTR Medical College, Ambajogai",,Maharashtra
+neet,"ST Peters Medical College, Hospital & Research Institute",,Tamil Nadu
+neet,"Stanley Medical College, Chennai",Stanley Medical College,Tamil Nadu
+neet,Sundarlal Patwa Government Medical College,,Madhya Pradesh
+neet,"SVIMS - Sri Padmavathi Medical College for Women, Alipiri Road, Tirupati",,Andhra Pradesh
+neet,"Symbiosis Medical College for Women, Pune",,Maharashtra
+neet,"T D Medical College, Alleppey (Allappuzha)",,Kerala
+neet,"Tamilnadu Government D.C. & Hosp, Chennai",,Tamil Nadu
+neet,Tamralipto Government Medical College & Hospital,Tamralipto Government Medical College and Hospital,West Bengal
+neet,"Tezpur Medical College & Hospital, Tezpur",Tezpur Medical College and Hospital,Assam
+neet,Thaimoogambigai Dental College and Hsopt. Chennai,,Tamil Nadu
+neet,"Thanjavur Medical College, Thanjavur",Thanjavur Medical College,Tamil Nadu
+neet,"Theni Government Medical College, Theni",,Tamil Nadu
+neet,"Thiruvarur Government Medical College, Thiruvarur",,Tamil Nadu
+neet,"Thoothukudi Medical College, Thoothukudi",,Tamil Nadu
+neet,Tinsukia Medical College - Assam Pin - 786146,,Assam
+neet,"Tirunelveli Medical College, Tirunelveli",Tirunelveli Medical College,Tamil Nadu
+neet,"Tomo Riba Institute of Health & Medical Sciences, Naharlagun",Tomo Riba Institute of Health and Medical Sciences,Arunachal Pradesh
+neet,"Topiwala National Medical College, Mumbai",Topiwala National Medical College and Bai Yamunabai Laxman Nair Charitable Hospital,Maharashtra
+neet,Uma Nath Singh Autonomous State Medical College Society Jaunpur,,Uttar Pradesh
+neet,"University College of Medical Sciences & GTB Hospital, New Delhi",University College of Medical Sciences,Delhi
+neet,"Uttar Pradesh University of Medical Sciences, (Prev. UP Rural Inst.of Med.Sc&R) Etawah",Uttar Pradesh University of Medical Sciences,Uttar Pradesh
+neet,"Vardhman Institute of Medical Sciences, Nalanda",,Bihar
+neet,"Vardhman Mahavir Medical College & Safdarjung Hospital, Delhi",Vardhman Mahavir Medical College,Delhi
+neet,"Veer Chandra Singh Garhwali Government Medical Sc. & Research Instt, Srinagar, Pauri Garhwal",,Uttarakhand
+neet,"Veer Surendra Sai Institute of Medical Sciences and Research, Burla",Veer Surendra Sai Institute of Medical Sciences and Research,Odisha
+neet,VELS Medical College & Hospital,,Tamil Nadu
+neet,"Vijaynagar Institute of Medical Sciences, Bellary",,Karnataka
+neet,"Vinayaka Missions Kirupananda Variyar Medical College, Salem",,Tamil Nadu
+neet,"Vinayaka Missions Medical College, Karaikal, Pondicherry",,Puducherry
+neet,Virendra Kumar Sakhlecha Government Medical College,,Madhya Pradesh
+neet,"VMS Dental College, Salem",,Tamil Nadu
+neet,"Yadgiri Institute of Medical Sciences, Yadgiri",,Karnataka
+neet,"Yenepoya Dental College, Yenepoya",,Karnataka
+neet,"Yenepoya Medical College, Mangalore",,Karnataka
+neet,"Zoram Medical College, Mizoram",Zoram Medical College,Mizoram
+kcet,"A J Institute of Engineering and Technology, Mangalore",,Karnataka
+kcet,"Acharya Institute of Technology, Soldevanahalli, Chikkabanavara Post, Bengaluru",,Karnataka
+kcet,"Adhichunchanagiri Institute of Technology, Chickamagalur",,Karnataka
+kcet,Adhichunchanagiri University (formerly BGS Institute of Technology),,Karnataka
+kcet,"Aditya College of Engineering and Technology, Yelahanka, Bengaluru",,Karnataka
+kcet,"AGM College of Engineering and Technology, Belgaum",,Karnataka
+kcet,"AGM Rural Engineering College, Varur, Hubli",,Karnataka
+kcet,"Akash Institute of Engineering and Technology, Bengaluru Rural",,Karnataka
+kcet,"Akshaya Institute of Technology, Lingapura, Tumkur Dist",,Karnataka
+kcet,"Alliance University, Bengaluru",Alliance University,Karnataka
+kcet,"Alva's Institute of Engineering & Technology, Moodabidre, D.K",Alva's Institute of Engineering and Technology,Karnataka
+kcet,"AMC Engineering College, Bannerghatta Road, Bengaluru",,Karnataka
+kcet,"Amity University, Bengaluru",,Karnataka
+kcet,"Amruta Institute of Engineering & Management Science, Ramanagar",,Karnataka
+kcet,"Angadi Institute of Technology and Management, Savgoan Rd., Belgaum",,Karnataka
+kcet,"Anjuman Institute of Technology & Management, Bhatkal",,Karnataka
+kcet,"Anuvartik Mirji Bharatesh Institute of Technology, Belagavi",Anuvartik Mirji Bharatesh Institute of Technology,Karnataka
+kcet,"APS College of Engineering, Somanahalli, Bengaluru",,Karnataka
+kcet,"ATME College of Engineering, Mysore",,Karnataka
+kcet,"Atria Institute of Technology, Hebbal, Bengaluru",,Karnataka
+kcet,"B M S College of Engineering, Basavanagudi, Bengaluru",B.M.S. College of Engineering,Karnataka
+kcet,"B M S Institute of Technology & Management, Yelahanka, Bengaluru",BMS Institute of Technology and Management,Karnataka
+kcet,"B N M Institute of Technology, Bengaluru",,Karnataka
+kcet,"Bahubali College of Engineering, Shravanabelagola, Hassan",,Karnataka
+kcet,"Ballari Institute of Technology & Management, Bellary",,Karnataka
+kcet,"Bapuji Institute of Engineering & Technology, Davangere",Bapuji Institute of Engineering & Technology,Karnataka
+kcet,"Basav Engineering School of Technology, Vijayapura",,Karnataka
+kcet,"Basavakalyana Engineering College, Basavakalyana, Bidar District",,Karnataka
+kcet,"Beary's Institute of Technology, Boliar Village, Bantwal Tq, Mangalore",,Karnataka
+kcet,"Bengaluru Institute of Technology, K.R.Road, Bengaluru",Bangalore Institute of Technology,Karnataka
+kcet,"Bengaluru Technological Institute, Sarjapura Road, Bengaluru",,Karnataka
+kcet,"BGS College of Engineering & Technology, Bengaluru",,Karnataka
+kcet,"Bheemanna Khandre Institute of Technology, Bhalki",,Karnataka
+kcet,"Biluru Gurubasava Mahaswamiji Institute of Technology, Mudhol, Bagalkote",,Karnataka
+kcet,"BLDEA's Dr. P.G. Hallakatti College of Engineering & Technology, Bijapur",,Karnataka
+kcet,"BMS University, Bengaluru",,Karnataka
+kcet,"Brindavan College of Engineering, Yelahanaka, Bengaluru",Brindavan College of Engineering,Karnataka
+kcet,"BVV Sangha's Basaveshwara Engineering College, Bagalkote",,Karnataka
+kcet,"C Byre Gowda Institute of Technology, Thoradevandahalli Village, Kolar",,Karnataka
+kcet,C M N Institute of Technology,,Karnataka
+kcet,"C M R Institute of Technology, Kundala Halli Village, Bengaluru",,Karnataka
+kcet,"Cambridge Institute of Technology, K.R. Puram, Bengaluru",,Karnataka
+kcet,"Cambridge Institute of Technology, North Campus, Devanahalli, Bengaluru",,Karnataka
+kcet,"Canara Engineering College, Bantwal",Canara Engineering College,Karnataka
+kcet,"Cauvery College of Engineering, Mysore",,Karnataka
+kcet,"Cauvery Institute of Technology, Koppalu Gate, Sundahally, Mandya",,Karnataka
+kcet,"Channabasaveshwara Institute of Technology, Gubbi, Tumkur",,Karnataka
+kcet,"City Engineering College, Doddakalisandra, Bengaluru South",,Karnataka
+kcet,"CMR University, Bengaluru",CMR University,Karnataka
+kcet,"Constituent College of VTU, Chintamani, Chikkaballapur",,Karnataka
+kcet,"Coorg Institute of Technology, Kunda, Ponnampet",,Karnataka
+kcet,"Dayananda Sagar Academy of Technology & Management, Bengaluru",,Karnataka
+kcet,"Dayananda Sagar College of Engineering, Bengaluru",Dayananda Sagar College of Engineering,Karnataka
+kcet,Dayananda Sagar University,,Karnataka
+kcet,Dhanwantari Institute of Technology,,Karnataka
+kcet,"Donbosco Institute of Technology, Bengaluru",,Karnataka
+kcet,"Dr. ACS College of Engineering, Mysore Road, Bengaluru",,Karnataka
+kcet,"Dr. Ambedkar Institute of Technology, Bengaluru",,Karnataka
+kcet,"Dr. Sri Sri Sri Shivakumara Mahaswamyji College of Engineering, Byranayakanahalli, Bengaluru Rural",,Karnataka
+kcet,Dr. T. Thimmaiah Institute of Technology,,Karnataka
+kcet,"East Point College of Engineering & Technology, Bengaluru",,Karnataka
+kcet,"East West College of Engineering, Yelahanka, Bengaluru",,Karnataka
+kcet,"East West Institute of Technology, Bengaluru",,Karnataka
+kcet,Future Forge Engineering Academy,,Karnataka
+kcet,"G M Institute of Technology, Davanagere",,Karnataka
+kcet,"G Madegowda Institute of Technology, Bharathinagara, Maddur, Mandya",,Karnataka
+kcet,"G S S S Institute of Engineering & Technology for Women, Mysore",,Karnataka
+kcet,"Garden City University, Bengaluru",,Karnataka
+kcet,"Ghousia Engineering College, Ramanagara",,Karnataka
+kcet,"Ghousia Institute of Technology for Women, Bengaluru",,Karnataka
+kcet,"GITAM University, Bengaluru",,Karnataka
+kcet,"Global Academy of Technology, Bengaluru",Global Academy of Technology,Karnataka
+kcet,"GM University, Davanagere",,Karnataka
+kcet,"Gopalan College of Engineering & Management, K.R. Puram, Bengaluru",,Karnataka
+kcet,"Government Engineering College, Arasikere, Hassan",,Karnataka
+kcet,"Government Engineering College, Challakere, Chitradurga",,Karnataka
+kcet,"Government Engineering College, Chamarajanagara",,Karnataka
+kcet,"Government Engineering College, Hassan","Government Engineering College, Hassan",Karnataka
+kcet,"Government Engineering College, Haveri",,Karnataka
+kcet,"Government Engineering College, Hoovina Hadagali",,Karnataka
+kcet,"Government Engineering College, K R Pet, Mandya",,Karnataka
+kcet,"Government Engineering College, Karwar","Government Engineering College, Karwar",Karnataka
+kcet,"Government Engineering College, Kushalanagar",,Karnataka
+kcet,"Government Engineering College, Mailur, Bidar",,Karnataka
+kcet,"Government Engineering College, Mosale Hosahalli, Hassan",,Karnataka
+kcet,"Government Engineering College, Naragund, Gadag",,Karnataka
+kcet,"Government Engineering College, Raichur",,Karnataka
+kcet,"Government Engineering College, Ramanagaram",,Karnataka
+kcet,"Government Engineering College, Talakal, Koppal",,Karnataka
+kcet,"Government Engineering College, Viprasinagar, Gangavathi",,Karnataka
+kcet,"Government S K S J T Institute of Engineering, Bengaluru",,Karnataka
+kcet,"Gurunanak Dev Engineering College, Bidar",,Karnataka
+kcet,"H K E's Society's Sir M Visvesvaraya College of Engineering, Raichur",,Karnataka
+kcet,"H N N College of Engineering, Bengaluru",,Karnataka
+kcet,"Harsha Institute of Technology, Nelamangala, Bengaluru Rural",,Karnataka
+kcet,"Hira Sugar Institute of Technology, Nidasoshi",,Karnataka
+kcet,"HKBK College of Engineering, Bengaluru",,Karnataka
+kcet,"Impact College of Engineering & Applied Sciences, Bengaluru",,Karnataka
+kcet,ISBR College of Engineering and Technology,,Karnataka
+kcet,"J S S Academy of Technical Education, Bengaluru",,Karnataka
+kcet,"Jain College of Engineering and Research, Belgaum",,Karnataka
+kcet,"Jain College of Engineering and Technology, Hubballi",,Karnataka
+kcet,"Jain College of Engineering, Machche, Belgaum",,Karnataka
+kcet,"Jain Institute of Technology, Davanagere",,Karnataka
+kcet,"Jawaharlal Nehru New College of Engineering, Shimoga",,Karnataka
+kcet,"Jnanavikasa Institute of Technology, Bidadi, Ramanagar",,Karnataka
+kcet,JSS Science and Technology University,,Karnataka
+kcet,"Jyothi Institute of Technology, Kanakapura Road, Bengaluru",,Karnataka
+kcet,"K C T Engineering College, Gulbarga",,Karnataka
+kcet,"K L E S's K L E College of Engineering & Technology, Chikkodi, Belgaum Dist",,Karnataka
+kcet,"K L S Viswanathrao Deshpande Institute of Technology, Haliyal",,Karnataka
+kcet,"K N S Institute of Technology, Bengaluru",,Karnataka
+kcet,"K S Institute of Technology, Raghuvanahalli, Bengaluru",,Karnataka
+kcet,"K S School of Engineering & Management, Mallasandra, Bengaluru",,Karnataka
+kcet,"K V G College of Engineering, Sullia",,Karnataka
+kcet,"K.L.S. Gogte Institute of Technology, Belgaum",,Karnataka
+kcet,"Kalpatharu Institute of Technology, Tiptur",,Karnataka
+kcet,"Karavali Institute of Technology, Neermarga, Mangalore",,Karnataka
+kcet,"Khaja Bandanawaz University, Kalaburagi",,Karnataka
+kcet,"Kishkinda University, Ballari",,Karnataka
+kcet,"KLE Technological University, Belgaum Campus (formerly KLE Dr. M.S. Sheshagiri College)",,Karnataka
+kcet,"KLE Technological University, Hubballi",,Karnataka
+kcet,"Koshys Institute of Technology, Bengaluru",,Karnataka
+kcet,"Krupanidhi Institute of Technology, Bengaluru",,Karnataka
+kcet,"Lingarajappa Engineering College, Bidar",,Karnataka
+kcet,"M S Engineering College, Bengaluru",,Karnataka
+kcet,"M S Ramaiah Institute of Technology, Bengaluru",Ramaiah Institute of Technology,Karnataka
+kcet,"M V J College of Engineering, Bengaluru",,Karnataka
+kcet,M. S. Ramaiah University of Applied Sciences,,Karnataka
+kcet,"Maharaja Institute of Technology Mysore, Belawadi, Srirangapatna, Mandya",,Karnataka
+kcet,"Maharaja Institute of Technology, Tandavapura, Mysore",,Karnataka
+kcet,"Malnad College of Engineering, Hassan",Malnad College of Engineering,Karnataka
+kcet,"Mangalore Institute of Technology & Engineering, Moodabidri, Mangalore",Mangalore Institute of Technology and Engineering,Karnataka
+kcet,"Maratha Mandal Engineering College, Belgaum",,Karnataka
+kcet,"Moodalakatte Institute of Technology, Kundapura, Udupi",,Karnataka
+kcet,"Mysore College of Engineering and Management, Mysore",,Karnataka
+kcet,"Mysuru Royal Institute of Technology, Lakshmipura Road, Mysuru",,Karnataka
+kcet,"Nagarjuna College of Engineering & Technology, Venkatagiri Kote, Devanahalli, Bengaluru Rural",,Karnataka
+kcet,"Navkis College of Engineering, Kiadb Industrial Area, Thimmanahally, Hassan",,Karnataka
+kcet,"Navodaya Institute of Technology, Raichur",Navodaya Institute of Technology,Karnataka
+kcet,"New Ebenezer Institute of Technology, Bengaluru",,Karnataka
+kcet,"New Horizon College of Engineering, Varthur, Bengaluru",New Horizon College of Engineering,Karnataka
+kcet,"P A College of Engineering, Mangalore",,Karnataka
+kcet,"P D A College of Engineering, Gulbarga",,Karnataka
+kcet,"P E S College of Engineering, Mandya",,Karnataka
+kcet,"P E S Institute of Technology & Management, Shimoga",,Karnataka
+kcet,"PES University, Electronic City Campus, Bengaluru",,Karnataka
+kcet,"PES University, Ring Road Campus, Bengaluru",PES University,Karnataka
+kcet,"Presidency University, Bengaluru",,Karnataka
+kcet,"Proudadevaraya Institute of Technology, Hospet",,Karnataka
+kcet,"R V Institute of Technology and Management, Bengaluru",,Karnataka
+kcet,"R. V. College of Engineering, Bengaluru",R.V. College of Engineering,Karnataka
+kcet,"R.L.Jalappa Institute of Technology, Doddaballapura",,Karnataka
+kcet,"R.R. Institute of Technology, Chikkabanavara, Bengaluru",,Karnataka
+kcet,"R.T.E. Society's Rural Engineering College, Hulkoti",,Karnataka
+kcet,"Rai Technological University, Doddaballapur",,Karnataka
+kcet,"Rajarajeswari College of Engineering, Bengaluru",,Karnataka
+kcet,"Rajeev Institute of Technology, Hassan",Rajeev Institute of Technology,Karnataka
+kcet,"Rajiv Gandhi Institute of Technology, Bengaluru",,Karnataka
+kcet,"Ramaiah University College of Engineering, Bengaluru",,Karnataka
+kcet,"Rao Bahadur Y.Mahabaleswarappa Engineering College, Bellary",,Karnataka
+kcet,"Rathinam Institute of Technology, Bengaluru",,Karnataka
+kcet,"REVA University, Bengaluru",REVA University,Karnataka
+kcet,"RNS Institute of Technology, Bengaluru",RNS Institute of Technology,Karnataka
+kcet,"RV University, Bengaluru",,Karnataka
+kcet,"S D M Institute of Tech., Ujire, Dakshina Kannada",,Karnataka
+kcet,"S E A College of Engineering & Technology, Virgonagar, Bengaluru",,Karnataka
+kcet,"S J C Institute of Technology, Chickkaballapur",,Karnataka
+kcet,"S.S.E.T.S.S.G.Balekundri Institute of Technology, Shivabasavanagar, Belgaum",,Karnataka
+kcet,"Sahyadri College of Engineering & Management, Adyar, Mangalore",,Karnataka
+kcet,"Sai Vidya Institute of Technology, Rajanakunte, Bengaluru",,Karnataka
+kcet,"Sambhram Institute of Technology, Bengaluru",Sambhram Institute of Technology,Karnataka
+kcet,"Sampoorna Group of Institutions, Channapatana",,Karnataka
+kcet,"Sapthagiri NPS University, Bengaluru",,Karnataka
+kcet,"SDM College of Engineering, Dharwad",,Karnataka
+kcet,"Secab Institute of Engineering & Technology, Bijapur",,Karnataka
+kcet,"Seshadripuram Institute of Technology, Mysuru",,Karnataka
+kcet,"Sharanbasava University (for women), Kalaburagi",,Karnataka
+kcet,"Sharanbasava University, Kalaburagi",,Karnataka
+kcet,"Shetty Institute of Technology, Gulbarga",,Karnataka
+kcet,"Shreedevi Institute of Technology, Mangalore",,Karnataka
+kcet,"Shri Madhwa Vadiraja Institute of Technology and Management, Udupi",,Karnataka
+kcet,"Shri Swami Nagabhushan Gurukul College of Engineering and Technology, Vijayapura",,Karnataka
+kcet,"Shridevi Institute of Engineering & Technology, Tumkur",,Karnataka
+kcet,"Siddaganga Institute of Technology, Tumkur",Siddaganga Institute of Technology,Karnataka
+kcet,"Sir M.Visvesvaraya Institute of Technology, Bengaluru",,Karnataka
+kcet,"SJB Institute of Technology, Bengaluru",,Karnataka
+kcet,"Smt. Kamala & Sri Venkappa M.Agadi College of Engineering & Technology, Gadag",,Karnataka
+kcet,"Sri Basaveswara Institute of Technology, Madenur Gate, B.H. Road, Tiptur",,Karnataka
+kcet,Sri Jagadguru Murugharajendra University (SJM Institute of Technology),,Karnataka
+kcet,"Sri Jayachamarajendra College of Engineering, Mysore (JSS Science & Technology University)",,Karnataka
+kcet,"Sri Krishna Institute of Technology, Bengaluru",,Karnataka
+kcet,"Sri Revana Siddeswara Institute of Technology, Bengaluru",,Karnataka
+kcet,"Sri Sairam College of Engineering, Anekal, Bengaluru",,Karnataka
+kcet,"Sri Siddhartha Institute of Technology, Tumkur",Sri Siddhartha Institute of Technology,Karnataka
+kcet,"Sri Siddhartha School of Engineering, Tumkur",,Karnataka
+kcet,"Sri Taralabalu Jagadguru Institute of Technology, Ranebennur",,Karnataka
+kcet,"Sri Venkateshwara College of Engineering, Bengaluru",,Karnataka
+kcet,"Srinivas Institute of Technology, Mangalore (Srinivas University)",,Karnataka
+kcet,"Srinivas University, Mangalore",,Karnataka
+kcet,"St.Joseph Engineering College, Mangalore",St Joseph Engineering College,Karnataka
+kcet,"T.John Institute of Technology, Bengaluru",,Karnataka
+kcet,"The Chanakya University, Devanahalli",,Karnataka
+kcet,"The National Institute of Engineering, Mysore",National Institute of Engineering,Karnataka
+kcet,"The Oxford College of Engineering, Bengaluru",,Karnataka
+kcet,"Tontadarya College of Engineering, Gadag",,Karnataka
+kcet,"University B.D.T College of Engineering, Davanagere",University B.D.T. College of Engineering,Karnataka
+kcet,University of Mysuru,,Karnataka
+kcet,"University of Visvesvaraya College of Engineering, Bengaluru",University Visvesvaraya College of Engineering,Karnataka
+kcet,"Veerappa Nisty Engineering College, Shorapur, Yadigir",,Karnataka
+kcet,"Vemana Institute of Technology, Bengaluru",,Karnataka
+kcet,"Vidya Vardhaka College of Engineering, Mysore",,Karnataka
+kcet,"Vidya Vikas Institute of Engineering & Technology, Mysore",Vidya Vikas Institute of Engineering & Technology,Karnataka
+kcet,"Vidyashilp University, Bengaluru",,Karnataka
+kcet,"Vijaya Vittala Institute of Technology, Doddagubbi, Hennur Bagalur Road, Bengaluru",,Karnataka
+kcet,"Visvesvaraya Technological University, Belagavi Campus",Visvesvaraya Technological University,Karnataka
+kcet,"Visvesvaraya Technological University, Kalaburagi Campus",,Karnataka
+kcet,"Visvesvaraya Technological University, Muddenahalli Campus, Chikkaballapur",,Karnataka
+kcet,"Visvesvaraya Technological University, Mysuru Campus",,Karnataka
+kcet,"Vivekananda College of Engineering & Technology, Puttur",,Karnataka
+kcet,"Vivekananda Institute of Technology, Kengeri, Bengaluru",Vivekananda Institute of Technology,Karnataka
+kcet,"VSM's Somashekhar R Kothiwale Institute of Technology, Nippani, Belgaum",,Karnataka
+kcet,"VTU Constituent Engineering College, Gokak",,Karnataka
+kcet,"Yenepoya Institute of Technology, Mangalore",,Karnataka
+vit,Vellore,Vellore Institute of Technology,Tamil Nadu
+vit,Chennai,,Tamil Nadu
+vit,Bhopal,VIT Bhopal University,Madhya Pradesh
+vit,Amaravati,VIT-AP University,Andhra Pradesh

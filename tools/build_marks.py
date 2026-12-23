@@ -1,0 +1,67 @@
+"""Builds public/data/marks.json, which turns marks or a percentile into a rank.
+
+Everything comes from official documents:
+- JEE Advanced: the marks at every 100th rank, from the IITs' reports (tools/read_jeeadv.py)
+- NEET: NTA's "marks obtained at a few selected ranks" and "candidates within the given marks range"
+- JEE Main: how many people sat it in either session, from NTA's result notices
+
+The one exception is JEE Main marks to percentile. NTA doesn't publish that, so data/jee-main-shifts.csv holds
+estimates made by other people after each result, with who made them. The README says how far they can be trusted.
+"""
+import csv
+import json
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).parent.parent
+
+
+def rows(name):
+    with open(ROOT / 'data' / name, newline='') as file:
+        return list(csv.DictReader(file))
+
+
+def falling(points, what):
+    """Marks must never rise as ranks get later. This is what catches a misread number."""
+    points = sorted(points)
+    for (r1, m1), (r2, m2) in zip(points, points[1:]):
+        assert r1 < r2 and m1 >= m2, f'{what}: rank {r1} has {m1} marks but rank {r2} has {m2}'
+    return points
+
+
+advanced = defaultdict(lambda: defaultdict(list))
+for r in rows('marks-jee-advanced.csv'):
+    advanced[r['year']][r['list']].append((int(r['rank']), int(r['marks'])))
+advanced = {y: {name: falling(p, f'JEE Advanced {y} {name}') for name, p in lists.items()} for y, lists in advanced.items()}
+
+neet = defaultdict(list)
+for r in rows('marks-neet-ranks.csv'):
+    neet[r['year']].append((int(r['rank']), int(r['marks'])))
+total = defaultdict(int)
+for r in rows('marks-neet-bands.csv'):  # best marks first, so the running total is the last rank with those marks
+    total[r['year']] += int(r['candidates'])
+    neet[r['year']].append((total[r['year']], int(r['from'])))
+neet = {y: falling(p, f'NEET {y}') for y, p in neet.items()}
+
+main = {}
+for r in rows('jee-main-candidates.csv'):
+    main[r['year']] = int(r['candidates'])
+    # The General cutoff should land on the size of the General list.
+    guess, real = (100 - float(r['general_cutoff'])) / 100 * main[r['year']], int(r['general_list']) + int(r['general_pwd_list'])
+    print(f"JEE Main {r['year']}: the cutoff gives rank {guess:,.0f}, and {real:,} people made the list ({guess / real - 1:+.2%})")
+    assert abs(guess / real - 1) < 0.01
+
+shifts = defaultdict(lambda: defaultdict(list))
+for r in rows('jee-main-shifts.csv'):
+    shifts[f"{r['date']}-{r['shift']}"][r['source']].append((float(r['percentile']), int(r['marks'])))
+for sources in shifts.values():
+    for points in sources.values():
+        points.sort(reverse=True)
+        for i in range(1, len(points)):  # a lower percentile can't need more marks
+            points[i] = (points[i][0], min(points[i][1], points[i - 1][1]))
+shifts = {key: list(sources.values()) for key, sources in sorted(shifts.items())}
+assert len(shifts) == 38, 'there were 19 shifts in each of 2025 and 2026'
+
+out = ROOT / 'public/data/marks.json'
+out.write_text(json.dumps({'main': main, 'advanced': advanced, 'neet': neet, 'shifts': shifts}, separators=(',', ':')) + '\n')
+print(f'{out.stat().st_size:,} bytes')

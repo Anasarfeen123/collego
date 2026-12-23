@@ -8,19 +8,24 @@ Enter your JEE, NEET, KCET or VITEEE rank and see which colleges it could get yo
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-59636e)](LICENSE)
 
-![Collego showing colleges for a JEE rank. A vertical line marks the rank, and each college is a dot on one side of it or the other.](docs/screenshot.png)
+![Collego's front page. It asks what rank 15,000 can get you, above a line you drag past well-known colleges.](docs/screenshot.png)
 
 </div>
 
-Your rank is the line down the page. Seats that closed after it are on the green side, so you'd have got in. Seats that closed before it are on the other side.
+Pick your exam and drag the line to your rank. Everything on the white side was still open at that rank in 2026.
 
 ## What it does
 
-- **JEE:** covers BTech and science seats at 135 institutes in JoSAA counselling, including the IITs, NITs and IIITs. It takes your category, home state, women-only seats and PwD seats into account.
-- **NEET:** covers MBBS and BDS seats at 607 colleges in MCC's all India counselling, including AIIMS, government colleges and private (deemed) ones. State counselling isn't included.
+- **JEE Main:** covers BTech and science seats at NITs, IIITs and other institutes in JoSAA counselling. It takes your category, home state, women-only seats and PwD seats into account.
+- **JEE Advanced:** covers the IITs and IISc, from your rank or your marks.
+- **NEET:** covers MBBS and BDS seats at 607 colleges in MCC's all India counselling, from your rank or your marks. State counselling isn't included.
 - **KCET:** covers engineering at 238 Karnataka colleges, with the rural and Kannada medium quotas. Kalyana Karnataka (371(J)) seats aren't included.
-- **VIT:** shows the fee category that students with ranks near yours said they got in 2025.
-- **My list:** put your choices in order and see which seat that list would have won in 2026.
+- **VITEEE:** shows the fee category that students with ranks near yours said they got in 2025.
+- **Marks to percentile:** turns JEE Main marks into a percentile and rank for any shift of 2025 or 2026, and shows how the same marks did in every other shift.
+- **Marks to rank:** in JEE Main, JEE Advanced and NEET, type your marks and go straight to your colleges.
+- **Filters and sorting:** pick whole subjects or single courses, then narrow by state, type of college, NIRF rank or degree. Sort by how hard a seat is, NIRF rank, or how much easier it got since 2025.
+- **Colleges:** browse every college with its photo, facts, closing ranks and, for JEE, how each seat moved from round to round.
+- **My list:** put your choices in order, see which seat that list would have won in 2026, and compare up to four side by side.
 
 Your ranks and list stay on your device.
 
@@ -32,6 +37,40 @@ Your ranks and list stay on your device.
 | NEET | [MCC's official allotment lists](https://mcc.nic.in/ug-medical-counselling/), rounds 1 to 3 of 2024, 2025 and 2026 | We worked out the closing ranks from the lists. The chances are rougher than JEE's. |
 | KCET | KEA's cutoff PDFs for rounds 1 to 3 of 2025 and 2026, and the [r/kcet community's database](https://github.com/r-kcet/kcet-cutoff-data) (MIT) for 2021 to 2024 | 2026 round 3 is the provisional list. We couldn't check 2021 to 2024 against KEA's own files. |
 | VIT | 202 ranks reported by students in 2025 | Nobody has checked them, and many branches have only one or two. VIT doesn't publish cutoffs. |
+
+### College photos and facts
+
+Photos, founding years, websites, locations and NIRF ranks come from Wikipedia. `data/college-pages.csv` says which article is about which college, and was checked by hand. Where no article clearly matched, the college has no photo. Only freely licensed photos are used. Their authors and licences are in `data/colleges.csv` and on each college's page, and the MIT licence doesn't cover them. NIRF's own site blocks automated downloads, so its ranks aren't checked against the original.
+
+NEET colleges' states are worked out from their names and addresses.
+
+### Ranks from marks
+
+| | How it works | Source |
+|---|---|---|
+| JEE Main | The share of people above your percentile, times how many sat the exam | [NTA's result notices](https://jeemain.nta.nic.in/). The [2026 notice](https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/04/20260420809492136.pdf) is a scan. We read the candidate total from it, and took its cutoffs from [a transcription](https://mycollegepath.in/jee-main-2026-category-wise-analysis.html). |
+| JEE Advanced | The marks at every 100th rank, for the common list and each category | The IITs' official reports for [2025](https://jeeadv.ac.in/reports/2025.pdf) and [2026](https://jeeadv.ac.in/reports/2026.pdf) |
+| NEET | The marks at certain ranks, plus how many people were in each band of marks | NTA's result notices for [2025](https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2025/06/2025061472.pdf) and [2026](https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/07/20260716180970800.pdf) (last pages) |
+
+To check the JEE Main method, we worked out the rank at the General cutoff for JEE Advanced and compared it with how many people made that list. It was 0.5% out in 2025 and 0.1% out in 2026.
+
+Papers change every year, so the same marks can get a very different rank. In NEET, 560 marks was about rank 8,000 in 2025 and 29,000 in 2026. That's why Collego shows both years. KEA and VIT don't publish marks for ranks, so there's no estimate for KCET or VITEEE.
+
+### JEE Main marks to percentile
+
+NTA doesn't publish the marks behind each percentile, so this is the least certain part of Collego. `data/jee-main-shifts.csv` holds estimates that other people made after each result, for all 38 shifts of 2025 and 2026:
+
+| Shifts | Source |
+|---|---|
+| 2025, January and April | [Vedantu](https://www.vedantu.com/jee-main/jee-main-marks-vs-percentile-2025) |
+| 2026, January | A sheet put together by students |
+| 2026, April | [JEEPredictor](https://jeepredictor.in/articles/jee-mains-marks-vs-percentile-vs-rank-2026) and [Competishun](https://competishun.com/jee-main-2026-final-cutoff-marks-vs-percentile-shift-wise-analysis/) (it has no 8 April) |
+
+The first two were collected by [jee-percentile-predictor](https://github.com/AdityaOnam/jee-percentile-predictor) (MIT).
+
+NTA has given one thing to check against: in April 2026, the 99th percentile needed [165 marks in the hardest shift and 196 in the easiest](https://x.com/NTA_Exams/status/2046507802877931686). These estimates say 160 and 195. So Collego allows 5 marks either way, and shows the whole range when two sources disagree. For some shifts they are over 10 marks apart.
+
+Left out: Competishun's January 2026 table, because its 22 January row is the same as one of 2025's. Also 2024, where sources put the 99th percentile for one shift at both 185 and 236 marks.
 
 Architecture and planning are left out because they use separate ranks. CSAB's special rounds aren't included.
 
@@ -96,7 +135,14 @@ npm test
 3. Change the years at the top of `tools/build_data.py`, run it, then update the years in the page's text.
 4. For NEET, download the final results for rounds 1 to 3 from MCC. Turn each into a CSV with `tools/read_mcc.py` (it needs `pip install pymupdf`), compress them as `data/neet-YEAR-ROUND.csv.gz`, and run `tools/build_neet.py`. You need all three years. These files have a row for each student, so they're kept out of the repo.
 5. For KCET, turn KEA's round 1 to 3 PDFs into CSVs with `tools/read_kea.py`, compress them as `data/kcet-YEAR-ROUND.csv.gz`, add the year to `tools/build_kcet.py` and run it.
-6. Check the home-state rules against JoSAA's new business rules.
+6. For ranks from marks, add the new year to the `data/marks-*.csv` files and `data/jee-main-candidates.csv`. `tools/read_jeeadv.py` reads the JEE Advanced report, and the rest are short enough to type. Run `tools/build_marks.py`, which stops if the numbers don't fit together, then change the years in `guess` in `public/app.js`. For the front page, run `tools/build_start.py` after that. To refresh the college photos and facts, run `tools/fetch_colleges.py` (it needs Pillow) and then `tools/build_colleges.py`.
+7. Check the home-state rules against JoSAA's new business rules.
+
+Every day, `.github/workflows/watch.yml` runs `tools/watch_exams.py`, which looks for the next year on the official sites. It opens a GitHub issue when an exam is announced, when results seem to be out, and when closing ranks seem to be out. GitHub emails you about the issue if you watch the repo. GitHub pauses scheduled jobs after 60 days without a commit, so if you get an email about that, press the button to turn it back on.
+
+## Results students add
+
+Students can add their own marks, percentile and rank after signing in with Google. It's switched off until you fill in `public/config.js`. [supabase/README.md](supabase/README.md) explains how to set it up, how it stops fakes, and how to review what's held back. On your own computer the form shows without any setup, and saves only in your browser.
 
 ## How it's organised
 
@@ -104,8 +150,10 @@ npm test
 |---|---|
 | `public/` | The website |
 | `public/engine.js` | Who can take which seat, and the chances |
-| `data/` | The original JoSAA tables and VIT reports |
+| `public/photos/` | College photos, each under its own licence |
+| `data/` | The original tables, notices and VIT reports |
 | `tools/` | Scripts that download and prepare the data |
+| `supabase/` | The database and server function for results students add |
 | `prototype/` | The first design of Collego, which used made-up data |
 
 ## Credits

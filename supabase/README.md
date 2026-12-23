@@ -1,0 +1,52 @@
+# Results students add
+
+Off until you do this once. It takes a Supabase project, a Google sign-in key and a Cloudflare Turnstile key, and all three have free plans.
+
+## Set it up
+
+1. **Supabase:** make a project at [supabase.com](https://supabase.com), then from this folder's parent run:
+   ```bash
+   npx supabase login
+   npx supabase link --project-ref YOUR_PROJECT
+   npx supabase db push
+   ```
+2. **Google:** in [Google Cloud](https://console.cloud.google.com/auth/clients), make a *Web application* OAuth client. Its redirect address is `https://YOUR_PROJECT.supabase.co/auth/v1/callback`. Put the client ID and secret into Supabase under Authentication, Sign In / Providers, Google. **Turn every other provider off**, email and anonymous included.
+3. **Where people come back to:** in Supabase under Authentication, URL Configuration, set the site URL and the redirect URL to `https://anasarfeen123.github.io/collego/`.
+4. **Turnstile:** in [Cloudflare](https://dash.cloudflare.com/?to=/:account/turnstile), add a widget for `anasarfeen123.github.io`.
+5. **Secrets and function:**
+   ```bash
+   npx supabase secrets set TURNSTILE_SECRET=... NETWORK_SECRET=$(openssl rand -hex 32) ALLOWED_ORIGINS=https://anasarfeen123.github.io
+   npm run sync && npx supabase functions deploy results
+   ```
+6. Put the project URL, the **anon / publishable** key and the Turnstile **site** key in `public/config.js`. Those three are meant to be public. Never put the service role key or either secret there.
+7. Before you announce it, add one result from the live site and check that `attempts` has one row. Add another from your phone's mobile data and check that `network` is different. If it isn't, the function is seeing Supabase's address and not the visitor's, so fix that first.
+
+## How it stops fakes
+
+| Problem | What happens |
+|---|---|
+| Bots | Turnstile is checked on the server before anything else is looked at |
+| Someone calling the database directly | They can only read and delete their own results. Only the function can add one. |
+| Made-up numbers | The same checks run on the page and the server. A rank that doesn't fit the marks or percentile is refused. A surprising percentile is held. |
+| Adding twice | One result per person for each exam sitting. Adding again replaces it. |
+| Many accounts from one place | From the fourth account on a network in a week, results are held. They aren't blocked, because hostels, coaching centres and mobile networks share one address. |
+| Hammering it | 10 tries a day per person, 40 an hour per network |
+| One lie changing the figures | Students see the middle half of the answers, and only with 5 or more people |
+
+None of this stops a patient group with lots of real Google accounts on different networks. That's why these figures stay separate from the official ones.
+
+## Review what's held
+
+In Supabase's table editor, open `results`, filter `status` to `held` and read `why`. Change `status` to `ok` or `refused`.
+
+## Privacy
+
+It stores the Google account's email (in `auth.users`), the result, and for up to a week after the next visitor a keyed hash of the network. People can delete one result or everything from the form. Many students are under 18, and India's data protection law asks for a parent's consent for them, so read up on that before switching this on.
+
+## Tests
+
+`npm test` covers the checks and the function. For the database rules, on an empty Postgres:
+
+```bash
+cat tests/supabase-stub.sql supabase/migrations/*.sql tests/results.sql | psql -v ON_ERROR_STOP=1
+```

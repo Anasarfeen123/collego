@@ -1,0 +1,5 @@
+project_id = "collego"
+
+# The function checks the sign-in itself, so it can answer the browser's CORS question first.
+[functions.results]
+verify_jwt = false

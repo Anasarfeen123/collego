@@ -122,6 +122,14 @@ model = {k: spread(v if len(v) >= 100 else moves['any' + k[-1]]) for k, v in sor
 out = {'quotas': QUOTAS, 'seats': SEATS, 'institutes': [v[1:] for v in institutes.values()], 'courses': [[*v[1:], field(v[1])] for v in courses.values()], 'fixed': FIXED, 'moves': model, 'rows': rows}
 (ROOT / 'public/data/josaa.json').write_text(json.dumps(out, separators=(',', ':')))
 
+# The rounds in between, in the same order as the rows above: opening rank, then how rounds 2, 3 and 4 closed. Only a college's details need these.
+between = [load(f'2026-{r}') for r in (2, 3, 4)]
+with gzip.open(ROOT / f'data/josaa-{THIS}.csv.gz', 'rt') as f:
+    opening = {(r['Institute'], r['Academic Program Name'], r['Quota'], r['Seat Type'], r['Gender']): rank(r['Opening Rank']) for r in csv.DictReader(f)}
+keys = [k for k in sorted(years[THIS]) if not re.search(r'Architecture|Planning', k[1])]
+assert len(keys) == len(rows)
+(ROOT / 'public/data/rounds.json').write_text(json.dumps([[opening[k] or 0, *(b.get(k) or 0 for b in between)] for k in keys], separators=(',', ':')))
+
 # VIT: what students said they were given. "CSE CS" is Cyber Security, going by the notes in the original spreadsheet.
 CAMPUS = {'AP': 'Amaravati'}
 BRANCH = {'CSE AIML': 'CSE (AI and Machine Learning)', 'CSE DS': 'CSE (Data Science)', 'CSE CS': 'CSE (Cyber Security)', 'CSE AI/Robo': 'CSE (AI and Robotics)', 'CSE BioInfo': 'CSE (Bioinformatics)',

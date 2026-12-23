@@ -4,121 +4,228 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Collego: what your JEE, NEET, KCET or VITEEE rank can get you</title>
-  <meta name="description" content="Enter your JEE, NEET, KCET or VITEEE rank to see which colleges it could reach, using official JoSAA, MCC and KEA results and real student reports.">
+  <meta name="description" content="Enter your JEE, NEET, KCET or VITEEE rank, or estimate it from your marks, to see which colleges it could reach, using official JoSAA, MCC and KEA results and real student reports.">
   <meta name="theme-color" content="#aeea00">
+  <link rel="canonical" href="https://anasarfeen123.github.io/collego/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Collego">
+  <meta property="og:url" content="https://anasarfeen123.github.io/collego/">
+  <meta property="og:title" content="What can your JEE, NEET, KCET or VITEEE rank get you?">
+  <meta property="og:description" content="Enter your rank, or estimate it from your marks, and see the colleges it could reach. Uses official closing ranks.">
+  <meta property="og:image" content="https://anasarfeen123.github.io/collego/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Collego: What can your rank get you?">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="data/josaa.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/start.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
+  <a class="skip" href="#page">Skip to the page</a>
   <header class="top">
-    <div class="bar">
-      <a class="brand" href="./"><img src="icon.svg" alt="" width="40" height="40">Collego</a>
-      <nav aria-label="Sections">
-        <button type="button" data-view="josaa" aria-pressed="true">JEE</button>
-        <button type="button" data-view="neet" aria-pressed="false">NEET</button>
-        <button type="button" data-view="kcet" aria-pressed="false">KCET</button>
-        <button type="button" data-view="vit" aria-pressed="false">VIT</button>
-        <button type="button" data-view="list" aria-pressed="false">My list <b id="count"></b></button>
-      </nav>
-    </div>
-
-    <div class="ask" id="ask-josaa">
-      <h1>What can your rank get you?</h1>
-      <form id="form" autocomplete="off">
-        <div class="ranks" id="ranks"></div>
-        <div class="about">
-          <label>Category
-            <select id="category"><option value="GEN">General</option><option value="EWS">EWS</option><option value="OBC-NCL">OBC-NCL</option><option>SC</option><option>ST</option></select></label>
-          <label>Home state
-            <select id="state"><option value="">Choose a state</option></select></label>
-          <label class="tick"><input type="checkbox" id="female"> Include women-only seats</label>
-          <label class="tick"><input type="checkbox" id="pwd"> Include PwD seats</label>
-        </div>
-        <p class="hint">Your home state is where you passed Class 12. It matters for NITs, which keep half their seats for it.</p>
-      </form>
-    </div>
-    <div class="ask" id="ask-neet" hidden>
-      <h1>Where can your NEET rank take you?</h1>
-      <form id="neetform" autocomplete="off">
-        <div class="ranks"><label>NEET all India rank<input id="neetrank" inputmode="numeric" placeholder="20,000" maxlength="9"></label></div>
-        <div class="about">
-          <label>Category
-            <select id="neetcategory"><option value="GEN">General</option><option value="EWS">EWS</option><option value="OBC-NCL">OBC-NCL</option><option>SC</option><option>ST</option></select></label>
-          <label class="tick"><input type="checkbox" id="neetpwd"> Include PwD seats</label>
-        </div>
-        <p class="hint">This covers all India counselling by MCC. Your own state fills most of its government seats separately, often at later ranks, so check that too.</p>
-      </form>
-    </div>
-    <div class="ask" id="ask-kcet" hidden>
-      <h1>Where can your KCET rank take you?</h1>
-      <form id="kcetform" autocomplete="off">
-        <div class="ranks"><label>KCET engineering rank<input id="kcetrank" inputmode="numeric" placeholder="15,000" maxlength="9"></label></div>
-        <div class="about">
-          <label>Category
-            <select id="kcetcategory"><option value="GM">General merit</option><option value="1">Category 1</option><option>2A</option><option>2B</option><option>3A</option><option>3B</option><option value="S1">SC (A)</option><option value="S2">SC (B)</option><option value="S3">SC (C, 80% part)</option><option value="S4">SC (C, 20% part)</option><option>ST</option></select></label>
-          <label class="tick"><input type="checkbox" id="kcetrural"> Rural quota</label>
-          <label class="tick"><input type="checkbox" id="kcetkannada"> Kannada medium quota</label>
-        </div>
-        <p class="hint">Each quota needs 10 years of school, from class 1 to 10, in a rural area or in Kannada. These cutoffs are for the rest of Karnataka. Kalyana Karnataka (371(J)) seats have their own, which aren't here.</p>
-      </form>
-    </div>
-    <div class="ask" id="ask-vit" hidden>
-      <h1>What did your VITEEE rank get people?</h1>
-      <div class="ranks"><label>VITEEE rank<input id="vitrank" inputmode="numeric" placeholder="8,000" maxlength="9"></label></div>
-      <p class="hint">Category 1 has the lowest fees and Category 5 the highest. A better rank usually gets you the same branch for less.</p>
-    </div>
-    <div class="ask" id="ask-list" hidden><h1>Your choice list</h1><p class="hint">Put the seat you want most at the top, even if it's a long shot. Counselling gives you the highest choice your rank can win, so an ambitious first choice doesn't hurt the ones below it.</p></div>
+    <a class="brand" href="#"><img src="icon.svg" alt="" width="36" height="36">Collego</a>
+    <nav aria-label="Pages">
+      <a href="#colleges">Colleges</a><a href="#percentile" aria-label="Marks to percentile"><span class="wide">Marks to percentile</span><span class="slim">Percentile</span></a>
+      <a href="#list">My list <b id="count"></b></a>
+    </nav>
   </header>
+  <p id="status" class="unseen" role="status"></p>
 
-  <main>
-    <section id="josaa" aria-label="JEE results">
-      <div class="tools">
-        <div class="kinds" id="kinds" role="group" aria-label="Type of institute"></div>
-        <label class="field">Subject <select id="field"></select></label>
-        <input id="find" type="search" placeholder="Find a college or course" aria-label="Find a college or course">
+  <main id="page">
+    <nav class="switch" id="switch" aria-label="Exams"><a href="#main">JEE Main</a><a href="#advanced">JEE Advanced</a><a href="#neet">NEET</a><a href="#kcet">KCET</a><a href="#vit">VITEEE</a></nav>
+    <section class="home" id="home">
+      <h1 class="unseen">What can your rank get you?</h1>
+      <form id="start" autocomplete="off">
+        <fieldset class="pick" id="pick"><legend class="unseen">Your exam</legend></fieldset>
+        <label class="ask" for="startrank">What can rank <input id="startrank" inputmode="numeric" maxlength="9" aria-label="Your rank"> get you?</label>
+        <div class="stage" id="stage">
+          <div class="climb" id="climb" aria-hidden="true"></div>
+          <input type="range" id="drag" min="0" max="1000" aria-label="Drag to change your rank">
+        </div>
+        <div class="go">
+          <button class="main" id="startgo">See all JEE Main colleges</button>
+          <button class="second" type="button" id="startpick">Choose courses and filters</button>
+          <button class="second" type="button" id="startmarks">I only have my marks</button>
+        </div>
+      </form>
+      <section class="lit" aria-labelledby="openfor">
+        <div class="headline"><h2 id="openfor"></h2><a class="second" href="#colleges">Browse every college</a></div>
+        <div class="shots" id="shots"></div>
+      </section>
+      <section class="doors" aria-label="Tools">
+        <a href="#percentile"><b>Marks to percentile</b><span>Any JEE Main shift of 2025 or 2026.</span><i class="mini bars" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></i></a>
+        <a href="#colleges"><b>Browse colleges</b><span>Photos, NIRF ranks, courses and cutoffs.</span><i class="mini tiles" aria-hidden="true"><u></u><u></u><u></u><u></u></i></a>
+        <a href="#list"><b>Order your choices</b><span>See which seat your list would have won, and compare them side by side.</span><i class="mini rows" aria-hidden="true"><u></u><u></u><u></u></i></a>
+      </section>
+    </section>
+
+    <section class="exam" id="main" hidden>
+      <h1 tabindex="-1">JEE Main colleges</h1>
+      <form class="card" id="mainform" autocomplete="off">
+        <fieldset class="modes" id="mainmodes"><legend>I have my</legend><label><input type="radio" name="mainmode" value="rank" checked><span>Rank</span></label><label><input type="radio" name="mainmode" value="percentile"><span>Percentile</span></label><label><input type="radio" name="mainmode" value="marks"><span>Marks</span></label></fieldset>
+        <div class="fields" data-mode="rank" id="mainranks"></div>
+        <div class="fields" data-mode="percentile" hidden><label>JEE Main percentile <input id="mainscore" class="big" inputmode="decimal" placeholder="like 98.5" maxlength="11"></label></div>
+        <div class="fields" data-mode="marks" hidden><label>JEE Main marks <input id="mainmarks2" class="big" inputmode="numeric" placeholder="out of 300" maxlength="3"></label><label>Your shift <select id="shift2"></select></label></div>
+        <div class="guesses" id="mainguess" aria-live="polite"></div>
+        <div class="fields"><label>Category <select id="maincategory"><option value="GEN">General</option><option value="EWS">EWS</option><option value="OBC-NCL">OBC-NCL</option><option>SC</option><option>ST</option></select></label><label>State where you passed Class 12 <select id="mainstate"><option value="">Choose a state</option></select></label></div>
+        <div class="ticks">
+          <label><input type="checkbox" id="mainfemale"> Include women-only seats</label>
+          <label><input type="checkbox" id="mainpwd"> Include PwD seats</label>
+        </div>
+        <p class="oops" id="mainoops" role="alert"></p>
+        <div class="send"><button class="main">See my colleges</button><a href="#percentile">Compare every shift</a></div>
+      </form>
+      <div class="results" id="mainout" hidden>
+        <h2 class="for" id="mainfor" tabindex="-1"></h2>
+        <p class="nudge" id="mainnudge"></p>
+        <div class="bands" id="mainbands" role="group" aria-label="How likely"></div>
+        <p class="note" id="mainnote"></p>
+        <div class="tools" id="maintools"></div>
+        <div id="mainrows"></div>
       </div>
-      <p class="example" id="example"></p>
-      <div id="results" class="results"></div>
     </section>
-    <section id="neet" aria-label="NEET results" hidden>
-      <div class="tools">
-        <div class="kinds" id="neetkinds" role="group" aria-label="Type of college"></div>
-        <label class="field">Course <select id="neetfield"><option value="">Any</option><option>MBBS</option><option>BDS</option></select></label>
-        <input id="neetfind" type="search" placeholder="Find a college" aria-label="Find a college">
+
+    <section class="exam" id="advanced" hidden>
+      <h1 tabindex="-1">JEE Advanced colleges</h1>
+      <form class="card" id="advancedform" autocomplete="off">
+        <fieldset class="modes" id="advancedmodes"><legend>I have my</legend><label><input type="radio" name="advancedmode" value="rank" checked><span>Rank</span></label><label><input type="radio" name="advancedmode" value="marks"><span>Marks</span></label></fieldset>
+        <div class="fields" data-mode="rank" id="advancedranks"></div>
+        <div class="fields" data-mode="marks" hidden><label>JEE Advanced marks <input id="advancedscore" class="big" inputmode="numeric" placeholder="out of 360" maxlength="3"></label></div>
+        <div class="guesses" id="advancedguess" aria-live="polite"></div>
+        <div class="fields"><label>Category <select id="advancedcategory"><option value="GEN">General</option><option value="EWS">EWS</option><option value="OBC-NCL">OBC-NCL</option><option>SC</option><option>ST</option></select></label></div>
+        <div class="ticks">
+          <label><input type="checkbox" id="advancedfemale"> Include women-only seats</label>
+          <label><input type="checkbox" id="advancedpwd"> Include PwD seats</label>
+        </div>
+        <p class="oops" id="advancedoops" role="alert"></p>
+        <div class="send"><button class="main">See my colleges</button></div>
+      </form>
+      <div class="results" id="advancedout" hidden>
+        <h2 class="for" id="advancedfor" tabindex="-1"></h2>
+        <p class="nudge" id="advancednudge"></p>
+        <div class="bands" id="advancedbands" role="group" aria-label="How likely"></div>
+        <p class="note" id="advancednote"></p>
+        <div class="tools" id="advancedtools"></div>
+        <div id="advancedrows"></div>
       </div>
-      <p class="example" id="neetexample"></p>
-      <div id="neetresults" class="results"></div>
     </section>
-    <section id="kcet" aria-label="KCET results" hidden>
-      <div class="tools">
-        <div class="kinds" id="kcetkinds" role="group" aria-label="Type of college"></div>
-        <label class="field">Subject <select id="kcetfield"><option value="">Any</option><option>Computer science and AI</option><option>Information science</option><option>Electronics</option><option>Electrical</option><option>Mechanical and robotics</option><option>Civil</option><option>Other</option></select></label>
-        <input id="kcetfind" type="search" placeholder="Find a college, city or code" aria-label="Find a college, city or code">
+
+    <section class="exam" id="neet" hidden>
+      <h1 tabindex="-1">Your NEET colleges</h1>
+      <form class="card" id="neetform" autocomplete="off">
+        <fieldset class="modes" id="neetmodes"><legend>I have my</legend><label><input type="radio" name="neetmode" value="rank" checked><span>Rank</span></label><label><input type="radio" name="neetmode" value="marks"><span>Marks</span></label></fieldset>
+        <div class="fields">
+          <label data-mode="rank">All India rank <input id="neetrank" class="big" inputmode="numeric" placeholder="20,000" maxlength="9"></label>
+          <label data-mode="marks" hidden>NEET marks <input id="neetscore" class="big" inputmode="numeric" placeholder="out of 720" maxlength="3"></label>
+          <label>Category <select id="neetcategory"><option value="GEN">General</option><option value="EWS">EWS</option><option value="OBC-NCL">OBC-NCL</option><option>SC</option><option>ST</option></select></label>
+        </div>
+        <div class="guesses" id="neetguess" aria-live="polite"></div>
+        <div class="ticks"><label><input type="checkbox" id="neetpwd"> Include PwD seats</label></div>
+        <p class="oops" id="neetoops" role="alert"></p>
+        <button class="main">See my colleges</button>
+      </form>
+      <div class="results" id="neetout" hidden>
+        <h2 class="for" id="neetfor" tabindex="-1"></h2>
+        <p class="nudge" id="neetnudge"></p>
+        <div class="bands" id="neetbands" role="group" aria-label="How likely"></div>
+        <p class="note" id="neetnote"></p>
+        <div class="tools" id="neettools"></div>
+        <div id="neetrows"></div>
       </div>
-      <p class="example" id="kcetexample"></p>
-      <div id="kcetresults" class="results"></div>
     </section>
-    <section id="vit" aria-label="VIT results" hidden>
-      <div class="tools"><div class="kinds" id="campuses" role="group" aria-label="Campus"></div></div>
-      <p class="example" id="vitexample"></p>
-      <div id="vitresults" class="results"></div>
+
+    <section class="exam" id="kcet" hidden>
+      <h1 tabindex="-1">Your KCET colleges</h1>
+      <form class="card" id="kcetform" autocomplete="off">
+        <div class="fields">
+          <label>Engineering rank <input id="kcetrank" class="big" inputmode="numeric" placeholder="15,000" maxlength="9"></label>
+          <label>Category <select id="kcetcategory"><option value="GM">General merit</option><option value="1">Category 1</option><option>2A</option><option>2B</option><option>3A</option><option>3B</option><option value="S1">SC (A)</option><option value="S2">SC (B)</option><option value="S3">SC (C, 80% part)</option><option value="S4">SC (C, 20% part)</option><option>ST</option></select></label>
+        </div>
+        <div class="ticks">
+          <label><input type="checkbox" id="kcetrural"> Rural quota</label>
+          <label><input type="checkbox" id="kcetkannada"> Kannada medium quota</label>
+        </div>
+        <p class="oops" id="kcetoops" role="alert"></p>
+        <button class="main">See my colleges</button>
+      </form>
+      <div class="results" id="kcetout" hidden>
+        <h2 class="for" id="kcetfor" tabindex="-1"></h2>
+        <p class="nudge" id="kcetnudge"></p>
+        <div class="bands" id="kcetbands" role="group" aria-label="How likely"></div>
+        <p class="note" id="kcetnote"></p>
+        <div class="tools" id="kcettools"></div>
+        <div id="kcetrows"></div>
+      </div>
     </section>
-    <section id="list" aria-label="My list" hidden></section>
+
+    <section class="exam" id="vit" hidden>
+      <h1 tabindex="-1">Your VIT fees</h1>
+      <form class="card" id="vitform" autocomplete="off">
+        <div class="fields">
+          <label>VITEEE rank <input id="vitrank" class="big" inputmode="numeric" placeholder="8,000" maxlength="9"></label>
+          <label>Campus <select id="campus"><option value="">All campuses</option><option>Vellore</option><option>Chennai</option><option>Amaravati</option><option>Bhopal</option></select></label>
+        </div>
+        <p class="oops" id="vitoops" role="alert"></p>
+        <button class="main">See my fee categories</button>
+      </form>
+      <div class="results" id="vitout" hidden>
+        <h2 class="for" id="vitfor" tabindex="-1"></h2>
+        <p class="note">The lowest fee category someone with your rank or a later one said they got in 2025. Category 1 costs the least, 5 the most.</p>
+        <div id="vitrows"></div>
+      </div>
+    </section>
+
+    <section class="exam" id="colleges" hidden>
+      <h1 tabindex="-1">Colleges</h1>
+      <div class="pills" id="browseexam" role="group" aria-label="Exam"></div>
+      <div class="tools" id="browsetools"></div>
+      <p class="note" id="browsecount" aria-live="polite"></p>
+      <div class="cards" id="browserows"></div>
+    </section>
+
+    <section class="exam" id="college" hidden></section>
+
+    <section class="exam" id="percentile" hidden>
+      <h1 tabindex="-1">Marks to percentile</h1>
+      <form class="card" id="percentileform" autocomplete="off">
+        <fieldset class="modes" id="years"><legend>JEE Main</legend><label><input type="radio" name="year" value="2026" checked><span>2026</span></label><label><input type="radio" name="year" value="2025"><span>2025</span></label></fieldset>
+        <div class="fields">
+          <label>Your marks <input id="mainmarks" class="big" inputmode="numeric" placeholder="out of 300" maxlength="3"></label>
+          <label>Your shift <select id="shift"></select></label>
+        </div>
+      </form>
+      <div id="percentileout" aria-live="polite"></div>
+      <div id="shifts"></div>
+    </section>
+
+    <section class="exam" id="list" hidden>
+      <h1 tabindex="-1">My list</h1>
+      <div id="lists"></div>
+    </section>
+
+    <section class="exam about" id="about" hidden>
+      <h1 tabindex="-1">About the numbers</h1>
+      <section><h2>JEE</h2><p>The official closing ranks from the last JoSAA round of 2024, 2025 and 2026. A chance is how often seats like that one stayed open to a rank like yours a year later. When we tested this on 2026, seats it called safe stayed open 96% of the time.</p></section>
+      <section><h2>NEET</h2><p>The official allotment lists for rounds 1 to 3 of MCC's all India counselling in 2024, 2025 and 2026. NEET cutoffs swing more than JEE's. When we predicted 2026 from the year before, only 91% of "safe" seats stayed open, and just 41% of "good chance" ones. So we now judge every seat by the worse of the last two years, but a year could still be worse than both.</p></section>
+      <section><h2>KCET</h2><p>KEA's engineering cutoffs for rounds 1 to 3. 2025 and 2026 come straight from KEA's files, and 2021 to 2024 from the <a href="https://github.com/r-kcet/kcet-cutoff-data">r/kcet community</a>. The 2026 round 3 figures are the provisional ones. We tested the groups on 2024, 2025 and 2026 using only earlier years. Between 95 and 99 in 100 "safe" seats stayed open, but "good chance" ranged from 60 to 94, because whole years run easy or hard. SC seats were split into groups for the first time in 2026, so they have no earlier years to show.</p></section>
+      <section><h2>VIT</h2><p>VIT doesn't publish cutoffs. These are 202 ranks that students reported in 2025, which nobody has checked. Many branches have only one or two.</p></section>
+      <section><h2>JEE Main marks to percentile</h2><p>NTA doesn't publish this. These are estimates that coaching sites and students made after each result, for all 38 shifts of 2025 and 2026. NTA did say the 99th percentile needed 165 to 196 marks across April 2026's shifts, and the estimates we use say 160 to 195. So we allow 5 marks either way, and show the full range where two estimates disagree. We left 2024 out because its sources are up to 50 marks apart. Your real percentile is always better.</p></section>
+      <section><h2>Ranks from marks</h2><p>JEE Advanced uses the marks at every 100th rank in the <a href="https://jeeadv.ac.in/reports/2026.pdf">IITs' official reports</a>, and NEET uses the marks NTA published for certain ranks. JEE Main uses your percentile and how many people sat the exam. On the 2025 and 2026 General cutoffs, that came within 0.5% of the real rank. The same marks get a different rank every year, so these show what yours would have got, not what they will get. KEA and VIT don't publish anything like this, so we don't guess for them.</p></section>
+      <section><h2>College photos and facts</h2><p>The photos, founding years, websites and NIRF ranks come from each college's Wikipedia article, and every photo is credited on the college's page. A NIRF rank shows the year it's from. Where we couldn't be sure an article or photo was about the right college, we left it out. Check anything important on the college's own site.</p></section>
+      <section><h2>Left out</h2><p>For JEE, architecture and planning, which use separate ranks, and CSAB's special rounds. For KCET, Kalyana Karnataka seats, architecture, design, planning, and quotas such as sports, NCC, defence, disability and the fee waiver. For NEET, state counselling, nursing, stray rounds, and seats kept for NRIs, minorities, Delhi residents, ESI families and similar groups.</p></section>
+      <section><h2>Before you decide</h2><p>Collego isn't run by JoSAA, MCC, KEA or VIT. Cutoffs move every year, so check <a href="https://josaa.nic.in/">josaa.nic.in</a>, <a href="https://mcc.nic.in/">mcc.nic.in</a>, <a href="https://cetonline.karnataka.gov.in/kea/">KEA</a> and <a href="https://viteee.vit.ac.in/">viteee.vit.ac.in</a> before you decide. The next year's figures are added once its results and counselling are out. Your ranks and list stay on this device.</p></section>
+      <section id="added" hidden><h2>Results students add</h2><p>You can add your own marks, percentile and rank. It needs a Google sign-in, so each person counts once. We keep your result and the email on your Google account, which nobody else can see. For a week we also keep a scrambled code for your network, to spot one person using many accounts. Student figures are always labelled, never change the official ones, and only show once at least 5 people have results close together. You can remove your result or delete everything whenever you like.</p></section>
+    </section>
   </main>
 
-  <footer>
-    <h2>Where the numbers come from</h2>
-    <p><strong>JEE:</strong> the official closing ranks from the last JoSAA round of 2024, 2025 and 2026. A chance is how often seats like that one stayed open to a rank like yours a year later. When we tested this on 2026, seats it called safe stayed open 96% of the time.</p>
-    <p><strong>NEET:</strong> the official allotment lists for rounds 1 to 3 of MCC's all India counselling in 2024, 2025 and 2026. NEET cutoffs swing more than JEE's. When we predicted 2026 from the year before, only 91% of "safe" seats stayed open, and just 41% of "good chance" ones. So we now judge every seat by the worse of the last two years, but a year could still be worse than both.</p>
-    <p><strong>KCET:</strong> KEA's engineering cutoffs for rounds 1 to 3. 2025 and 2026 come straight from KEA's files, and 2021 to 2024 from the <a href="https://github.com/r-kcet/kcet-cutoff-data">r/kcet community</a>. The 2026 round 3 figures are the provisional ones. We tested the groups on 2024, 2025 and 2026 using only earlier years. Between 95 and 99 in 100 "safe" seats stayed open, but "good chance" ranged from 60 to 94, because whole years run easy or hard. SC seats were split into groups for the first time in 2026, so they have no earlier years to show.</p>
-    <p><strong>VIT:</strong> VIT doesn't publish cutoffs. These are 202 ranks that students reported in 2025, which nobody has checked. Many branches have only one or two.</p>
-    <p><strong>Left out:</strong> for JEE, architecture and planning, which use separate ranks, and CSAB's special rounds. For KCET, Kalyana Karnataka seats, architecture, design, planning, and quotas such as sports, NCC, defence, disability and the fee waiver. For NEET, state counselling, nursing, stray rounds, and seats kept for NRIs, minorities, Delhi residents, ESI families and similar groups.</p>
-    <p>Collego isn't run by JoSAA, MCC, KEA or VIT. Cutoffs move every year, so check <a href="https://josaa.nic.in/">josaa.nic.in</a>, <a href="https://mcc.nic.in/">mcc.nic.in</a>, <a href="https://cetonline.karnataka.gov.in/kea/">KEA</a> and <a href="https://viteee.vit.ac.in/">viteee.vit.ac.in</a> before you decide. Your ranks and list stay on this device.</p>
-    <p>Made by Anas Arfeen and Daksh Sablok. <a href="https://github.com/Anasarfeen123/collego">Source code</a></p>
-  </footer>
+  <dialog class="drawer" id="drawer" aria-labelledby="drawertitle"></dialog>
+  <dialog class="drawer" id="adder" aria-labelledby="addertitle"></dialog>
+  <div class="toast" id="toast" role="status"></div>
+
+  <footer><p>Real closing ranks from 2024 to 2026. <a href="#about">About the numbers</a></p><p>Made by Anas Arfeen and Daksh Sablok. <a href="https://github.com/Anasarfeen123/collego">Source code</a></p></footer>
   <noscript><p>Collego needs JavaScript to work.</p></noscript>
 </body>
 </html>

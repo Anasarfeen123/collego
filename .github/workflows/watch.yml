@@ -1,0 +1,22 @@
+name: Watch for new exams
+on:
+  schedule: [{ cron: '30 3 * * *' }] # 9 am in India
+  workflow_dispatch:
+permissions: { contents: read, issues: write }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open an issue for anything new
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          python3 tools/watch_exams.py --json > found.json
+          jq -r '.failed[] | "::warning::Could not read \(.)"' found.json
+          gh issue list --state all --limit 1000 --json title --jq '.[].title' > known.txt
+          jq -c '.found[]' found.json | while read -r one; do
+            title=$(jq -r .title <<< "$one")
+            grep -qxF -- "$title" known.txt || jq -r .body <<< "$one" | gh issue create --title "$title" --body-file -
+          done
+          # If no site could be read, fail so that GitHub sends an email.
+          jq -e '(.failed | length) < 7' found.json > /dev/null

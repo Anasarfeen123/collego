@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { band, chance, eligible, kcetOptions, neetOptions, options, vitOptions, wouldGet } from '../public/engine.js';
+import { existsSync, readFileSync } from 'node:fs';
+import { NO_FILTERS, SORTS, advancedRank, band, catalog, chance, eligible, kcetOptions, mainRank, marksFor, narrow, neetOptions, neetRank, options, order, roughly, seatsAt, shift, shiftPercentile, vitOptions, wouldGet } from '../public/engine.js';
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../public/data/${f}.json`, import.meta.url)));
-const data = read('josaa'), vit = read('vit'), neet = read('neet'), kcet = read('kcet');
+const data = read('josaa'), vit = read('vit'), neet = read('neet'), kcet = read('kcet'), marks = read('marks');
 const none = { crl: 0, category: 0, pwd: 0 };
 const you = (o) => ({ main: none, advanced: none, category: 'GEN', pwd: false, female: false, state: '', ...o });
 const pick = (list, institute, course) => list.find((o) => o.institute === institute && o.course === course);
@@ -113,3 +113,85 @@ test('KCET: no impossible ranks, and no course listed twice at one college', () 
   const keys = kcetOptions(kcet, { rank: 50000, category: 'GM', rural: true, kannada: true }).map((o) => o.key);
   assert.equal(new Set(keys).size, keys.length);
 });
+
+test('JEE Advanced marks give the ranks in the IITs\' reports', () => {
+  assert.deepEqual(advancedRank(marks.advanced[2026].CRL, 100), [23602, 24300]);
+  assert.deepEqual(advancedRank(marks.advanced[2025].CRL, 100), [16502, 17100]);
+  assert.deepEqual(advancedRank(marks.advanced[2026].CRL, 330), [1, 100]);
+  assert.deepEqual(advancedRank(marks.advanced[2026].CRL, 92), [29302, 30190]);
+  assert.equal(advancedRank(marks.advanced[2026].CRL, 91), null);
+  assert.deepEqual(advancedRank(marks.advanced[2026].ST, 46), [2402, 2552]);
+});
+test('NEET marks give the ranks NTA published', () => {
+  for (const year of [2025, 2026]) for (const [rank, m] of marks.neet[year]) assert.equal(neetRank(marks.neet[year], m), rank);
+  assert.equal(neetRank(marks.neet[2026], 720), 1);
+  assert.equal(neetRank(marks.neet[2026], 100), null);
+});
+test('JEE Main: the General cutoff lands on the size of the General list', () => {
+  assert.ok(Math.abs(mainRank(93.4123549, marks.main[2026]) / 101264 - 1) < 0.005);
+  assert.ok(Math.abs(mainRank(93.1023262, marks.main[2025]) / 101271 - 1) < 0.005);
+  assert.equal(mainRank(100, marks.main[2026]), 1);
+});
+test('more marks never give a worse rank', () => {
+  for (const lists of Object.values(marks.advanced)) for (const points of Object.values(lists)) {
+    let last = Infinity;
+    for (let m = points.at(-1)[1]; m <= 360; m++) { const [from, to] = advancedRank(points, m); assert.ok(from <= to && to <= last); last = to; }
+  }
+  for (const points of Object.values(marks.neet)) { let last = Infinity; for (let m = points.at(-1)[1]; m <= 720; m++) { const r = neetRank(points, m); assert.ok(r >= 1 && r <= last, `${m}`); last = r; } }
+});
+test('estimates are rounded to three figures', () => assert.deepEqual([7, 123, 4567, 101349].map(roughly), [7, 123, 4570, 101000]));
+test('JEE Main shifts: every estimate is inside the range we show', () => {
+  for (const [key, tables] of Object.entries(marks.shifts)) for (const points of tables) for (const [p, m] of points) {
+    const { low, high } = shiftPercentile(tables, m);
+    assert.ok((low === null || low <= p + 1e-9) && (high === null || high >= p - 1e-9), `${key} ${m}`);
+  }
+});
+test('JEE Main shifts: more marks never lower the percentile', () => {
+  for (const tables of [...Object.values(marks.shifts), Object.values(marks.shifts).flat()]) {
+    let low = -1, high = -1;
+    for (let m = -75; m <= 300; m++) { const r = shiftPercentile(tables, m), l = r.low ?? 0, h = r.high ?? 100; assert.ok(l >= low && h >= high && l <= h, `${m}`); low = l; high = h; }
+  }
+});
+test('JEE Main shifts: April 2026 is within our 5 marks of the range NTA gave (165 to 196)', () => {
+  const at99 = Object.entries(marks.shifts).filter(([k]) => k.startsWith('2026-04')).flatMap(([, t]) => t.map((p) => p.find(([x]) => x === 99)[1]));
+  assert.ok(Math.abs(Math.min(...at99) - 165) <= 5 && Math.abs(Math.max(...at99) - 196) <= 5);
+});
+test('marks needed for a percentile cover every estimate, give or take 5', () => {
+  assert.deepEqual(marksFor(marks.shifts['2026-04-06-1'], 99), [155, 178]);
+  assert.equal(marksFor(marks.shifts['2025-01-22-1'], 99.9), null);
+});
+
+const colleges = read('colleges'), rounds = read('rounds'), jeeInfo = (n) => colleges.jee[n];
+const mains = options(data, you({ main: { ...none, crl: 22000 } }));
+test('filters: several in one group widen, separate groups narrow', () => {
+  assert.equal(narrow(mains, NO_FILTERS).length, mains.length);
+  const cs = narrow(mains, { fields: ['computing'] }), ec = narrow(mains, { fields: ['electronics'] });
+  assert.equal(narrow(mains, { fields: ['computing', 'electronics'] }).length, cs.length + ec.length);
+  assert.ok(narrow(mains, { fields: ['computing'], courses: ['Civil Engineering'] }).some((o) => o.course === 'Civil Engineering'));
+  assert.ok(narrow(mains, { fields: ['computing'], kinds: ['nit'] }).every((o) => o.field === 'computing' && o.kind === 'nit'));
+  const kerala = narrow(mains, { places: ['Kerala'] }, jeeInfo);
+  assert.ok(kerala.length && kerala.every((o) => colleges.jee[o.institute].place === 'Kerala'));
+  assert.ok(narrow(mains, { words: 'calicut kerala' }, jeeInfo).every((o) => o.institute.includes('Calicut')));
+});
+test('sorting keeps everything and puts the right one first', () => {
+  for (const by of Object.keys(SORTS)) assert.equal(order(mains, by, jeeInfo).length, mains.length);
+  assert.equal(order(mains, 'safe')[0].ratio, Math.max(...mains.map((o) => o.ratio)));
+  assert.equal(shift(order(mains, 'easier')[0]), Math.max(...mains.map(shift)));
+});
+test('a course in the results is always one the picker offers', () => {
+  const lists = [['main', data, mains], ['advanced', data, options(data, you({ advanced: { ...none, crl: 5000 } }))], ['neet', neet, neetOptions(neet, { rank: 9000, category: 'GEN' })], ['kcet', kcet, kcetOptions(kcet, { rank: 9000, category: 'GM' })]];
+  for (const [exam, file, list] of lists) { const keys = new Set(catalog(exam, file).map((o) => o.key)); assert.ok(list.length && list.every((o) => keys.has(o.key)), exam); }
+});
+test('a college page shows the same closing ranks as the results', () => {
+  for (const o of mains.slice(0, 200)) assert.ok(seatsAt('main', data, o.institute, 'OPEN').some((s) => s.key === o.key && s.closing[2] === o.best.closing[2]), o.key);
+  assert.ok(seatsAt('neet', neet, 'AIIMS, New Delhi', 'Open').length && seatsAt('kcet', kcet, kcet.colleges[0][0], 'GMG').length);
+});
+test('rounds line up with the seats', () => {
+  assert.equal(rounds.length, data.rows.length);
+  // The best rank admitted can't be later than where the last round closed.
+  assert.ok(rounds.every(([open], i) => open <= data.rows[i][5]));
+});
+test('every photo is on disk and says who took it', () => {
+  for (const list of Object.values(colleges)) for (const [name, c] of Object.entries(list)) if (c.photo) { assert.ok(c.by && c.license && c.page, name); assert.ok(existsSync(new URL(`../public/photos/${c.photo}.webp`, import.meta.url)), name); }
+});
+test('every JEE college has a state', () => { for (const [n] of data.institutes) assert.ok(colleges.jee[n]?.place, n); });
