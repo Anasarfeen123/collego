@@ -4,6 +4,7 @@ The names are picked by hand, but every rank is looked up in the data the rest o
 so run this after the other build scripts.
 """
 import json
+import packed
 from pathlib import Path
 
 DATA = Path(__file__).parent.parent / 'public/data'
@@ -40,7 +41,7 @@ VIT = [('Vellore', 'CSE (AI and Machine Learning)', 'AI and ML'), ('Vellore', 'C
 
 
 def load(name):
-    return json.loads((DATA / f'{name}.json').read_text())
+    return packed.load(name) if name in ('kcet', 'mht') else json.loads((DATA / f'{name}.json').read_text())
 
 
 josaa, neet, kcet, comedk, mht, vit = (load(n) for n in ('josaa', 'neet', 'kcet', 'comedk', 'mht', 'vit'))

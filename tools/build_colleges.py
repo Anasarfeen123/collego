@@ -6,8 +6,9 @@ Reads data/college-pages.csv (which article is about which college), data/colleg
 data/college-photos.csv and data/college-intros.csv (from tools/fetch_extras.py), and data/college-logos.csv (from tools/fetch_logos.py). Introductions go to public/data/notes.json.
 """
 import csv, json, pathlib, re
+import packed
 ROOT = pathlib.Path(__file__).parent.parent
-load = lambda n: json.loads((ROOT / f'public/data/{n}.json').read_text())
+load = lambda n: packed.load(n) if n in ('kcet', 'mht') else json.loads((ROOT / f'public/data/{n}.json').read_text())
 names = {'jee': [i[0] for i in load('josaa')['institutes']], 'neet': load('neet')['colleges'], 'kcet': [c[0] for c in load('kcet')['colleges']], 'comedk': [c[0] for c in load('comedk')['colleges']], 'mht': [c[0] for c in load('mht')['colleges']], 'vit': ['Vellore', 'Chennai', 'Bhopal', 'Amaravati']}
 facts = {r['article']: r for r in csv.DictReader(open(ROOT / 'data/colleges.csv'))}
 # KCET and COMEDK are all in Karnataka, so their colleges are grouped by city instead. MHT CET's are grouped by region.

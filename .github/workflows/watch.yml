@@ -19,4 +19,4 @@ jobs:
             grep -qxF -- "$title" known.txt || jq -r .body <<< "$one" | gh issue create --title "$title" --body-file -
           done
           # If no site could be read, fail so that GitHub sends an email.
-          jq -e '(.failed | length) < 7' found.json > /dev/null
+          jq -e '(.failed | length) < 9' found.json > /dev/null

@@ -54,6 +54,10 @@ Photos, founding years, websites, locations and NIRF ranks come from Wikipedia. 
 
 Colleges without a photo show their logo if there is one. Logos belong to the colleges and are only there to identify them. `data/logo-skip.txt` and `data/photo-skip.txt` list files we looked at and left out.
 
+### The two big files
+
+MHT CET and KCET are each saved in two parts by `tools/packed.py`: `-now.json` has 2026 and 2025, and `-past.json` has 2024 and round 1. The page shows results from the first and then adds the second.
+
 ### Exam pages
 
 `tools/build_pages.py` makes each exam's page from `public/index.html`. Edit that file or the words in the script, never the pages themselves.

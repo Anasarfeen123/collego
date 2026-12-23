@@ -1,11 +1,12 @@
-"""Builds public/data/mht.json from the CET Cell's engineering cutoffs.
+"""Builds public/data/mht-now.json and mht-past.json from the CET Cell's engineering cutoffs.
 
     python3 tools/build_mhtcet.py
 
 data/mhtcet-*.csv.gz come from the CET Cell's PDFs through tools/read_mhtcet.py: every round of 2024, 2025 and 2026.
 """
-import collections, csv, gzip, json, pathlib, re
+import collections, csv, gzip, pathlib, re
 from build_kcet import field
+from packed import DATA, save
 from states import moves, test
 ROOT = pathlib.Path(__file__).parent.parent
 GROUPS = ['OPEN', 'OBC', 'SEBC', 'SC', 'ST', 'VJ', 'NT1', 'NT2', 'NT3']
@@ -62,5 +63,5 @@ if __name__ == '__main__':
         rows.append([codes.index(code), courses.index(label[c]), c if count[code, label[c]] > 1 else '', cells])
     ladder = ladder()
     data = {'types': types, 'universities': universities, 'colleges': [[n, college_kind(status[c]), c, universities.index(homes[c].most_common(1)[0][0]) if homes[c] else -1, REGIONS[c[1]]] for n, c in zip(names, codes)], 'courses': [[c, field(c)] for c in courses], 'moves': moves(seats, (2024, 2025), kind), 'ladder': ladder, 'rows': rows}
-    out = ROOT / 'public/data/mht.json'; out.write_text(json.dumps(data, separators=(',', ':'), ensure_ascii=False))
-    print(len(codes), 'colleges,', len(rows), 'courses,', sum(len(r[3]) for r in rows), 'seats,', f'{out.stat().st_size:,} bytes'); print(ladder[:14], len(ladder)); print(universities)
+    save('mht', data)
+    print(len(codes), 'colleges,', len(rows), 'courses,', sum(len(r[3]) for r in rows), 'seats,', f"{(DATA / 'mht-now.json').stat().st_size:,} bytes"); print(ladder[:14], len(ladder)); print(universities)

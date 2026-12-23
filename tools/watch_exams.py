@@ -17,12 +17,17 @@ SITES = {
     'NEET counselling': ['https://mcc.nic.in/ug-medical-counselling/'],
     'KCET': ['https://cetonline.karnataka.gov.in/kea/'],
     'VITEEE': ['https://viteee.vit.ac.in/'],
+    'COMEDK': ['https://www.comedk.org/'],
+    'MHT CET': ['https://cetcell.mahacet.org/'],
+    'MHT CET counselling': ['https://fe{year}.mahacet.org/StaticPages/HomePage'],  # a new address every year, there from about June
 }
-# KEA's page lists every exam it runs, so only these count.
-ONLY = {'KCET': r'UGCET|KCET|engineering'}
+# KEA's and the CET Cell's pages list every exam they run, so only these count.
+ONLY = {'KCET': r'UGCET|KCET|engineering', 'MHT CET': r'MHT|engineering|B\.? ?Tech|technical education|all CET|various CET|commencement'}
+IGNORE = re.compile(r'copyright|©', re.I)
 # The furthest stage a notice shows. Each stage is reported once.
 STAGES = [('cutoffs', r'cut-?\s?off|opening (and|&|-) closing|closing rank|orcr|final (seat )?allot|round\s*-?\s*[3-6].*(result|allot)', 'Closing ranks may be out. Follow "Update it for a new year" in the README.'),
           ('results', r'result|score\s?card|rank list|percentile|nta score', 'Results may be out. Check for marks and ranks to add to data/marks-*.csv.'),
+          ('dates', r'regist|application|apply|schedule|time\s?table|exam date|commencement|admit card|hall ticket', 'Dates may be out or changed. Compare them with public/exams.js and change CHECKED.'),
           ('announced', r'', 'The exam has been announced. Add its dates to public/exams.js and change CHECKED.')]
 
 def notices(url):
@@ -39,7 +44,7 @@ def look(url, year, only=''):
     # "2026-27" is an academic year, so it doesn't count as 2027.
     for text in dict.fromkeys(notices(url)):
         if not re.search(rf'(?<![\d/.-]){year}(?!\d)', text) or re.search(rf'\d{{1,2}}[./-]\d{{1,2}}[./-]{year}', text): continue
-        if not re.search(only, text, re.I): continue
+        if IGNORE.search(text) or not re.search(only, text, re.I): continue
         stage = next(s for s, words, _ in STAGES if re.search(words, text, re.I)); found.setdefault(stage, []).append(text)
     return found
 
@@ -47,10 +52,12 @@ if __name__ == '__main__':
     year = int(next((a for a in sys.argv[1:] if a.isdigit()), NEXT)); out, failed = [], []
     for exam, urls in SITES.items():
         for url in urls:
-            try: found = look(url, year, ONLY.get(exam, ''))
-            except Exception as e: failed.append(f'{exam}: {type(e).__name__} {str(e)[:80]}'); continue
+            try: found = look(url.format(year=year), year, ONLY.get(exam, ''))
+            except Exception as e:
+                if '{year}' in url: continue  # not made yet
+                failed.append(f'{exam}: {type(e).__name__} {str(e)[:80]}'); continue
             for stage, _, todo in STAGES:
-                if stage in found: out.append({'title': f'{exam} {year}: {stage}', 'body': '\n'.join([todo, '', f'Seen on {url}:', '', *(f'- {t}' for t in found[stage][:8])])})
+                if stage in found: out.append({'title': f'{exam} {year}: {stage}', 'body': '\n'.join([todo, '', f'Seen on {url.format(year=year)}:', '', *(f'- {t}' for t in found[stage][:8])])})
     if '--json' in sys.argv: print(json.dumps({'found': out, 'failed': failed}))
     else:
         print('Looking for', year)

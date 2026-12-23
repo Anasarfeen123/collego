@@ -78,6 +78,18 @@ export function neetOptions(data, you) {
   return rate([...found.values()]);
 }
 
+/** Puts a data file saved by tools/packed.py back together: rows ending in lists of [seat, 2026, 2025, 2024, round 1]. 2024 and round 1 are 0 until addPast(). */
+export function unpack({ now, last, ...data }) {
+  let i = 0;
+  data.rows = data.rows.map((row) => { let n = 0; return [...row.slice(0, -1), row.at(-1).map((s) => { n += now[i]; const l = last[i++]; return [s, n, l === '' ? 0 : n + l, 0, 0]; })]; });
+  return data;
+}
+/** Fills in 2024 and round 1, in place. Files from two different builds don't fit together, so those are refused. */
+export function addPast(data, { key, before, first }) {
+  if (key !== data.key) throw new Error('These files are from different builds');
+  let i = 0; for (const row of data.rows) for (const c of row.at(-1)) { const b = before[i], f = first[i++]; c[3] = b === '' ? 0 : (c[2] || c[1]) + b; c[4] = f === '' ? 0 : c[1] + f; }
+  data.whole = true; return data;
+}
 const kcetSize = (closing) => (closing < 5000 ? 0 : closing < 25000 ? 1 : closing < 80000 ? 2 : 3);
 const KCET_GROUPS = { GM: 'General merit', 1: 'Category 1', S1: 'SC (A)', S2: 'SC (B)', S3: 'SC (C, 80% part)', S4: 'SC (C, 20% part)' };
 /** KCET engineering, outside Kalyana Karnataka. One rank for everyone. you: { rank, category: 'GM' | '1' | '2A' ... 'S1' ... 'ST', rural, kannada } */

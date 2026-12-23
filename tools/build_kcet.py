@@ -1,11 +1,12 @@
-"""Turns KEA's engineering cutoffs into public/data/kcet.json.
+"""Turns KEA's engineering cutoffs into public/data/kcet-now.json and kcet-past.json.
 
     python3 tools/build_kcet.py
 
 2025 and 2026 come from KEA's PDFs through tools/read_kea.py. 2021 to 2024 come from the r/kcet
 community's database (MIT), and are used for past closing ranks and to learn how far they move.
 """
-import collections, csv, gzip, json, pathlib, re
+import collections, csv, gzip, pathlib, re
+from packed import save
 
 ROOT = pathlib.Path(__file__).parent.parent
 letters = lambda s: re.sub('[^a-z]', '', s.lower())
@@ -189,6 +190,6 @@ if __name__ == '__main__':
             if now: mine.append([i, now, seats[2025].get(seat, 0), seats[2024].get(seat, 0), first.get(seat, 0)])
         rows.append([places.index(place), subjects.index(called((place, subject))), mine])
     data = {'categories': CATEGORIES, 'colleges': [[names[c], kind(names[c]), c] for c in places], 'courses': [[c, field(c)] for c in subjects], 'moves': moves(range(2021, 2026)), 'rows': rows}
-    (ROOT / 'public/data/kcet.json').write_text(json.dumps(data, separators=(',', ':'), ensure_ascii=False))
+    save('kcet', data)
     cells = [c for r in rows for c in r[2]]
     print(len(places), 'colleges,', len(rows), 'courses,', len(cells), 'seats,', sum(1 for c in cells if c[2]), 'with 2025,', sum(1 for c in cells if c[3]), 'with 2024')
