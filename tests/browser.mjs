@@ -1,0 +1,105 @@
+/** Uses the built site in a real browser, at the address it has on GitHub Pages.
+ *
+ *    npm i --no-save playwright axe-core && npx playwright install chromium
+ *    node tools/build_site.mjs _site && node tests/browser.mjs _site
+ *
+ * CHROME=/path/to/chrome uses a browser you already have. SHOTS=folder saves a picture of every page. ONLY=words runs just the tests with those words in the name.
+ */
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { extname, join, normalize, resolve } from 'node:path';
+import { chromium } from 'playwright';
+const OUT = resolve(process.argv[2] || '_site'), axe = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8'), { CHROME, SHOTS } = process.env;
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+const server = createServer((q, r) => { const path = decodeURIComponent(new URL(q.url, 'http://x').pathname); let f = join(OUT, normalize(path.replace(/^\/collego/, ''))); if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html'); if (!path.startsWith('/collego/') || !existsSync(f)) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TYPES[extname(f)] || 'application/octet-stream' }); r.end(readFileSync(f)); });
+await new Promise((go) => { server.listen(0, '127.0.0.1', go); });
+const B = `http://127.0.0.1:${server.address().port}/collego/`, browser = await chromium.launch({ executablePath: CHROME || undefined, args: ['--no-sandbox'] });
+const PHONE = { width: 390, height: 844 }, DESK = { width: 1366, height: 850 }; let bad = 0; if (SHOTS) mkdirSync(SHOTS, { recursive: true });
+/** One fresh visitor. Any script error, missing file, sideways scroll or accessibility failure fails the test. */
+async function visit(name, path, size, act = async () => {}) {
+  if (process.env.ONLY && !new RegExp(process.env.ONLY).test(name)) return;
+  const context = await browser.newContext({ viewport: size, reducedMotion: 'reduce', acceptDownloads: true, bypassCSP: true }), page = await context.newPage(), wrong = []; page.setDefaultTimeout(8000);
+  page.on('pageerror', (e) => wrong.push(`script error: ${e.message}`)); page.on('response', (r) => { if (r.status() >= 400) wrong.push(`${r.status()} ${r.url()}`); });
+  try {
+    await page.goto(B + path, { waitUntil: 'networkidle' }); await act(page); await page.waitForTimeout(400);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (wide > 0) wrong.push(`${wide}px too wide`);
+    await page.evaluate(axe); for (const v of await page.evaluate(() => window.axe.run(document, { resultTypes: ['violations'] }).then((r) => r.violations.map((x) => `${x.id}: ${x.nodes[0].target.join(' ')} (${x.nodes.length})`)))) wrong.push(v);
+    if (SHOTS) await page.screenshot({ path: join(SHOTS, `${name.replace(/\W+/g, '-')}.png`) });
+  } catch (e) { wrong.push(e.message.split('\n').slice(0, 6).join(' ')); if (SHOTS) await page.screenshot({ path: join(SHOTS, `FAILED-${name.replace(/\W+/g, '-')}.png`) }).catch(() => {}); }
+  console.log(wrong.length ? 'FAILED' : 'ok', name, ...wrong.map((w) => `\n   ${w}`)); bad += wrong.length ? 1 : 0; await context.close();
+}
+const seen = (p, s) => p.locator(s).filter({ visible: true }).count(), text = (p, s) => p.locator(s).first().innerText();
+const ask = (exam, value, box = `#${exam}rank`) => async (p) => { await p.fill(box, value); await p.click(`#${exam}form button.main:not([type=button])`); await p.waitForSelector(`#${exam}out:not([hidden]) .report .panel, #${exam}out:not([hidden]) .item`); };
+const main = ask('main', '25000', '#mainranks input');
+
+for (const [size, w] of [[PHONE, 'phone'], [DESK, 'desktop'], [{ width: 320, height: 640 }, 'small phone']]) {
+  await visit(`front page, ${w}`, '', size);
+  await visit(`JEE Main, ${w}`, 'jee-main/', size, main);
+  await visit(`JEE Advanced, ${w}`, 'jee-advanced/', size, ask('advanced', '4000', '#advancedranks input'));
+  for (const [exam, slug, rank] of [['neet', 'neet', '20000'], ['kcet', 'kcet', '15000'], ['comedk', 'comedk', '12000'], ['vit', 'viteee', '30000']]) await visit(`${exam}, ${w}`, `${slug}/`, size, ask(exam, rank));
+  await visit(`MHT CET, ${w}`, 'mht-cet/', size, ask('mht', '95', '#mhtscore'));
+  for (const page of ['colleges', 'dates', 'list', 'ranks', 'about', 'privacy']) await visit(`${page}, ${w}`, `#${page}`, size);
+  await visit(`marks to percentile, ${w}`, 'jee-main/#percentile', size, (p) => p.fill('#mainmarks', '150'));
+  await visit(`a college in the app, ${w}`, 'jee-main/#college/main/NIT%20Warangal', size, (p) => p.locator('.seats .name').first().click());
+  await visit(`a college's own page, ${w}`, 'college/jee-main/nit-warangal/', size, async (p) => { assert.match(await text(p, 'table'), /Computer Science/); });
+  await visit(`list of college pages, ${w}`, 'college/', size);
+}
+await visit('a college page leads into the app', 'college/kcet/pes-university-ring-road-campus-bengaluru/', PHONE, async (p) => { await p.click('a.main'); await p.waitForSelector('#college h1'); assert.match(await text(p, '#college h1'), /PES University, Ring Road/); });
+await visit('search knows what students call colleges', '', PHONE, async (p) => {
+  for (const [q, want] of [['rvce', /R\.? V\.? College/i], ['bmsce', /B ?M ?S College/i], ['msrit', /Ramaiah Institute/], ['nitk', /NIT Karnataka/], ['iitb', /IIT Bombay/], ['pict', /Pune Institute of Computer/], ['mamc', /Maulana Azad Medical/], ['kmc manipal', /Kasturba.*Manipal/], ['nit trichy', /Tiruchirappalli/], ['vjti', /Jijabai/], ['aiims delhi', /AIIMS, New Delhi/], ['bits pilani', /BITSAT/], ['iiit hyderabad', /isn't on Collego yet/]]) { await p.fill('#seek', ''); await p.fill('#seek', q); await p.waitForTimeout(120); assert.match(await text(p, '#found li'), want, q); }
+});
+await visit('front page takes percentile and marks', '', DESK, async (p) => {
+  const pick = async (exam, how, value) => { await p.check(`#pick input[value=${exam}]`, { force: true }); await p.waitForTimeout(250); await p.check(`#how input[value=${how}]`, { force: true }); await p.waitForTimeout(250); await p.fill('#startrank', value); assert.match(await text(p, '#asknote'), /rank [\d,]+/i, `${exam} ${how}`); };
+  await pick('mht', 'percentile', '95'); await pick('mht', 'marks', '120'); await pick('comedk', 'marks', '100'); await pick('vit', 'marks', '250'); await pick('neet', 'marks', '560'); await pick('main', 'percentile', '98');
+  await p.click('#startgo'); await p.waitForURL(/jee-main/); await p.waitForSelector('#mainout:not([hidden]) .panel');
+});
+await visit('home state can be picked from the results', 'jee-main/', PHONE, async (p) => { await main(p); assert.equal(await seen(p, '#mainnudge.needs'), 1); await p.selectOption('#mainnudge select', 'Karnataka'); await p.waitForTimeout(500); assert.equal(await seen(p, '#mainnudge.needs'), 0); assert.equal(await p.inputValue('#mainstate'), 'Karnataka'); });
+await visit('results come in parts on a phone', 'jee-main/', PHONE, async (p) => { await main(p); assert.equal(await seen(p, '#mainrows .item'), 0); assert.equal(await seen(p, '#extra'), 0); await p.click('.tabs button:nth-child(2)'); assert.ok(await seen(p, '#mainrows .item') > 5); assert.equal(await seen(p, '#mainreport'), 0); await p.click('.tabs button:nth-child(3)'); assert.equal(await seen(p, '#extra'), 1); await p.click('.tabs button:nth-child(1)'); assert.ok(await p.evaluate(() => document.documentElement.scrollHeight) < 6000); });
+await visit('reserved candidates with a PwD certificate see OPEN (PwD) seats', 'jee-main/', DESK, async (p) => { await p.selectOption('#maincategory', 'SC'); await p.check('#mainpwd'); assert.equal(await p.locator('#mainranks input').count(), 4); await p.locator('#mainranks input').nth(3).fill('900'); await p.click('#mainform button.main'); await p.waitForSelector('#mainrows .item'); await p.locator('#mainrows .name').first().click(); assert.match(await text(p, '#mainrows .more table'), /OPEN \(PwD\)/i); assert.match(await text(p, '#mainrows .more table'), /special rounds/); });
+await visit('a starter list, then notes, order, undo and a spreadsheet', 'jee-main/', DESK, async (p) => {
+  await main(p); await p.click('.starter button'); await p.waitForSelector('.choices li'); const n = await p.locator('.choices li').count(), first = () => text(p, '.choices li a'); assert.ok(n > 8 && n <= 16, String(n)); assert.match(await text(p, '.verdict'), /would have got you/);
+  await p.locator('.jot button').first().click(); await p.locator('.jot input').fill('Ask about the hostel'); await p.keyboard.press('Enter'); assert.equal(await text(p, '.jot button'), 'Ask about the hostel');
+  const names = await p.locator('.choices li').evaluateAll((l) => l.map((x) => x.dataset.key)); await p.locator('.choices [data-by="1"]').first().click(); await p.waitForTimeout(200); assert.equal(await p.locator('.choices li').nth(1).getAttribute('data-key'), names[0]);
+  const grip = await p.locator('.grip').nth(0).boundingBox(), third = await p.locator('.choices li').nth(2).boundingBox(); await p.mouse.move(grip.x + 8, grip.y + 20); await p.mouse.down(); await p.mouse.move(grip.x + 8, third.y - 20, { steps: 8 }); await p.mouse.move(grip.x + 8, third.y + third.height / 2, { steps: 8 }); await p.mouse.up(); await p.waitForTimeout(200); assert.notEqual(await p.locator('.choices li').nth(0).getAttribute('data-key'), names[1], 'dragging moved it'); assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.collego).list), await p.locator('.choices li').evaluateAll((l) => l.map((x) => x.dataset.key)), 'and saved it');
+  const top = await first(); await p.locator('.choices button', { hasText: 'Remove' }).first().click(); await p.waitForTimeout(200); assert.equal(await p.locator('.choices li').count(), n - 1); await p.click('.toast button'); await p.waitForTimeout(200); assert.equal(await p.locator('.choices li').count(), n); assert.equal(await first(), top);
+  const [file] = await Promise.all([p.waitForEvent('download'), p.click('text=Download as a spreadsheet')]); assert.match(readFileSync(await file.path(), 'utf8'), /Ask about the hostel/);
+  await p.reload({ waitUntil: 'networkidle' }); assert.equal(await p.locator('.choices li').count(), n);
+});
+await visit('dragging works by touch', 'jee-main/', PHONE, async (p) => {
+  await main(p); await p.click('.starter button'); await p.waitForSelector('.choices li'); await p.waitForTimeout(300); await p.locator('.choices li').nth(1).scrollIntoViewIfNeeded(); const keys = () => p.evaluate(() => JSON.parse(localStorage.collego).list), was = await keys(), cdp = await p.context().newCDPSession(p); await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
+  await p.evaluate(() => document.querySelector('.choices').scrollIntoView({ block: 'center' })); await p.locator('.choices li').first().evaluate((n) => scrollTo(0, n.getBoundingClientRect().top + scrollY - 200)); const g = await p.locator('.grip').first().boundingBox(), t = await p.locator('.choices li').nth(1).boundingBox(), x = g.x + g.width / 2, at = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+  await at('touchStart', g.y + g.height / 2); for (let i = 1; i <= 10; i++) await at('touchMove', g.y + g.height / 2 + (t.y + t.height / 2 - g.y - g.height / 2) * i / 10); await at('touchEnd'); await p.waitForTimeout(300); const now = await keys(); assert.equal(now[1], was[0]); assert.equal(now[0], was[1]);
+});
+await visit('fees are shown with their source', 'comedk/', DESK, async (p) => {
+  await ask('comedk', '12000')(p); assert.match(await text(p, '#comedkrows .where'), /₹[\d,]+ a year/); assert.equal(await seen(p, '#fees a[href*="comedk.org"]'), 1);
+  await p.goto(`${B}kcet/`, { waitUntil: 'networkidle' }); assert.match(await text(p, '#feesbox'), /47,100/); await p.goto(`${B}neet/`, { waitUntil: 'networkidle' }); assert.equal(await seen(p, '#fees'), 0);
+});
+await visit('a college lists each course once, with every kind of seat', 'jee-main/#college/main/NIT%20Warangal', PHONE, async (p) => { const names = await p.locator('.which').allInnerTexts(); assert.equal(new Set(names).size, names.length); assert.equal(await p.locator('.course').first().locator('.line').count(), 2); await p.locator('.course .save').first().click(); assert.equal(await text(p, '#count'), '1'); });
+await visit('state NEET seats follow the rank and the state', 'neet/', PHONE, async (p) => {
+  await p.waitForSelector('#homerows tbody tr'); assert.match(await text(p, '#homerows'), /Bangalore Medical College, Bengaluru/); await ask('neet', '30000')(p); await p.waitForFunction(() => /still open at rank 30,000/.test(document.getElementById('homeline').textContent));
+  await p.click('#neetnudge button'); await p.waitForTimeout(500); await p.selectOption('#homestate', 'Maharashtra'); await p.waitForFunction(() => /provisional/.test(document.getElementById('homesays').textContent)); assert.match(await text(p, '#homeline'), /^\d+ of \d+ colleges/); assert.equal(await p.locator('#homeseat option').count(), 20);
+});
+for (const calm of [false, true]) await visit(`back returns to the same place${calm ? ', with less motion' : ''}`, '#colleges', PHONE, async (p) => {
+  if (calm) await p.emulateMedia({ reducedMotion: 'reduce' });
+  await p.waitForSelector('#browserows .college'); const card = p.locator('#browserows .college').nth(11); await card.scrollIntoViewIfNeeded(); await p.waitForTimeout(500); const was = await p.evaluate(() => scrollY); assert.ok(was > 300); const name = await card.locator('b').innerText();
+  await p.evaluate(() => { location.hash = 'about'; }); await p.waitForTimeout(700); assert.equal(await p.evaluate(() => scrollY), 0); await p.goBack(); await p.waitForTimeout(900);
+  assert.ok(Math.abs(await p.evaluate(() => scrollY) - was) < 5); assert.equal(await card.locator('b').innerText(), name); assert.equal(await p.evaluate(() => [...document.querySelectorAll('[style*="view-transition-name"]')].length), 0);
+});
+await visit('the tab bar stays above everything', '#colleges', PHONE, async (p) => {
+  await p.waitForSelector('#browserows .college'); for (const y of [300, 700, 1100, 1500]) { await p.evaluate((n) => scrollTo({ top: n, behavior: 'instant' }), y); assert.ok(await p.evaluate(() => [40, 130, 230, 340].every((x) => document.elementFromPoint(x, innerHeight - 25)?.closest('.top nav'))), `covered at ${y}`); }
+});
+for (const [exam, slug] of [['main', 'jee-main'], ['advanced', 'jee-advanced'], ['neet', 'neet'], ['kcet', 'kcet'], ['comedk', 'comedk'], ['mht', 'mht-cet']]) await visit(`every type of ${slug} college opens`, `${slug}/`, DESK, async (p) => {
+  const names = await p.evaluate(async (id) => { const { catalog, unpack } = await import(new URL('../engine.js', location.href)), split = ['mht', 'kcet'].includes(id), d = await (await fetch(`../data/${split ? `${id}-now` : { main: 'josaa', advanced: 'josaa' }[id] || id}.json`)).json(), by = {}; for (const o of catalog(id, split ? unpack(d) : d)) { by[o.kind] ??= new Set(); if (by[o.kind].size < 3) by[o.kind].add(o.institute); } return Object.values(by).flatMap((s) => [...s]); }, exam);
+  assert.ok(names.length > 0); for (const n of names) { await p.evaluate(([e, x]) => { location.hash = `college/${e}/${encodeURIComponent(x)}`; }, [exam, n]); await p.waitForFunction((x) => document.querySelector('#college:not([hidden]) h1')?.textContent === x && document.querySelector('#college .course'), n); }
+});
+await visit('an empty list says how to start', '#list', PHONE, async (p) => { assert.equal(await p.locator('.starts a').count(), 7); await p.click('.starts a:has-text("KCET")'); await p.waitForURL(/kcet\/$/); });
+await visit('works offline after one visit', 'kcet/', PHONE, async (p) => { await ask('kcet', '15000')(p); await p.evaluate(async () => { await navigator.serviceWorker.register('../sw.js'); await navigator.serviceWorker.ready; }); /* the site itself only does this over https */ await p.reload({ waitUntil: 'networkidle' }); await p.context().setOffline(true); await p.reload(); await ask('kcet', '16000')(p); assert.match(await text(p, '#kcetfor'), /16,000/); await p.context().setOffline(false); });
+await visit('a shared link shows results without changing your own', 'jee-main/', PHONE, async (p) => {
+  await ask('main', '9000', '#mainranks input')(p); await p.goto('about:blank'); await p.goto(`${B}jee-main/#see?crl=40000&state=Kerala&category=GEN`, { waitUntil: 'networkidle' }); assert.match(await text(p, '#mainfor'), /40,000/); assert.equal(await seen(p, '.viewing'), 1);
+  await p.fill('#mainranks input', '50000'); await p.waitForTimeout(400); await p.click('.viewing button'); await p.waitForLoadState('networkidle'); await p.waitForTimeout(400); assert.match(await text(p, '#mainfor'), /9,000/); assert.equal(await p.inputValue('#mainstate'), '');
+});
+await visit('a broken shared link does no harm', 'jee-main/#see?crl=<b>&state=Nowhere&category=XX', PHONE);
+await visit('scripts and data all come from one release', 'kcet/', PHONE, async (p) => { await ask('kcet', '15000')(p); const v = await p.evaluate(() => [...new Set(performance.getEntriesByType('resource').map((r) => new URL(r.name)).filter((u) => /\.(js|css|json)$/.test(u.pathname)).map((u) => u.search))]); assert.equal(v.length, 1, v.join()); assert.match(v[0], /^\?v=\w{10}$/); });
+await browser.close(); server.close(); console.log(bad ? `${bad} failed` : 'Everything works'); process.exit(bad ? 1 : 0);

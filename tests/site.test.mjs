@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { MOST, readRank, readScore } from '../public/engine.js';
+import { also, away } from '../public/names.js';
+import { collegeSlugs } from '../tools/college_slugs.mjs';
 import { CHECKED, GUIDES, coming, daysTo, today } from '../public/exams.js';
 
 const file = (p) => readFileSync(new URL(`../public/${p}`, import.meta.url), 'utf8'), has = (p) => existsSync(new URL(`../public/${p}`, import.meta.url));
@@ -43,4 +45,14 @@ test('every exam has a page of its own, made from the front page, with working l
     assert.ok(!/(?:href|src)="(?!https?:|#|\.\.\/|data:)/.test(page), `${slug} has a link that only works from the front page`);
   }
   assert.equal(titles.size, 7);
+});
+test('nicknames point at the right college, and only that one', () => {
+  const c = JSON.parse(file('data/colleges.json')), all = Object.values(c).flatMap((g) => Object.keys(g)), who = (nick) => all.filter((n) => also(n).split(' ').includes(nick));
+  for (const [nick, is] of [['rvce', /^R\.? V\.? College/], ['nitk', /^NIT Karnataka/], ['iitb', /^IIT Bombay/], ['pict', /^Pune Institute of Computer/], ['mamc', /^Maulana Azad Medical/], ['kmc', /^Kasturba Medical/], ['msrit', /Ramaiah Institute/]]) { const hits = who(nick); assert.ok(hits.length, nick); for (const n of hits) assert.match(n, is, nick); }
+  assert.match(away('BITS Pilani'), /BITSAT/); assert.match(away('iiit hyderabad'), /own admissions/); assert.equal(away('NIT Trichy'), ''); assert.equal(away('IIIT Bhopal'), '');
+});
+test('every college address is plain, and none are shared', () => { const s = collegeSlugs(['A & B College', 'A and B College', "St. John's, Bengaluru"]); assert.deepEqual([...s.values()], ['a-and-b-college', 'a-and-b-college-2', 'st-johns-bengaluru']); });
+test('every photo has a small copy for phones', () => { for (const m of file('data/colleges.json').matchAll(/"photo": ?"([^"]+)"/g)) assert.ok(has(`photos/small/${m[1]}.webp`), m[1]); });
+test('no id is used twice on a page', () => {
+  const ids = [...readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').matchAll(/ id="([^"]+)"/g)].map((m) => m[1]); assert.deepEqual(ids.filter((x, i) => ids.indexOf(x) !== i), []);
 });

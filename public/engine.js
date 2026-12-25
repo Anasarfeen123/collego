@@ -32,22 +32,24 @@ export function eligible(quota, home, state, fixed, split = []) {
 }
 
 /**
- * you: { main: {crl, category, pwd}, advanced: {crl, category, pwd}, category: 'GEN'|'EWS'|'OBC-NCL'|'SC'|'ST', pwd, female, state }
+ * you: { main: {crl, category, pwd, openpwd}, advanced: the same, category: 'GEN'|'EWS'|'OBC-NCL'|'SC'|'ST', pwd, female, state }
+ * `pwd` is the PwD rank in your own category, and `openpwd` the common PwD rank. General candidates only have the one, in `pwd`.
+ * Everyone with a PwD certificate can take OPEN (PwD) seats, whatever their category (JoSAA business rules, table of virtual programmes).
  * Returns one entry per course, with the pool that gives the best chance first.
  */
 export function options(data, you) {
   const found = new Map();
-  for (const row of data.rows) {
+  for (const [at, row] of data.rows.entries()) {
     const [i, c, q, s] = row;
     const place = data.institutes[i], seat = data.seats[s], quota = data.quotas[q];
     if (row[FEMALE] && !you.female) continue;
     const pwd = seat.endsWith('(PwD)'), group = seat.replace(' (PwD)', '');
-    if (pwd ? !you.pwd || group !== (you.category === 'GEN' ? 'OPEN' : you.category) : group !== 'OPEN' && group !== you.category) continue;
+    if ((pwd && !you.pwd) || (group !== 'OPEN' && group !== you.category)) continue;
     const ranks = place[1] === 'iit' ? you.advanced : you.main;
-    const rank = pwd ? ranks.pwd : group === 'OPEN' ? ranks.crl : ranks.category;
+    const rank = pwd ? (group === 'OPEN' && you.category !== 'GEN' ? ranks.openpwd : ranks.pwd) : group === 'OPEN' ? ranks.crl : ranks.category;
     if (!rank) continue;
     if (!eligible(quota, place[2], you.state, data.fixed, SPLIT[place[0]])) continue;
-    const pool = { seat, quota, female: !!row[FEMALE], rank, closing: [row[BEFORE], row[LAST], row[THIS]], first: row[FIRST], p: chance(rank, row[THIS], group === 'OPEN', data.moves), ratio: row[THIS] / rank };
+    const pool = { seat, quota, female: !!row[FEMALE], rank, closing: [row[BEFORE], row[LAST], row[THIS]], first: row[FIRST], at, p: chance(rank, row[THIS], group === 'OPEN', data.moves), ratio: row[THIS] / rank };
     const key = `${place[0]}|${data.courses[c][0]}|${data.courses[c][1]}`;
     if (!found.has(key)) found.set(key, { key, institute: place[0], kind: place[1], course: data.courses[c][0], degree: data.courses[c][1], field: data.courses[c][2], pools: [] });
     found.get(key).pools.push(pool);
@@ -117,11 +119,11 @@ const threeSizes = (closing) => (closing < 10000 ? 0 : closing < 40000 ? 1 : 2);
 export function comedkOptions(data, you) {
   if (!you.rank) return [];
   const list = [];
-  for (const [i, c, cells] of data.rows) {
+  for (const [i, c, cells, fee] of data.rows) {
     const pools = cells.filter(([s]) => !s || you.kkr).map(([s, now, last, before, first]) => ({ seat: s ? 'Kalyana Karnataka' : 'OPEN', quota: 'AI', female: false, rank: you.rank, closing: [before, last, now], first, p: Math.min(...data.moves.map((m) => stayed(m[`all${threeSizes(now)}`], you.rank / now))), ratio: now / you.rank }));
     if (!pools.length) continue;
     const [institute, type, code] = data.colleges[i], [course, field] = data.courses[c];
-    list.push({ key: `${institute}|${course}|COMEDK code ${code}`, institute, kind: type, course, degree: `COMEDK code ${code}`, field, pools });
+    list.push({ key: `${institute}|${course}|COMEDK code ${code}`, institute, kind: type, course, degree: `COMEDK code ${code}`, field, fee, pools });
   }
   return rate(list);
 }
@@ -301,7 +303,7 @@ export function seatsAt(exam, data, name, group, female = false) {
   const list = [];
   if (exam === 'neet') { for (const [i, c, q, s, now, last, before, first] of data.rows) if (data.colleges[i] === name && data.categories[s] === group) list.push({ key: `${name}|${data.courses[c]}|${q === 2 ? 'Private' : ''}`, course: data.courses[c], field: data.courses[c], degree: q === 2 ? 'private seat' : 'government seat', quota: '', closing: [before, last, now], first }); }
   else if (exam === 'kcet') { for (const [i, c, cells] of data.rows) if (data.colleges[i][0] === name) for (const [s, now, last, before, first] of cells) if (data.categories[s] === group) list.push({ key: `${name}|${data.courses[c][0]}|KEA code ${data.colleges[i][2]}`, course: data.courses[c][0], field: data.courses[c][1], degree: `KEA code ${data.colleges[i][2]}`, quota: '', closing: [before, last, now], first }); }
-  else if (exam === 'comedk') { for (const [i, c, cells] of data.rows) if (data.colleges[i][0] === name) for (const [s, now, last, before, first] of cells) if (data.categories[s] === group) list.push({ key: `${name}|${data.courses[c][0]}|COMEDK code ${data.colleges[i][2]}`, course: data.courses[c][0], field: data.courses[c][1], degree: `COMEDK code ${data.colleges[i][2]}`, quota: '', closing: [before, last, now], first }); }
+  else if (exam === 'comedk') { for (const [i, c, cells, fee] of data.rows) if (data.colleges[i][0] === name) for (const [s, now, last, before, first] of cells) if (data.categories[s] === group) list.push({ key: `${name}|${data.courses[c][0]}|COMEDK code ${data.colleges[i][2]}`, course: data.courses[c][0], field: data.courses[c][1], degree: `COMEDK code ${data.colleges[i][2]}`, fee, quota: '', closing: [before, last, now], first }); }
   else if (exam === 'mht') { for (const [i, c, extra, cells] of data.rows) if (data.colleges[i][0] === name) for (const [s, now, last, before, first] of cells) { const type = data.types[s & 31], women = type[0] === 'L', degree = `CET code ${data.colleges[i][2]}${extra ? `, choice ${extra}` : ''}`; if ((type === group || type.slice(1) === group) && (!women || female)) list.push({ key: `${name}|${data.courses[c][0]}|${degree}`, course: data.courses[c][0], field: data.courses[c][1], degree, quota: ['HU', 'OHU', 'SL'][s >> 5], female: women, closing: [before, last, now], first }); } }
   else data.rows.forEach((row, at) => {
     const [i, c, q, s] = row;
@@ -330,7 +332,7 @@ export function narrow(list, filters, about = () => ({})) {
     return any(f.kinds, o.kind) && any(f.places, info.place) && any(f.degrees, o.degree)
       && ((!f.fields.length && !f.courses.length) || f.fields.includes(o.field) || f.courses.includes(o.course))
       && (!f.nirf || (info.nirf && info.nirf <= f.nirf))
-      && (!words.length || words.every((w) => `${o.institute} ${o.course} ${o.kind} ${o.degree} ${info.place || ''}`.toLowerCase().includes(w)));
+      && (!words.length || words.every((w) => `${o.institute} ${o.course} ${o.kind} ${o.degree} ${info.place || ''} ${info.also || ''}`.toLowerCase().includes(w)));
   });
 }
 

@@ -2,3 +2,6 @@ node_modules/
 __pycache__/
 # One row per student, so these stay out of the repo
 data/neet-*
+!data/neet-state-2026.csv
+_site/
+.venv-translate/

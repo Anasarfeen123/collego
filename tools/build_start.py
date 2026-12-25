@@ -57,7 +57,7 @@ for i, c, cells in kcet['rows']:
         if kcet['categories'][s] == 'GMG':
             key = 'kcet', kcet['colleges'][i][0], kcet['courses'][c][0]
             ranks[key] = max(now, ranks.get(key, 0))
-for i, c, cells in comedk['rows']:
+for i, c, cells, _ in comedk['rows']:
     if cells[0][0] == 0: ranks['comedk', comedk['colleges'][i][0], comedk['courses'][c][0]] = cells[0][1]
 def general(cells): return max((now for s, now, *_ in cells if mht['types'][s & 31] == 'GOPEN'), default=0)
 for i, c, _, cells in mht['rows']:
@@ -86,7 +86,7 @@ for i, c, q, s, now, *_ in neet['rows']:
 for i, c, cells in kcet['rows']:
     for s, now, *_ in cells:
         if kcet['categories'][s] == 'GMG': add('kcet', kcet['courses'][c][1], now)
-for i, c, cells in comedk['rows']:
+for i, c, cells, _ in comedk['rows']:
     if cells[0][0] == 0: add('comedk', comedk['courses'][c][1], cells[0][1])
 for i, c, _, cells in mht['rows']: add('mht', mht['courses'][c][1], general(cells))
 start['subjects'] = {e: {k: sorted(v) for k, v in s.items()} for e, s in subjects.items()}

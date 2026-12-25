@@ -45,6 +45,18 @@ test('PwD seats need the box ticked', () => {
   assert.ok(options(data, you(r)).every((o) => o.pools.every((p) => !p.seat.includes('PwD'))));
   assert.ok(options(data, you({ ...r, pwd: true })).some((o) => o.pools.some((p) => p.seat === 'OPEN (PwD)' && p.rank === 300)));
 });
+test('PwD candidates in a reserved category also see OPEN (PwD) seats, by their common PwD rank', () => {
+  const r = { main: { crl: 90000, category: 20000, pwd: 300, openpwd: 900 }, category: 'SC', pwd: true }, pools = options(data, you(r)).flatMap((o) => o.pools);
+  assert.deepEqual([...new Set(pools.map((p) => p.seat))].sort(), ['OPEN', 'OPEN (PwD)', 'SC', 'SC (PwD)']);
+  for (const p of pools) assert.equal(p.rank, { OPEN: 90000, 'OPEN (PwD)': 900, SC: 20000, 'SC (PwD)': 300 }[p.seat]);
+  assert.ok(options(data, you({ ...r, main: { ...r.main, openpwd: 0 } })).every((o) => o.pools.every((p) => p.seat !== 'OPEN (PwD)')));
+});
+test('CSAB: each entry is a real JoSAA seat, and matches CSAB\'s own list', () => {
+  const csab = JSON.parse(readFileSync(new URL('../public/data/csab.json', import.meta.url), 'utf8')); assert.ok(csab.length > 4000);
+  for (const [i, ...r] of csab) { assert.ok(data.rows[i]); assert.ok(r.some(Boolean) && r.every((n) => Number.isInteger(n) && n >= 0)); }
+  const find = (n, c, q, s, w) => csab.find(([i]) => { const x = data.rows[i]; return data.institutes[x[0]][0] === n && data.courses[x[1]][0] === c && data.quotas[x[2]] === q && data.seats[x[3]] === s && x[4] === w; });
+  assert.equal(find('NIT Jalandhar', 'Artificial Intelligence', 'HS', 'OPEN', 0)[1], 22322); assert.equal(find('NIT Jalandhar', 'Artificial Intelligence', 'OS', 'OPEN', 1)[1], 29021);
+});
 test('home state: one side or the other, never both', () => {
   const quota = (state, place) => new Set(options(data, you({ main: { ...none, crl: 5000 }, state })).filter((o) => o.institute === place).flatMap((o) => o.pools.map((p) => p.quota)));
   assert.deepEqual(quota('Tamil Nadu', 'NIT Tiruchirappalli (Trichy)'), new Set(['HS']));
@@ -238,4 +250,19 @@ test('the split data files fit together, show gaps as 0, and refuse a part from 
     assert.ok(cells.every((c) => c.length === 5 && c[1] > 0 && c[2] >= 0 && !c[3] && !c[4])); assert.throws(() => addPast(data, { ...past, key: 1 })); addPast(data, past);
     assert.ok(cells.every((c) => c.every((n) => Number.isInteger(n) && n >= 0))); assert.ok(cells.some((c) => c[3]) && cells.some((c) => !c[3]));
   }
+});
+test('COMEDK fees: nearly every course has one, and none are out of range', () => {
+  const d = JSON.parse(readFileSync(new URL('../public/data/comedk.json', import.meta.url), 'utf8')), fees = d.rows.map((r) => r[3]);
+  assert.ok(fees.filter(Boolean).length > fees.length * .99); assert.ok(fees.every((n) => !n || (n >= 30000 && n <= 322000)));
+  const bms = d.colleges.findIndex(([n]) => n.startsWith('BMS College')), cs = d.courses.findIndex(([n]) => n === 'Computer Science and Engineering'); assert.equal(d.rows.find((r) => r[0] === bms && r[1] === cs)[3], 322000);
+});
+test('state NEET seats: no candidate details, and ranks that make sense', () => {
+  const d = JSON.parse(readFileSync(new URL('../public/data/neet-state.json', import.meta.url), 'utf8'));
+  for (const s of Object.values(d)) { assert.ok(s.colleges.length > 90); for (const r of s.rows) { assert.equal(r.length, 7); assert.ok(s.colleges[r[0]] && s.seats[r[2]] && r[5] > 100 && r[5] < 2500000); } }
+  const at = (state, name) => { const s = d[state], i = s.colleges.findIndex(([n]) => n === name); return s.rows.find((r) => r[0] === i && !r[1] && !r[2] && !r[3])[5]; };
+  assert.equal(at('Karnataka', 'Bangalore Medical College'), 2655); assert.equal(at('Maharashtra', 'G.S. Medical College'), 2859);
+});
+test('engineering NIRF ranks are all from 2025, and no two colleges share one unless NIRF tied them', () => {
+  const d = JSON.parse(readFileSync(new URL('../public/data/colleges.json', import.meta.url), 'utf8')), ranked = Object.entries(d.jee).filter(([, c]) => c.nirf);
+  assert.ok(ranked.length > 45); assert.ok(ranked.every(([, c]) => c.year === 2025 && c.nirf <= 100)); assert.equal(new Set(ranked.map(([, c]) => c.nirf)).size, ranked.length); assert.equal(d.jee['NIT Warangal'].nirf, 28); assert.equal(d.jee['IIT Madras'].nirf, 1);
 });
