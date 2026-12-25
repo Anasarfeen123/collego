@@ -32,10 +32,14 @@ export async function finishSignIn() {
   if (!r?.ok) return 'failed';
   keep(await r.json()); return draft.get() || {};
 }
+let renewing = null; // a sign-in code can only be used once, so requests at the same moment share one
 async function access() {
   const s = session.get(); if (!s) return ''; if (s.until > Date.now()) return s.access;
+  return renewing ??= renew(s).finally(() => { renewing = null; });
+}
+async function renew(s) {
   const r = await ask('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: JSON.stringify({ refresh_token: s.refresh }) }).catch(() => null);
-  if (!r?.ok) { if (r) session.set(null); return ''; }
+  if (!r?.ok) { if (r && r.status >= 400 && r.status < 404) session.set(null); return ''; } // only when it was turned down, not when the server is busy
   keep(await r.json()); return session.get().access;
 }
 export const who = () => session.get()?.email || '';
@@ -89,7 +93,7 @@ const asked = {};
 /** What at least five students said, in bands. Empty when nobody has yet. */
 export function bands(exam, year, shift = '') {
   if (!linked) return Promise.resolve([]);
-  return asked[`${exam} ${year} ${shift}`] ??= ask('/rest/v1/rpc/student_bands', { method: 'POST', body: JSON.stringify({ p_exam: exam, p_year: +year, p_shift: shift }) }).then((r) => (r.ok ? r.json() : []), () => []);
+  return asked[`${exam} ${year} ${shift}`] ??= ask('/rest/v1/rpc/student_bands', { method: 'POST', body: JSON.stringify({ p_exam: exam, p_year: +year, p_shift: shift }) }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { delete asked[`${exam} ${year} ${shift}`]; return []; }); // a failure isn't remembered, so it's asked again next time
 }
 export const bandAt = (list, kind, value) => list.find((b) => b.kind === kind && value >= +b.starts && value < +b.starts + +b.width + 1e-9);
 

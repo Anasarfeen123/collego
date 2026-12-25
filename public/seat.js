@@ -49,6 +49,11 @@ export function advise(id, round, n, later, same = false) {
   if (later) return [wait, `${later === 1 ? 'One choice' : `${later} choices`} above it opened up to your rank after this round in 2026${same ? ', all at the same institute' : ''}. Waiting could help, if you'd rather have what's above it.`];
   return [`${keep}, or ${wait[0].toLowerCase()}${wait.slice(1)} if you're hopeful`, 'Nothing above it opened up to your rank after this round in 2026, so waiting may change nothing.'];
 }
+/** One round of a practice run. `open[i][r]` says whether choice i was open to you in round r, `held` is the choice you hold (-1 for none), and `slide` keeps you at `at[held]`, the same institute. Gives the choice you hold after the round. */
+export function nextSeat(open, round, held = -1, slide = false, at = []) {
+  const best = open.findIndex((o, i) => o?.[round] && (held < 0 || (i < held && (!slide || at[i] === at[held]))));
+  return best < 0 ? held : best;
+}
 const ID = 'Photo ID, such as Aadhaar, PAN or a passport', TEN = 'Class 10 marksheet or certificate, for your date of birth', TWELVE = 'Class 12 marksheet';
 /** `all` is for everyone. `some` are [who needs it, what]. */
 export const PAPERS = {

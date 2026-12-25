@@ -409,7 +409,7 @@ const closingOf = (o) => (o.best || o).closing || [0, 0, 0];
 /** How far a seat's closing rank moved in the last year. Over 1 means it got easier. */
 export const shift = (o) => { const [, last, now] = closingOf(o); return last && now ? now / last : 0; };
 export const SORTS = {
-  hard: ['Hardest to get first', (a, b) => (a.ratio ?? closingOf(a)[2]) - (b.ratio ?? closingOf(b)[2])],
+  hard: ['Hardest first', (a, b) => (a.ratio ?? closingOf(a)[2]) - (b.ratio ?? closingOf(b)[2])],
   safe: ['Safest first', (a, b) => (b.ratio ?? closingOf(b)[2]) - (a.ratio ?? closingOf(a)[2])],
   nirf: ['Best NIRF rank first', (a, b, about) => (about(a.institute)?.nirf || 1e9) - (about(b.institute)?.nirf || 1e9)],
   near: ['Nearest home first', (a, b, about) => (about(a.institute)?.km ?? 1e9) - (about(b.institute)?.km ?? 1e9)],

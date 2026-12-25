@@ -18,7 +18,9 @@ select pg_temp.want('the eleventh try in a day is refused', public.add_result(pg
 
 select pg_temp.want('four people are not enough to show a band', not exists (select 1 from public.student_bands('main', 2026, '2026-04-06-1') where kind = 'marks' and starts = 150 and people < 5));
 select public.add_result(pg_temp.person(30 + n), 'n' || n, pg_temp.main(150 + n, 98 + n / 10.0, 28000), '{}') from generate_series(1, 5) n;
-select pg_temp.want('bands leave out held results', (select people = (select count(*) from public.results where status = 'ok' and marks between 150 and 159) from public.student_bands('main', 2026, '2026-04-06-1') where kind = 'marks' and starts = 150));
+select pg_temp.want('bands leave out held results', (select people = (select count(*) / 5 * 5 from public.results where status = 'ok' and marks between 150 and 159) from public.student_bands('main', 2026, '2026-04-06-1') where kind = 'marks' and starts = 150));
+select pg_temp.want('nobody''s exact figure is shown', not exists (select 1 from public.student_bands('main', 2026, '2026-04-06-1') b where people % 5 <> 0 or (b.kind = 'marks' and b.middle <> round(b.middle, 2)) or (b.kind = 'percentile' and b.middle <> public.roughly(b.middle))));
+select pg_temp.want('ranks are rounded to two figures', public.roughly(24681) = 25000 and public.roughly(7) = 10 and public.roughly(143) = 140);
 
 -- Now as a signed-in student, the way the page connects.
 select set_config('request.jwt.claim.sub', pg_temp.person(1)::text, false);
