@@ -278,3 +278,9 @@ test('the list check finds what matters and stays quiet otherwise', () => {
   assert.deepEqual(of('safe', 'reach', 'safe', 'good', 'safe', 'safe'), [{ kind: 'hidden', after: 1, at: [2, 4] }]); assert.deepEqual(of('reach', null, 'good', 'safe', 'safe', 'safe'), [{ kind: 'closed', at: [2] }]);
 });
 function listOf(l) { return checkList(l); }
+test('a budget keeps only courses with a known fee inside it, and distances are right', async () => {
+  const l = [{ fee: 150000 }, { fee: 235000 }, {}].map((o, i) => ({ institute: `${i}`, course: '', kind: '', degree: '', ...o })); assert.deepEqual(narrow(l, { fee: 200000 }).map((o) => o.institute), ['0']); assert.equal(narrow(l, {}).length, 3);
+  const { CITIES, km } = await import('../public/home.js'), places = JSON.parse(readFileSync(new URL('../public/data/colleges.json', import.meta.url))); assert.equal(km(CITIES.Delhi, CITIES.Mumbai), 1150); assert.equal(km(CITIES.Pune, CITIES.Pune), 0);
+  for (const [c, [a, b]] of Object.entries(CITIES)) assert.ok(a > 8 && a < 35 && b > 68 && b < 95, c);
+  for (const [c, name] of [['Raipur', 'NIT Raipur'], ['Rourkela', 'NIT Rourkela'], ['Warangal', 'NIT Warangal'], ['Patna', 'NIT Patna'], ['Agartala', 'NIT Agartala'], ['Srinagar', 'NIT Srinagar'], ['Surat', 'SVNIT Surat'], ['Nagpur', 'VNIT Nagpur'], ['Bhopal', 'MANIT Bhopal'], ['Jaipur', 'MNIT Jaipur']]) { const at = places.jee[name]?.at; if (at) assert.ok(km(CITIES[c], at) <= 40, `${name} ${km(CITIES[c], at)}`); }
+});
