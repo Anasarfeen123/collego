@@ -137,7 +137,7 @@ function picture(exam, name, big = false) {
   img.onerror = () => tile(box, exam, name);
   box.append(img); return box;
 }
-const nirf = (info) => (info.nirf ? `NIRF ${info.nirf} (${info.year})` : '');
+const nirfList = (info) => (info.dental ? 'NIRF dental' : 'NIRF'), nirf = (info) => (info.nirf ? `${nirfList(info)} ${info.nirf} (${info.year})` : '');
 
 /* ---------- the exams ---------- */
 const times = (rank, k) => (rank ? Math.max(1, Math.round(rank * k)) : 0);
@@ -212,7 +212,7 @@ function details(o, board) {
   const info = about(board.id)(o.institute), move1 = shift(o), said = move1 > 1.02 ? `It closed ${Math.round((move1 - 1) * 100)}% later in 2026 than in 2025, so it got easier.` : move1 && move1 < .98 ? `It closed ${Math.round((1 - move1) * 100)}% earlier in 2026 than in 2025, so it got harder.` : move1 ? 'It closed at about the same rank in 2026 as in 2025.' : '';
   const chart = trend(key3(o.best.closing), o.best.rank);
   return el('div', { className: 'more' }, el('div', { className: 'split' }, chart && el('figure', {}, chart, el('figcaption', { textContent: 'Closing rank each year. Points in the green are open at your rank.' })),
-    el('div', { className: 'brief' }, el('p', { textContent: [said, info.nirf ? `The college was ranked ${info.nirf} by NIRF in ${info.year}.` : '', info.founded ? `Founded in ${info.founded}.` : ''].filter(Boolean).join(' ') }), el('a', { className: 'second', href: collegeLink(board.id, o.institute), textContent: 'See this college' }))),
+    el('div', { className: 'brief' }, el('p', { textContent: [said, info.nirf ? `The college was ranked ${info.nirf} ${info.dental ? 'for dental ' : ''}by NIRF in ${info.year}.` : '', info.founded ? `Founded in ${info.founded}.` : ''].filter(Boolean).join(' ') }), el('a', { className: 'second', href: collegeLink(board.id, o.institute), textContent: 'See this college' }))),
   el('div', { className: 'scroll', tabIndex: 0 }, el('table', {}, el('thead', {}, el('tr', {}, ...head)), el('tbody', {}, ...rows))), el('p', { textContent: `${board.table}${csab ? ' CSAB\'s special rounds fill NIT, IIIT and other seats left over after JoSAA. They\'re few and unpredictable, so they don\'t count towards your chance.' : ''}` }), mistake(`${o.institute}, ${o.course}`));
 }
 /** Opens a ready-made report on GitHub. It says which college, and never your rank. */
@@ -244,7 +244,7 @@ function row(o, board) {
 /** A photo card for a college. */
 function collegeCard(exam, name, lines, className = '') {
   const info = about(exam)(name), a = el('a', { className: `college ${className}`, href: collegeLink(exam, name) }, picture(exam, name), el('b', { textContent: name }), ...lines.filter(Boolean).map((textContent) => el('span', { textContent })));
-  a.dataset.key = name; if (info.nirf) a.append(el('em', { textContent: `NIRF ${info.nirf}`, title: `NIRF rank in ${info.year}` })); return a;
+  a.dataset.key = name; if (info.nirf) a.append(el('em', { textContent: `${nirfList(info)} ${info.nirf}`, title: `NIRF rank in ${info.year}` })); return a;
 }
 const chosen = (f) => f.kinds.length + f.fields.length + f.courses.length + f.places.length + f.degrees.length + (f.nirf ? 1 : 0) + (f.fee ? 1 : 0);
 const fieldName = (id) => FIELDS[id] || id;
@@ -1091,7 +1091,7 @@ async function drawCollege(exam, name) {
   const page = [el('div', { className: `banner${info.photo ? '' : ' plain'}` }, face, el('div', {}, h1, el('p', { textContent: [board.kinds[kind] ? { nit: 'NIT', iiit: 'IIIT' }[exam === 'main' && kind] || '' : exam === 'advanced' ? 'IIT' : '', info.place].filter(Boolean).join(', ') }))),
     ...(main ? [...(shots.length > 1 ? [gallery] : []), credit] : []),
     ...(twin ? [el('p', { className: 'twin' }, 'This college also takes ', el('a', { href: collegeLink(...twin), textContent: EXAMS[twin[0]].name }), '.')] : []),
-    el('dl', { className: 'facts' }, fact('NIRF rank', info.nirf ? `${info.nirf} in ${info.year}` : '', 'trophy'), fact('Founded', info.founded, 'clock'), fact(whereWord(exam), info.place, 'pin'), fact('Campus', note.acres ? `${num(note.acres)} acres` : '', 'globe'), fact('Courses here', num(offered.length), 'book'), fact('From home', far(info), 'pin'), fact('Type', single(exam) ? (board.kinds[kind] || '').replace(/ies$/, 'y').replace(/s$/, '') : '', 'college')),
+    el('dl', { className: 'facts' }, fact(info.dental ? 'NIRF dental rank' : 'NIRF rank', info.nirf ? `${info.nirf} in ${info.year}` : '', 'trophy'), fact('Founded', info.founded, 'clock'), fact(whereWord(exam), info.place, 'pin'), fact('Campus', note.acres ? `${num(note.acres)} acres` : '', 'globe'), fact('Courses here', num(offered.length), 'book'), fact('From home', far(info), 'pin'), fact('Type', single(exam) ? (board.kinds[kind] || '').replace(/ies$/, 'y').replace(/s$/, '') : '', 'college')),
     note.text ? el('div', { className: 'intro' }, el('p', { textContent: note.text }), el('small', {}, 'From ', el('a', { href: wiki, target: '_blank', rel: 'noopener', textContent: 'Wikipedia' }), ', ', el('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', target: '_blank', rel: 'noopener', textContent: 'CC BY-SA 4.0' }))) : '',
     el('div', { className: 'links' }, info.site ? out(info.site, 'Official website', 'globe') : '', map ? out(map, 'Map', 'pin') : '', wiki ? out(wiki, 'Wikipedia', 'book') : '', el('button', { type: 'button', className: 'second', onclick: () => shareThis(`${name} on Collego`) }, icon('share'), 'Share'), info.at ? el('button', { type: 'button', className: 'second', onclick: () => askHome(() => show()) }, icon('pin'), you.home ? 'Change home city' : 'How far from home?') : ''),
     ...(board.has() ? [chancesHere(board, here, offered.length)] : []),
