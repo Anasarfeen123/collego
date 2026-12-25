@@ -62,3 +62,13 @@ test('one home connection is one network', async () => {
   assert.equal(await n('2001:db8:1:2::5'), await n('2001:0db8:1:2:aaaa:bbbb:cccc:dddd')); assert.notEqual(await n('2001:db8:1:3::5'), await n('2001:db8:1:2::5'));
   assert.equal(await n('::ffff:1.2.3.4'), await n('1.2.3.4')); assert.notEqual(await n('1.2.3.4'), await n('1.2.3.5'));
 });
+
+test('when Supabase or Cloudflare fails, the page still gets an answer it can read', async () => {
+  for (const at of ['/auth/v1/user', 'siteverify', '/rpc/add_result']) { const s = server(), was = s.fetch; s.fetch = async (url, o) => { if (url.includes(at)) throw new TypeError('down'); return was(url, o); }; const r = await handle(post({ entry: good, human: 'h' }), env, marks, s.fetch); assert.equal(r.status, 502, at); assert.equal(r.headers.get('access-control-allow-origin'), 'https://site.test'); assert.ok((await r.json()).message); }
+  const busy = await handle(post({ entry: good }), env, marks, async () => new Response('{}', { status: 503 })); assert.equal(busy.status, 502); // not 401, which would tell them to sign in again
+});
+test('a request that is too long is dropped before it is read', async () => {
+  const [status, , calls] = await run(post('x'.repeat(7000))); assert.equal(status, 413); assert.equal(calls.length, 0);
+  const r = await handle(post({ entry: good, human: 'h' }), env, marks, server().fetch); assert.equal(r.headers.get('cache-control'), 'no-store');
+  assert.equal((await run(post([])))[0], 400);
+});

@@ -35,6 +35,7 @@ Choose Engineering or Medical, then your exam. Each exam has a page of its own t
 - **My list:** put your choices in order, see which seat that list would have won in 2026, and compare up to four side by side.
 - **List check and what if:** warns when a list has nothing safe or a choice is stuck below a safe one, and shows how the list would have done at a better or worse rank.
 - **A seat, round by round:** pick the round and the seat you've been offered, and see what to answer and which choices above it opened up to your rank in 2026. It follows the 2026 rules of JoSAA, MCC, KEA, CAP, COMEDK, TNEA, KEAM and WBJEE (`public/seat.js`).
+- **Practise the rounds:** plays the five JoSAA rounds of 2026 with your own list, so you can try freeze, float and slide first.
 - **After your result:** what every answer means in every round, a list of papers to tick off, and scholarships that could fit. The family income you pick stays in the browser, even with an account.
 - **What a degree costs:** four years of fees from official papers, plus the hostel figure you type in. Colleges that NIRF ranks also link to the placement figures they gave it.
 - **Full college names:** `public/proper.js` spells out the names counselling sites shorten. The official name is still the key everywhere, and is shown beneath.

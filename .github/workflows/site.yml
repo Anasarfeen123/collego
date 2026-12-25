@@ -6,9 +6,14 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# A newer push to a branch stops the older run. On main, each run finishes, so a publish is never cut off.
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,6 +24,7 @@ jobs:
         run: python3 tools/build_data.py && python3 tools/build_csab.py && python3 tools/build_kcet.py && python3 tools/build_comedk.py && python3 tools/build_mhtcet.py && python3 tools/build_tnea.py && python3 tools/build_keam.py && python3 tools/build_wbjee.py && python3 tools/build_marks.py && python3 tools/build_start.py && python3 tools/build_colleges.py && python3 tools/build_neet_state.py && python3 tools/build_pages.py && git diff --exit-code public
   browser:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,6 +34,7 @@ jobs:
       - run: node tools/build_site.mjs _site && node tests/browser.mjs _site
   database:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     services:
       postgres:
         image: postgres:16
@@ -43,6 +50,7 @@ jobs:
     needs: [test, browser, database]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       pages: write
       id-token: write

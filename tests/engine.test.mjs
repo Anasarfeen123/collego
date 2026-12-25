@@ -328,3 +328,8 @@ test('a list built for you is short, spread out and in a sensible order', async 
   assert.ok(list.length > 8 && list.length <= 16); assert.equal(new Set(list.map((o) => o.key)).size, list.length); const per = {}; for (const o of list) per[o.institute] = (per[o.institute] || 0) + 1; assert.ok(Math.max(...Object.values(per)) <= 3); assert.ok(list.some((o) => o.band === 'safe'));
   assert.equal(new Set(all.map((o) => shortCode(o.key))).size, all.length);
 });
+
+test('floating moves up when it can, sliding stays at the same institute, and nobody loses a seat', async () => {
+  const { nextSeat } = await import('../public/seat.js'), at = ['A', 'B', 'A', 'C'], open = [[false, false, true], [false, true, true], [true, true, true], [true, true, true]];
+  assert.equal(nextSeat(open, 0), 2); assert.equal(nextSeat(open, 1, 2), 1); assert.equal(nextSeat(open, 1, 2, true, at), 2); assert.equal(nextSeat(open, 2, 2, true, at), 0); assert.equal(nextSeat([[false]], 0), -1); assert.equal(nextSeat([[], [false, false]], 1, 1), 1);
+});

@@ -11,7 +11,7 @@ import { FEES, CHECKED, GUIDES, coming, daysTo, today, YEARLY, HOSTELS } from '.
 import { also, away as notHere } from './names.js';
 import { proper } from './proper.js';
 import * as language from './lang.js';
-import { SEATS, PAPERS, INCOMES, advise, grantsFor } from './seat.js';
+import { SEATS, PAPERS, INCOMES, advise, grantsFor, nextSeat } from './seat.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k !== null && k !== undefined)); return n; };
@@ -324,7 +324,7 @@ const clearFilters = (board) => { Object.assign(board.filters, { ...NO_FILTERS, 
 function drawNudge(board) {
   const box = $(`${board.id}nudge`), text = board.nudge().filter(Boolean).join(' '), needs = board.id === 'main' && !you.state;
   if (needs && box.classList.contains('needs')) return;
-  box.classList.toggle('needs', needs); if (!needs) { box.replaceChildren(text, ...(board.id === 'neet' ? [' ', el('button', { type: 'button', className: 'link', textContent: 'See Karnataka and Maharashtra', onclick: () => { [...$('neetout').querySelectorAll('.tabs button')].at(-1)?.click(); $('stateseats').scrollIntoView(); } })] : [])); return; }
+  box.classList.toggle('needs', needs); if (!needs) { if (box.dataset.text === text) return; box.dataset.text = text; box.replaceChildren(...(text ? [el('details', { className: 'know', open: innerWidth > 760 }, el('summary', { textContent: 'What to know about these results' }), el('p', { textContent: text }))] : []), ...(board.id === 'neet' ? [el('button', { type: 'button', className: 'link', textContent: 'See Karnataka and Maharashtra', onclick: () => { [...$('neetout').querySelectorAll('.tabs button')].at(-1)?.click(); $('stateseats').scrollIntoView(); } })] : [])); return; }
   const pick = $('mainstate').cloneNode(true); pick.removeAttribute('id'); pick.value = ''; pick.onchange = () => { const from = $('mainstate'); from.value = pick.value; from.dispatchEvent(new Event('change')); $('mainfor').focus({ preventScroll: true }); };
   box.replaceChildren(el('label', {}, el('b', { textContent: 'Which state did you pass Class 12 in?' }), ' NITs keep half their seats for their own state, so these results are missing some of yours until you choose. ', pick), ...(text ? [` ${text}`] : []));
 }
@@ -333,14 +333,14 @@ const PARTS = [['all', 'Every course'], ['best', 'Best options'], ['more', 'Date
 function drawTabs(id) {
   const out = $(`${id}out`); document.body.dataset.tab ??= 'all'; if (out.querySelector('.tabs')) return;
   const box = el('div', { className: 'tabs', role: 'group', ariaLabel: 'Parts of your results' }, ...PARTS.map(([k, t]) => { const b = pressed(el('button', { type: 'button', textContent: id === 'vit' && k === 'all' ? 'Every branch' : t, onclick: () => { document.body.dataset.tab = k; for (const x of box.children) pressed(x, x === b); if (box.getBoundingClientRect().top <= 0) box.scrollIntoView(); for (const n of k === 'more' ? $('extra').children : out.children) if (k === 'more' || box.compareDocumentPosition(n) & 4) move(n, { opacity: [0, 1], transform: ['translateY(10px)', 'none'] }, { duration: 260 }); } }), document.body.dataset.tab === k); return b; }));
-  out.querySelector('.nudge').after(box); box.before(el('div', { className: 'acts' }, boards[id] ? el('button', { type: 'button', className: 'main build', onclick: () => openBuilder(boards[id]) }, icon('list'), 'Build my list for me') : null, shareBox(id)));
+  out.querySelector('.nudge').after(box); box.before(el('div', { className: 'acts' }, boards[id] ? el('button', { type: 'button', className: 'main build', onclick: () => openBuilder(boards[id]) }, icon('list'), el('span', {}, 'Build my list', el('span', { className: 'wide', textContent: ' for me' }))) : null, shareBox(id)));
 }
 /** Your ranks and category for one exam, ready to go in a link, and the same thing in words. */
 function inLink(id) { const q = new URLSearchParams(); if (boards[id]?.one || id === 'vit') q.set('rank', you[id]); else for (const k of JEE_RANKS) if (ranksFor(id)[k]) q.set(k, ranksFor(id)[k]); for (const k of SHARED[id]) if (you[k]) q.set(k, you[k] === true ? 1 : you[k]); return q; }
 const whatsIn = (id) => [boards[id] ? boards[id].rank() : `rank ${num(you.vit)}`, ...SHARED[id].filter((k) => you[k]).map((k) => { const b = $(k === 'category' || k === 'state' || k === 'female' || k === 'pwd' ? id + k : k); return b.type === 'checkbox' ? b.parentNode.textContent.trim().replace('Include ', '') : b.selectedOptions[0]?.textContent; })].filter(Boolean).join(', ');
 /** A link that shows someone else these results. It says what's in it before you send it. */
 function shareBox(id) {
-  const box = el('details', { className: 'sharer' }, el('summary', {}, icon('share'), 'Share these results')), says = el('p');
+  const box = el('details', { className: 'sharer' }, el('summary', {}, icon('share'), el('span', {}, 'Share', el('span', { className: 'wide', textContent: ' these results' })))), says = el('p');
   const link = () => `${at(`${SLUGS[id]}/`)}#see?${inLink(id)}`;
   box.ontoggle = () => { if (!box.open) return; says.textContent = `Anyone with the link can see: ${whatsIn(id)}. Your list and other exams aren't in it.`; };
   box.append(says, el('button', { type: 'button', className: 'second', textContent: 'Share the link', onclick: () => shareThis(HOME, link()) }), ...(boards[id] ? [' ', el('button', { type: 'button', className: 'second', textContent: 'Make a picture', onclick: () => openCard(boards[id]) }), ' ', el('a', { className: 'second', href: `#summary/${id}`, textContent: 'Send to your parents' })] : [])); return box;
@@ -897,7 +897,7 @@ function oneList({ name, list: key, from, coded }) {
     const tell = (n, o, lead) => [lead, el('strong', { textContent: o ? `${proper(o.institute)}, ${o.course}` : 'No seat' }), o ? `Your choice ${n + 1} of ${list.length}` : isVit ? 'None of these looks likely at your rank. Add some from the Likely group.' : 'Every choice closed before that rank. Add some from the Safe group.'];
     const lead = isVit ? 'Going by 2025 reports, you\'d probably get' : 'In 2026, this list would have got you', told = el('div', { className: 'verdict' }, ...tell(won, got, lead)); parts.push(told);
     if (!isVit) parts.push(whatIf(ready, (all, moved) => { const now = keys.map((k) => all.find((o) => o.key === k) || null), n = wouldGet(now); told.replaceChildren(...tell(n, now[n], moved ? 'At that rank, it would have got you' : lead)); [...$(`choices-${name}`).children].forEach((li, i) => { li.classList.toggle('won', i === n); const t = li.querySelector('.tag'), o = now[i]; t.className = `tag ${o?.band || ''}`; t.textContent = o ? bandName(from[0], o.band) || 'Very unlikely' : 'Not open to you'; }); }));
-    if (!isVit) parts.push(listCheck(list));
+    if (!isVit) parts.push(listCheck(list)); if (name === 'JEE' && turns && won >= 0) parts.push(practice(list));
   }
   parts.push(el('p', { className: 'advice', textContent: 'Put the one you want most at the top, even if it\'s a long shot. It doesn\'t hurt the ones below.' }));
   const id = `choices-${name}`, move = async (i, by) => { [keys[i], keys[i + by]] = [keys[i + by], keys[i]]; save(); await drawList(); $(id).children[i + by].querySelector(`[data-by="${by}"]:not(:disabled), [data-by]:not(:disabled)`)?.focus(); };
@@ -1001,8 +1001,7 @@ function drawQuick(board) {
   const flip = (k, v) => () => { f[k] = Array.isArray(f[k]) ? (f[k].includes(v) ? f[k].filter((x) => x !== v) : [...f[k], v]) : f[k] === v ? 0 : v; keepFilters(board); draw(board); };
   const cs = ['computing', 'Computer science and AI'].find((k) => has((o) => o.field === k)), gov = id !== 'main' && /^Gov/.test(board.kinds.nit || '') && 'nit';
   const all = [cs && ['fields', cs, 'Computer science'], ...(id === 'main' ? [['kinds', 'nit', 'NITs'], ['kinds', 'iiit', 'IIITs']] : []), gov && ['kinds', gov, board.kinds[gov]], ['fee', 100000, 'Under ₹1 lakh a year'], ['nirf', 100, 'NIRF top 100']].filter((q) => q && (q[0] === 'fields' || has(q[0] === 'kinds' ? (o) => o.kind === q[1] : q[0] === 'fee' ? (o) => o.fee && o.fee <= q[1] : (o) => info(o.institute).nirf <= q[1])));
-  const at2 = [...box.children].indexOf(document.activeElement); box.hidden = !all.length;
-  box.replaceChildren(...all.map(([k, v, t]) => pressed(el('button', { type: 'button', textContent: t, onclick: flip(k, v) }), Array.isArray(f[k]) ? f[k].includes(v) : f[k] === v))); if (at2 >= 0) box.children[at2]?.focus({ preventScroll: true });
+  const at2 = [...box.children].indexOf(document.activeElement);  box.replaceChildren(...all.map(([k, v, t]) => pressed(el('button', { type: 'button', textContent: t, onclick: flip(k, v) }), Array.isArray(f[k]) ? f[k].includes(v) : f[k] === v)), pressed(el('button', { type: 'button', className: 'onphone', textContent: 'Group by college', onclick: () => { board.view = board.view === 'colleges' ? 'courses' : 'colleges'; board.limit = 20; draw(board); } }), board.view === 'colleges')); if (at2 >= 0) box.children[at2]?.focus({ preventScroll: true });
 }
 let versusField = '';
 /** JEE and the state exams group subjects differently, so a comparison uses these wider groups. */
@@ -1050,6 +1049,25 @@ function offered(list, id) {
   };
   pick.onchange = turn.onchange = tell;
   return el('div', { className: 'offered' }, el('label', {}, el('b', { textContent: 'Which round is it?' }), turn), el('label', {}, el('b', { textContent: 'Which seat have you been offered?' }), pick), out);
+}
+/** Plays the five JoSAA rounds of 2026 with your own list, so freeze, float and slide aren't new to you when it counts. */
+function practice(list) {
+  const at = list.map((o) => o?.institute), open = list.map((o) => (o ? [0, 1, 2, 3, 4].map((r) => o.pools.some((p) => (r === 0 ? p.first : r === 4 ? p.closing[2] : turns[p.at]?.[r]) >= p.rank)) : [])), best = Math.min(...[0, 1, 2, 3, 4].map((r) => open.findIndex((o) => o[r])).filter((i) => i >= 0));
+  const box = el('details', { className: 'practice' }), body = el('div', { ariaLive: 'polite' }), said = (i) => [el('b', { textContent: proper(list[i].institute) }), el('span', { textContent: `${list[i].course}. Your choice ${i + 1} of ${list.length}` })];
+  const start = () => play(0, nextSeat(open, 0), []);
+  const play = (r, held, log) => {
+    const steps = [...log, [r, held]], line = el('ol', { className: 'steps5' }, ...[0, 1, 2, 3, 4].map((n) => { const s = steps.find(([k]) => k === n); return el('li', { className: n === r ? 'on' : s ? 'did' : '' }, el('b', { textContent: `Round ${n + 1}` }), el('small', { textContent: s ? (s[1] < 0 ? 'No seat' : `Choice ${s[1] + 1}`) : '' })); }));
+    const go = (slide) => { play(r + 1, nextSeat(open, r + 1, held, slide, at), steps); body.querySelector('h4').focus({ preventScroll: true }); }, button = (title, why, onclick, main) => el('button', { type: 'button', className: main ? 'answer3 first' : 'answer3', onclick }, el('b', { textContent: title }), el('small', { textContent: why }));
+    const moved = log.length && log.at(-1)[1] !== held, title = held < 0 ? 'No seat this round' : !log.length || log.at(-1)[1] < 0 ? 'You\'re offered' : moved ? 'You moved up to' : 'Nothing better opened, so you still hold';
+    body.replaceChildren(line, el('h4', { tabIndex: -1, textContent: `Round ${r + 1}: ${title}` }), ...(held < 0 ? [] : [el('p', { className: 'seat5' }, ...said(held))]),
+      ...(r === 4 ? [button('See how it went', 'This is the last round, so what you hold is yours.', () => end(held, steps), true)] : held < 0 ? [button('Go to the next round', 'You stay in without doing anything.', () => go(false), true)]
+        : [el('div', { className: 'answers3' }, button('Freeze', 'Keep this seat and stop here.', () => end(held, steps)), button('Float', 'Keep it, but move to anything higher that opens.', () => go(false)), button('Slide', 'Keep it, but only move up at this institute.', () => go(true)))]));
+  };
+  const end = (held, steps) => { const last = steps.at(-1)[0]; usage.saw('practised rounds', { round: last + 1, moved: steps.some(([, h]) => h !== steps[0][1]) });
+    body.replaceChildren(el('h4', { tabIndex: -1, textContent: held < 0 ? 'You finished without a seat' : `You finished in round ${last + 1} with` }), ...(held < 0 ? [] : [el('p', { className: 'seat5' }, ...said(held))]),
+      el('p', { textContent: held < 0 ? 'Add some safe choices to the bottom of your list and try again.' : held <= best ? 'That\'s the best this list could have got you in 2026.' : `By floating to the end, this list could have reached your choice ${best + 1}: ${proper(list[best].institute)}, ${list[best].course}.` }), el('button', { type: 'button', className: 'second', textContent: 'Play again', onclick: () => { start(); body.querySelector('h4').focus({ preventScroll: true }); } })); body.querySelector('h4').focus({ preventScroll: true }); };
+  box.append(el('summary', { textContent: 'Practise the five JoSAA rounds with this list' }), el('p', { className: 'note', textContent: 'It uses the real closing ranks of each round in 2026. In the real one you also pay a fee and upload papers, and 2027 will close differently.' }), body); box.ontoggle = () => { if (box.open && !body.childElementCount) start(); };
+  return box;
 }
 const sourceLine = (s, lead = 'From ') => el('p', { className: 'fineprint' }, lead, ...s.flatMap((x, i) => (i % 2 ? [] : [i ? ' and ' : '', el('a', { href: x, target: '_blank', rel: 'noopener', textContent: s[i + 1] })])), '. Rules can change, so check the new ones for your year.');
 const answers = (id, r) => el('dl', {}, ...SEATS[id].rounds[r][1].map(([t, d]) => el('div', {}, el('dt', { textContent: t }), el('dd', { textContent: d }))));
