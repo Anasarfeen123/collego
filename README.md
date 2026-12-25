@@ -56,7 +56,7 @@ Your ranks and lists stay on your device. Once sign-in is set up, you can choose
 
 ### College photos and facts
 
-Photos, founding years, websites, locations and NIRF ranks come from Wikipedia. `data/college-pages.csv` says which article is about which college, and was checked by hand. Where no article clearly matched, the college has no photo. Only freely licensed photos are used. Their authors and licences are in `data/colleges.csv` and on each college's page, and the MIT licence doesn't cover them. NIRF's own site blocks automated downloads, so its ranks aren't checked against the original.
+Photos, founding years, websites and locations come from Wikipedia. `data/college-pages.csv` says which article is about which college, and was checked by hand. Where no article clearly matched, the college has no photo. Only freely licensed photos are used. Their authors and licences are in `data/colleges.csv` and on each college's page, and the MIT licence doesn't cover them.
 
 `data/photo-picks.csv` lists extra photos from Wikimedia Commons, each picked after looking at it. To add one, put in the Wikipedia article's title and the Commons file name, then run `tools/fetch_extras.py` (it needs Pillow) and `tools/build_colleges.py`. Introductions are the first lines of each Wikipedia article, under CC BY-SA 4.0.
 

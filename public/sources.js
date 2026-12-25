@@ -30,7 +30,8 @@ export const SOURCES = [
   ]],
   ['Colleges and dates', [
     ['Engineering NIRF ranks', 'NIRF', 'https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html', 'The 2025 top 100', 'final'],
-    ['Medical and dental NIRF ranks', 'Wikipedia', '', 'Mixed years. The year is shown beside each rank', 'others'],
+    ['Medical NIRF ranks', 'NIRF', 'https://www.nirfindia.org/Rankings/2025/MedicalRanking.html', 'The 2025 top 50', 'final'],
+    ['Dental NIRF ranks', 'NIRF', 'https://www.nirfindia.org/Rankings/2025/DentalRanking.html', 'The 2025 top 40', 'final'],
     ['Photos and introductions', 'Wikipedia', '', 'Credited on each college\'s page', 'others'],
     ['Exam dates', 'Each exam\'s own site', '', 'KCET\'s are from a news report until KEA posts its notice', 'few'],
   ]],
