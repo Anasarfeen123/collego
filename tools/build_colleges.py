@@ -54,7 +54,7 @@ for n, _, code in load('comedk')['colleges']:
 for c in load('mht')['colleges']: out['mht'].setdefault(c[0], {})['place'] = c[4]
 # Ranks come only from NIRF's own 2025 lists (tools/read_nirf.py), so no two years are mixed.
 new = {r['code']: r for r in csv.DictReader(open(ROOT / 'data/nirf-2025.csv'))}
-for r in csv.DictReader(open(ROOT / 'data/nirf-colleges.csv')): out[r['exam']][r['college']].update(nirf=int(new[r['code']]['rank']), year=int(new[r['code']]['year']), **({'dental': 1} if new[r['code']]['list'] == 'dental' else {}))
+for r in csv.DictReader(open(ROOT / 'data/nirf-colleges.csv')): out[r['exam']][r['college']].update(nirf=int(new[r['code']]['rank']), year=int(new[r['code']]['year']), paper=r['code'], **({'dental': 1} if new[r['code']]['list'] == 'dental' else {}))
 for exam, v in out.items():
     print(exam, len(names[exam]), 'colleges,', sum('photo' in c for c in v.values()), 'photos,', sum('logo' in c and 'photo' not in c for c in v.values()), 'with only a logo,', sum('nirf' in c for c in v.values()), 'NIRF ranks,', sum('place' in c for c in v.values()), 'places')
 used = {c['photo'] for v in out.values() for c in v.values() if 'photo' in c} | {p['photo'] for n in notes.values() for p in n.get('photos', [])}

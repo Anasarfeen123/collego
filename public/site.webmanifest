@@ -29,5 +29,74 @@
    "sizes": "any",
    "type": "image/svg+xml"
   }
+ ],
+ "lang": "en-IN",
+ "categories": [
+  "education"
+ ],
+ "shortcuts": [
+  {
+   "name": "Colleges",
+   "url": "./#colleges",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Exam dates",
+   "url": "./#dates",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "My list",
+   "url": "./#list",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "After your result",
+   "url": "./#after",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "share/app-1.webp",
+   "sizes": "780x1560",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "Type your rank and start"
+  },
+  {
+   "src": "share/app-2.webp",
+   "sizes": "780x1560",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "See what your rank can get"
+  },
+  {
+   "src": "share/app-3.webp",
+   "sizes": "780x1560",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "Browse every college"
+  }
  ]
 }

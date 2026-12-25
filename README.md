@@ -31,7 +31,12 @@ Choose Engineering or Medical, then your exam. Each exam has a page of its own t
 - **Colleges:** browse every college with its photos, a short introduction, facts, similar colleges, closing ranks and, for JEE, how each seat moved from round to round.
 - **My list:** put your choices in order, see which seat that list would have won in 2026, and compare up to four side by side.
 - **List check and what if:** warns when a list has nothing safe or a choice is stuck below a safe one, and shows how the list would have done at a better or worse rank.
-- **Freeze, float or slide:** pick the JoSAA seat you've been offered and see which choices above it opened up to your rank in 2026.
+- **A seat, round by round:** pick the round and the seat you've been offered, and see what to answer and which choices above it opened up to your rank in 2026. It follows the 2026 rules of JoSAA, MCC, KEA, CAP and COMEDK (`public/seat.js`).
+- **After your result:** what every answer means in every round, a list of papers to tick off, and scholarships that could fit. The family income you pick stays in the browser, even with an account.
+- **What a degree costs:** four years of fees from official papers, plus the hostel figure you type in. Colleges that NIRF ranks also link to the placement figures they gave it.
+- **Full college names:** `public/proper.js` spells out the names counselling sites shorten. The official name is still the key everywhere, and is shown beneath.
+- **Dark mode:** follows the device, or pick one at the bottom of any page (`public/theme.js`).
+- **Report a mistake:** say what's wrong on any college's page in one tap.
 - **Budget and distance:** COMEDK courses can be filtered by yearly fee, and JEE colleges sorted by how far they are from a city you pick (`public/home.js`). Distances are straight lines, for colleges whose place on the map we know.
 - **To share:** a picture of your best options, and a one-page summary for your family to print. Both are made in the browser.
 - **Branch guide and sources:** `public/branches.js` holds the introductions we wrote, and `public/sources.js` lists where every figure comes from. Change its row whenever a data file changes.
@@ -83,6 +88,14 @@ Every fee comes from an official paper. COMEDK's are for each course: save its s
 ### State NEET seats
 
 Save the two states' allotment PDFs, run `tools/read_state_neet.py` on them, then `tools/build_neet_state.py`. The PDFs name every candidate, so keep them out of the repo. Only the last rank for each college and kind of seat is stored.
+
+### Languages
+
+`tools/translate.py` drafts Hindi, Kannada and Marathi into `data/translations`. A fluent reader corrects the drafts and writes `yes` under `checked`, then `tools/build_lang.py` puts them on the site. The language switch stays hidden until nine in ten lines of a language are checked.
+
+### The rules, papers and scholarships
+
+`public/seat.js` holds them all, each with a link to its official paper. Read the new papers every year, and change the last dates in `till`. Check the names of the rounds too, because they change.
 
 ### NIRF ranks
 
