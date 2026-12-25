@@ -8,6 +8,7 @@ Change public/index.html or the words below, then run this. Never edit the pages
 import html, json, pathlib, re
 PUBLIC = pathlib.Path(__file__).parent.parent / 'public'; SITE = 'https://anasarfeen123.github.io/collego/'
 SAFE = ('What do Safe, Good chance and Reach mean?', 'They say how often seats like that one stayed open to a rank like yours a year later. Safe means it nearly always did, and Reach means it seldom did. How each exam tested is on the <a href="#about">About page</a>.')
+FAIR = ('What do Safe, Fair chance and Reach mean?', 'They say how often seats like that one stayed open to a rank like yours a year later. Safe means it usually did, and Reach means it seldom did. Cutoffs here swing a lot from year to year, so a fair chance is closer to an even one. How each exam tested is on the <a href="#about">About page</a>.')
 PAGES = {
     'main': ('jee-main', 'JEE Main college predictor: NITs, IIITs and more', 'Enter your JEE Main rank, percentile or marks and see which NITs, IIITs and other colleges it could get you, from three years of JoSAA closing ranks.', [
         ('How close is the rank from my marks?', 'Pick your shift and you\'ll get a range, because the same marks are worth more in a hard shift. A percentile gives a much closer rank. NTA doesn\'t publish marks for each shift, so nobody can tell you exactly before your result.'), SAFE,
@@ -19,7 +20,7 @@ PAGES = {
         ('Which rank should I use?', 'Use your common rank for open seats and your category rank for reserved ones. If you have both, add both.'),
         ('Do IITs have home state seats?', 'No. Everyone in India competes for the same IIT seats, though some are only for women.')]),
     'neet': ('neet', 'NEET college predictor: MBBS and BDS seats', 'Enter your NEET rank or marks and see which medical and dental colleges it could get you, from three years of official MCC all India results.', [
-        ('Which seats are these?', 'All India seats: 15% of seats at government colleges, all seats at AIIMS, JIPMER and central universities, and deemed universities. Your state fills the rest of its government seats separately, often at later ranks.'), SAFE,
+        ('Which seats are these?', 'All India seats: 15% of seats at government colleges, all seats at AIIMS, JIPMER and central universities, and deemed universities. Your state fills the rest of its government seats separately, often at later ranks.'), FAIR,
         ('Why do 2025 and 2026 give such different ranks for the same marks?', 'The papers were very different, so the same marks were worth far more in 2025. That\'s why we show both years.'),
         ('Do private seats cost more?', 'Yes, usually far more than government ones. Check the college\'s fee before you put it on your list.')]),
     'kcet': ('kcet', 'KCET college predictor: engineering in Karnataka', 'Enter your KCET rank, or your KCET and Class 12 marks, and see which Karnataka engineering colleges it could get you, from three years of KEA cutoffs.', [
@@ -27,7 +28,7 @@ PAGES = {
         ('What do 1G, 2AG and GMG mean?', 'The first part is your category and the G means a general seat. Tick rural or Kannada medium above if you qualify, and we\'ll add those seats too.'),
         ('Should I sit COMEDK as well?', 'Many private colleges in Karnataka fill some seats through KCET and others through COMEDK, usually at a higher fee. Sitting both gives you two chances. <a href="../comedk/">See COMEDK colleges</a>.')]),
     'comedk': ('comedk', 'COMEDK college predictor: private engineering colleges in Karnataka', 'Enter your COMEDK rank or marks and see which of 147 engineering colleges in Karnataka it could get you, from COMEDK\'s own closing ranks.', [
-        ('Do I have to be from Karnataka?', 'No. COMEDK seats are open to students from anywhere in India. Only the Kalyana Karnataka seats need you to be from that region.'), SAFE,
+        ('Do I have to be from Karnataka?', 'No. COMEDK seats are open to students from anywhere in India. Only the Kalyana Karnataka seats need you to be from that region.'), FAIR,
         ('Does my category change anything?', 'No. COMEDK gives everyone one rank and has no reserved seats by category.'),
         ('How does it differ from KCET?', 'KCET is run by the state and is for Karnataka students, with lower fees and category seats. COMEDK fills other seats at many of the same private colleges. <a href="../kcet/">See KCET colleges</a>.')]),
     'mht': ('mht-cet', 'MHT CET college predictor: engineering in Maharashtra', 'Enter your MHT CET percentile, merit number or marks and see which of 387 Maharashtra engineering colleges it could get you, from three years of CAP cutoffs.', [
@@ -54,6 +55,7 @@ if __name__ == '__main__':
         page = head(home, title, about, f'{SITE}{slug}/', f'share/{slug}.png', title)
         page = page.replace('<html lang="en">', f'<html lang="en" data-exam="{id_}">')
         page = re.sub(r'((?:href|src)=")(?!https?:|#|mailto:|data:)(?:\./)?([^"]*)"', r'\1../\2"', page)
+        page = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + re.sub(r'(^|, )', r'\1../', m[1]) + '"', page)
         page = page.replace('<section class="home" id="home">', '<section class="home" id="home" hidden>').replace(f'<section class="exam own" id="{id_}" hidden>', f'<section class="exam own" id="{id_}">').replace('<div class="extra" id="extra" hidden>', '<div class="extra" id="extra">')
         page = page.replace('<!-- faq -->', questions(asked)); assert f'<section class="exam own" id="{id_}">' in page
         about_it = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub('<[^>]+>', '', a)}} for q, a in asked]}

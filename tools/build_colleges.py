@@ -54,6 +54,12 @@ for n, _, code in load('comedk')['colleges']:
         for k, v in kea.items(): mine.setdefault(k, v)
         if mine['place'] == 'Rest of Karnataka': mine['place'] = kea['place']
 for c in load('mht')['colleges']: out['mht'].setdefault(c[0], {})['place'] = c[4]
+# Engineering ranks come only from NIRF's own 2025 top 100 (tools/read_nirf.py), so no two years are mixed. Medical and dental still come from Wikipedia.
+new = {r['code']: r for r in csv.DictReader(open(ROOT / 'data/nirf-2025.csv')) if r['list'] == 'engineering'}
+for exam, v in out.items():
+    if exam != 'neet':
+        for c in v.values(): c.pop('nirf', None); c.pop('year', None)
+for r in csv.DictReader(open(ROOT / 'data/nirf-colleges.csv')): out[r['exam']][r['college']].update(nirf=int(new[r['code']]['rank']), year=int(new[r['code']]['year']))
 for exam, v in out.items():
     print(exam, len(names[exam]), 'colleges,', sum('photo' in c for c in v.values()), 'photos,', sum('logo' in c and 'photo' not in c for c in v.values()), 'with only a logo,', sum('nirf' in c for c in v.values()), 'NIRF ranks,', sum('place' in c for c in v.values()), 'places')
 used = {c['photo'] for v in out.values() for c in v.values() if 'photo' in c} | {p['photo'] for n in notes.values() for p in n.get('photos', [])}

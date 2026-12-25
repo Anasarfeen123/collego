@@ -5,6 +5,7 @@
   "license": "MIT",
   "scripts": {
     "start": "python3 -m http.server 8000 -d public",
+    "preview": "node tools/build_site.mjs _site && python3 -m http.server 8080 -d _site",
     "test": "node --test tests/*.test.mjs",
     "sync": "cp public/engine.js public/check.js public/data/marks.json supabase/functions/results/"
   }

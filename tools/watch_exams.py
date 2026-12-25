@@ -1,4 +1,5 @@
 """Looks for next year's exams on the official sites. .github/workflows/watch.yml runs it every day and opens a GitHub issue for anything new.
+When a page says something it didn't before, like a changed date, the issue gets a comment, even if it's closed.
 
     python3 tools/watch_exams.py            what it can see today
     python3 tools/watch_exams.py --json     the same, for the workflow
@@ -13,6 +14,7 @@ SITES = {
     'JEE Main': ['https://jeemain.nta.nic.in/'],
     'JEE Advanced': ['https://jeeadv.ac.in/'],
     'JoSAA counselling': ['https://josaa.nic.in/'],
+    'CSAB special rounds': ['https://csab.nic.in/'],
     'NEET': ['https://neet.nta.nic.in/'],
     'NEET counselling': ['https://mcc.nic.in/ug-medical-counselling/'],
     'KCET': ['https://cetonline.karnataka.gov.in/kea/'],
@@ -57,7 +59,7 @@ if __name__ == '__main__':
                 if '{year}' in url: continue  # not made yet
                 failed.append(f'{exam}: {type(e).__name__} {str(e)[:80]}'); continue
             for stage, _, todo in STAGES:
-                if stage in found: out.append({'title': f'{exam} {year}: {stage}', 'body': '\n'.join([todo, '', f'Seen on {url.format(year=year)}:', '', *(f'- {t}' for t in found[stage][:8])])})
+                if stage in found: out.append({'title': f'{exam} {year}: {stage}', 'body': '\n'.join([todo, '', f'Seen on {url.format(year=year)}:', '', *(f'- {t}' for t in found[stage][:40])]), 'notices': found[stage][:40], 'site': url.format(year=year)})
     if '--json' in sys.argv: print(json.dumps({'found': out, 'failed': failed}))
     else:
         print('Looking for', year)

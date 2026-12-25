@@ -18,7 +18,7 @@ Choose Engineering or Medical, then your exam. Each exam has a page of its own t
 
 - **JEE Main:** covers BTech and science seats at NITs, IIITs and other institutes in JoSAA counselling. It takes your category, home state, women-only seats and PwD seats into account.
 - **JEE Advanced:** covers the IITs and IISc, from your rank or your marks.
-- **NEET:** covers MBBS and BDS seats at 607 colleges in MCC's all India counselling, from your rank or your marks. State counselling isn't included.
+- **NEET:** covers MBBS and BDS seats at 607 colleges in MCC's all India counselling, from your rank or your marks. It also shows last ranks from Karnataka's and Maharashtra's own 2026 counselling.
 - **KCET:** covers engineering at 238 Karnataka colleges, with the rural and Kannada medium quotas. Kalyana Karnataka (371(J)) seats aren't included.
 - **COMEDK:** covers engineering at 147 Karnataka colleges, with the Kalyana Karnataka seats.
 - **MHT CET:** covers engineering at 387 Maharashtra colleges, by category, home university, women-only seats and tuition fee waiver. Seats for other states and for minorities aren't included.
@@ -30,6 +30,8 @@ Choose Engineering or Medical, then your exam. Each exam has a page of its own t
 - **Filters and sorting:** pick whole subjects or single courses, then narrow by state, type of college, NIRF rank or degree. Sort by how hard a seat is, NIRF rank, or how much easier it got since 2025.
 - **Colleges:** browse every college with its photos, a short introduction, facts, similar colleges, closing ranks and, for JEE, how each seat moved from round to round.
 - **My list:** put your choices in order, see which seat that list would have won in 2026, and compare up to four side by side.
+- **Starter list:** begin with up to 16 choices, from reaches to safe ones, then drag them into order, add notes and download them.
+- **Share your results:** send a link that shows your results without changing what the other person has saved.
 - **My ranks:** keep your rank for every exam in one place.
 - **College search:** find any college by name or city from the front page.
 
@@ -62,9 +64,31 @@ MHT CET and KCET are each saved in two parts by `tools/packed.py`: `-now.json` h
 
 `tools/build_pages.py` makes each exam's page from `public/index.html`. Edit that file or the words in the script, never the pages themselves.
 
+### College pages
+
+`tools/build_site.mjs` makes a page for each college when the site is published, so search engines can find them. It also adds a release number to scripts and data, so a browser never mixes two releases. These pages aren't kept in the repo.
+
+People search for nicknames like "rvce", so `public/names.js` lists them. After adding photos, run `tools/build_thumbs.py` for the small copies phones use.
+
+### Fees
+
+Every fee comes from an official paper. COMEDK's are for each course: save its seat and fee PDF, run `python3 -I tools/read_comedk_fees.py fees.pdf data/comedk-fees-2026.csv`, then `tools/build_comedk.py`. KCET's and NIT tuition are typed into `FEES` in `public/exams.js`, with links to their sources.
+
+### State NEET seats
+
+Save the two states' allotment PDFs, run `tools/read_state_neet.py` on them, then `tools/build_neet_state.py`. The PDFs name every candidate, so keep them out of the repo. Only the last rank for each college and kind of seat is stored.
+
+### NIRF ranks
+
+NIRF's site turns away scripts, so save a ranking page from a browser and run `tools/read_nirf.py`, then `tools/build_colleges.py`. `data/nirf-colleges.csv` says which college is which.
+
+### Translating
+
+`tools/translate.py` drafts Hindi, Kannada and Marathi with [IndicTrans2](https://github.com/AI4Bharat/IndicTrans2) and translates each line back to English, so mistakes are easier to spot. AI4Bharat asks you to accept its terms on Hugging Face first. A fluent reader has to check a draft before it goes on the site.
+
 ### Exam dates
 
-These are typed by hand into `public/exams.js` from the official sites. Change `CHECKED` whenever you check them again. KCET's pattern came from Careers360, because KEA's brochure for the new year isn't out.
+These are typed by hand into `public/exams.js` from the official sites. KCET's 2027 dates are from a news report of KEA's announcement, because its own notice wasn't up yet, and the page says so. Change `CHECKED` whenever you check them again. KCET's pattern came from Careers360, because KEA's brochure for the new year isn't out.
 
 NEET colleges' states are worked out from their names and addresses.
 
@@ -96,7 +120,7 @@ NTA has given one thing to check against: in April 2026, the 99th percentile nee
 
 Left out: Competishun's January 2026 table, because its 22 January row is the same as one of 2025's. Also 2024, where sources put the 99th percentile for one shift at both 185 and 236 marks.
 
-Architecture and planning are left out because they use separate ranks. CSAB's special rounds aren't included.
+Architecture and planning are left out because they use separate ranks. [CSAB's](https://csab.nic.in/) official closing ranks for its last special round of 2024, 2025 and 2026 are shown beside JoSAA's, but never count towards a chance, because so few seats are left by then.
 
 ### How the chances work
 
@@ -143,18 +167,21 @@ The database has some wrong cells for 2025, where a number that wraps in the PDF
 
 ## Run it
 
-There's nothing to install. You need Python 3 to serve the page, and Node.js 20 or newer for the tests.
+There's nothing to install. You need Python 3 to serve the page, and Node.js 20 or newer for the tests and the preview.
 
 ```bash
 git clone https://github.com/Anasarfeen123/collego.git
 cd collego
 npm start        # then open http://localhost:8000
+npm run preview  # the site as it's published, with every college's own page, at http://localhost:8080
 npm test
 ```
 
+`tests/browser.mjs` uses the built site in a real browser. The top of that file says how to run it.
+
 ## Update it for a new year
 
-1. Download the new cutoffs: `python3 tools/fetch_josaa.py new.csv 2027 last`. Change `CURRENT` at the top of that script to the year JoSAA is running now.
+1. Download the new cutoffs: `python3 tools/fetch_josaa.py new.csv 2027 last`. Change `CURRENT` at the top of that script to the year JoSAA is running now. Add `csab` to the end for CSAB's special rounds, save them as `data/csab-YEAR-last.csv.gz`, and run `tools/build_csab.py`.
 2. Compress the file into `data/`, using the same naming as the others.
 3. Change the years at the top of `tools/build_data.py`, run it, then update the years in the page's text.
 4. For NEET, download the final results for rounds 1 to 3 from MCC. Turn each into a CSV with `tools/read_mcc.py` (it needs `pip install pymupdf`), compress them as `data/neet-YEAR-ROUND.csv.gz`, and run `tools/build_neet.py`. You need all three years. These files have a row for each student, so they're kept out of the repo.

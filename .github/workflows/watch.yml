@@ -13,10 +13,15 @@ jobs:
         run: |
           python3 tools/watch_exams.py --json > found.json
           jq -r '.failed[] | "::warning::Could not read \(.)"' found.json
-          gh issue list --state all --limit 1000 --json title --jq '.[].title' > known.txt
+          gh issue list --state all --limit 1000 --json number,title > known.json
           jq -c '.found[]' found.json | while read -r one; do
             title=$(jq -r .title <<< "$one")
-            grep -qxF -- "$title" known.txt || jq -r .body <<< "$one" | gh issue create --title "$title" --body-file -
+            number=$(jq -r --arg t "$title" 'map(select(.title == $t))[0].number // empty' known.json)
+            if [ -z "$number" ]; then jq -r .body <<< "$one" | gh issue create --title "$title" --body-file -; continue; fi
+            # Known already, so only say what the page didn't say last time.
+            gh issue view "$number" --json body,comments --jq '.body, .comments[].body' < /dev/null | tr -d '\r' > said.txt
+            jq -r '.notices[] | "- " + .' <<< "$one" | grep -vxFf <(grep '^- ' said.txt || true) > new.txt || true
+            if [ -s new.txt ]; then { echo "New or changed on $(jq -r .site <<< "$one"). Check the dates in public/exams.js."; echo; cat new.txt; } | gh issue comment "$number" --body-file -; fi
           done
           # If no site could be read, fail so that GitHub sends an email.
-          jq -e '(.failed | length) < 9' found.json > /dev/null
+          jq -e '(.failed | length) < 10' found.json > /dev/null

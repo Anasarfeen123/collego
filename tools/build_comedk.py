@@ -8,6 +8,7 @@ import collections, csv, json, pathlib, re
 from build_kcet import field, kind as college_kind
 from states import moves, test
 ROOT = pathlib.Path(__file__).parent.parent
+FEES = {(r['code'], r['course_code']): int(r['total']) for r in csv.DictReader(open(ROOT / 'data/comedk-fees-2026.csv'))}  # from COMEDK's 7 July 2026 notice, through tools/read_comedk_fees.py
 SKIP = re.compile(r'Design$|Planning|Bachelor of Design')
 seats, first, college, course = collections.defaultdict(dict), {}, {}, {}
 for name in ('2024-last', '2025-last', '2026-1', '2026-2', '2026-3', '2026-4'):
@@ -39,7 +40,7 @@ if __name__ == '__main__':
     courses = sorted(label.values()); rows = []
     for code, c in sorted({s[:2] for s in seats[2026]}, key=lambda s: (codes.index(s[0]), label[s[1]])):
         mine = [[i, seats[2026][k], seats[2025].get(k, 0), seats[2024].get(k, 0), first.get(k, 0)] for i, s in enumerate(('GM', 'KKR')) if (k := (code, c, s)) in seats[2026]]
-        rows.append([codes.index(code), courses.index(label[c]), mine])
+        rows.append([codes.index(code), courses.index(label[c]), mine, FEES.get((code, c), 0)])
     data = {'categories': ['GM', 'KKR'], 'colleges': [[n, college_kind(n), c] for n, c in zip(names, codes)], 'courses': [[c, field(c)] for c in courses], 'moves': [moves(seats, (y,), kind) for y in (2024, 2025)], 'rows': rows}
     (ROOT / 'public/data/comedk.json').write_text(json.dumps(data, separators=(',', ':'), ensure_ascii=False))
     print(len(codes), 'colleges,', len(rows), 'courses,', sum(len(r[2]) for r in rows), 'seats,', sum(1 for r in rows for c in r[2] if c[2]), 'with 2025')

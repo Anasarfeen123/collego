@@ -16,9 +16,31 @@ jobs:
           node-version: 22
       - run: npm test
       - name: The data and the exam pages match their sources
-        run: python3 tools/build_data.py && python3 tools/build_kcet.py && python3 tools/build_comedk.py && python3 tools/build_mhtcet.py && python3 tools/build_marks.py && python3 tools/build_start.py && python3 tools/build_colleges.py && python3 tools/build_pages.py && git diff --exit-code public
+        run: python3 tools/build_data.py && python3 tools/build_csab.py && python3 tools/build_kcet.py && python3 tools/build_comedk.py && python3 tools/build_mhtcet.py && python3 tools/build_marks.py && python3 tools/build_start.py && python3 tools/build_colleges.py && python3 tools/build_neet_state.py && python3 tools/build_pages.py && git diff --exit-code public
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright axe-core && npx playwright install --with-deps chromium
+      - run: node tools/build_site.mjs _site && node tests/browser.mjs _site
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: test }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env: { PGHOST: localhost, PGUSER: postgres, PGPASSWORD: test }
+    steps:
+      - uses: actions/checkout@v4
+      - name: The database rules hold
+        run: cat tests/supabase-stub.sql supabase/migrations/*.sql tests/results.sql | psql -v ON_ERROR_STOP=1
   publish:
-    needs: test
+    needs: [test, browser, database]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
@@ -29,8 +51,12 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/build_site.mjs _site
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: _site
       - id: deploy
         uses: actions/deploy-pages@v4
