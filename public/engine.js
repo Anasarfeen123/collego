@@ -288,7 +288,7 @@ export function catalog(exam, data) {
     if (general && (!c.closing || closing[2] > c.closing[2])) c.closing = closing;
   };
   if (exam === 'neet') for (const [i, c, q, s, now, last, before] of data.rows) { const n = data.colleges[i], k = data.courses[c]; add(n, NEET_KINDS[q], k, q === 2 ? 'private seat' : 'government seat', k, `${n}|${k}|${q === 2 ? 'Private' : ''}`, [before, last, now], s === 0); }
-  else if (exam === 'comedk') for (const [i, c, cells] of data.rows) { const [n, type, code] = data.colleges[i], [k, field] = data.courses[c]; for (const [s, now, last, before] of cells) add(n, type, k, `COMEDK code ${code}`, field, `${n}|${k}|COMEDK code ${code}`, [before, last, now], s === 0); }
+  else if (exam === 'comedk') for (const [i, c, cells, fee] of data.rows) { const [n, type, code] = data.colleges[i], [k, field] = data.courses[c]; for (const [s, now, last, before] of cells) add(n, type, k, `COMEDK code ${code}`, field, `${n}|${k}|COMEDK code ${code}`, [before, last, now], s === 0); if (fee) found.get(`${n}|${k}|COMEDK code ${code}`).fee = fee; }
   else if (exam === 'mht') for (const [i, c, extra, cells] of data.rows) { const [n, type, code] = data.colleges[i], [k, field] = data.courses[c], degree = `CET code ${code}${extra ? `, choice ${extra}` : ''}`; for (const [s, now, last, before] of cells) add(n, type, k, degree, field, `${n}|${k}|${degree}`, [before, last, now], data.types[s & 31] === 'GOPEN'); }
   else if (exam === 'kcet') for (const [i, c, cells] of data.rows) { const [n, type, code] = data.colleges[i], [k, field] = data.courses[c]; for (const [s, now, last, before] of cells) add(n, type, k, `KEA code ${code}`, field, `${n}|${k}|KEA code ${code}`, [before, last, now], data.categories[s] === 'GMG'); }
   else for (const row of data.rows) {
@@ -323,7 +323,7 @@ export function readRank(text, most) { const t = String(text).replace(/[,\s]/g, 
 /** What's in a marks or percentile box: a number, null if it's empty, NaN if it can't be right. */
 export function readScore(text, most, decimals = 0) { const t = String(text ?? '').trim(); if (!t) return null; return (decimals ? new RegExp(`^\\d{1,3}(\\.\\d{0,${decimals}})?$`) : /^\d{1,3}$/).test(t) && +t <= most ? +t : NaN; }
 
-export const NO_FILTERS = { words: '', kinds: [], fields: [], courses: [], places: [], degrees: [], nirf: 0 };
+export const NO_FILTERS = { words: '', kinds: [], fields: [], courses: [], places: [], degrees: [], nirf: 0, fee: 0 };
 /** Keeps what matches every filter. `about(name)` gives a college's { place, nirf }. Ticking several things in one group means any of them. */
 export function narrow(list, filters, about = () => ({})) {
   const f = { ...NO_FILTERS, ...filters }, words = f.words.toLowerCase().split(/\s+/).filter(Boolean), any = (v, x) => !v.length || v.includes(x);
@@ -331,7 +331,7 @@ export function narrow(list, filters, about = () => ({})) {
     const info = about(o.institute) || {};
     return any(f.kinds, o.kind) && any(f.places, info.place) && any(f.degrees, o.degree)
       && ((!f.fields.length && !f.courses.length) || f.fields.includes(o.field) || f.courses.includes(o.course))
-      && (!f.nirf || (info.nirf && info.nirf <= f.nirf))
+      && (!f.nirf || (info.nirf && info.nirf <= f.nirf)) && (!f.fee || (o.fee && o.fee <= f.fee))
       && (!words.length || words.every((w) => `${o.institute} ${o.course} ${o.kind} ${o.degree} ${info.place || ''} ${info.also || ''}`.toLowerCase().includes(w)));
   });
 }
@@ -343,6 +343,7 @@ export const SORTS = {
   hard: ['Hardest to get first', (a, b) => (a.ratio ?? closingOf(a)[2]) - (b.ratio ?? closingOf(b)[2])],
   safe: ['Safest first', (a, b) => (b.ratio ?? closingOf(b)[2]) - (a.ratio ?? closingOf(a)[2])],
   nirf: ['Best NIRF rank first', (a, b, about) => (about(a.institute)?.nirf || 1e9) - (about(b.institute)?.nirf || 1e9)],
+  near: ['Nearest home first', (a, b, about) => (about(a.institute)?.km ?? 1e9) - (about(b.institute)?.km ?? 1e9)],
   easier: ['Got easier since 2025', (a, b) => shift(b) - shift(a)],
   name: ['College name, A to Z', (a, b) => a.institute.localeCompare(b.institute)],
 };

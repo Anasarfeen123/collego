@@ -30,6 +30,12 @@ Choose Engineering or Medical, then your exam. Each exam has a page of its own t
 - **Filters and sorting:** pick whole subjects or single courses, then narrow by state, type of college, NIRF rank or degree. Sort by how hard a seat is, NIRF rank, or how much easier it got since 2025.
 - **Colleges:** browse every college with its photos, a short introduction, facts, similar colleges, closing ranks and, for JEE, how each seat moved from round to round.
 - **My list:** put your choices in order, see which seat that list would have won in 2026, and compare up to four side by side.
+- **List check and what if:** warns when a list has nothing safe or a choice is stuck below a safe one, and shows how the list would have done at a better or worse rank.
+- **Freeze, float or slide:** pick the JoSAA seat you've been offered and see which choices above it opened up to your rank in 2026.
+- **Budget and distance:** COMEDK courses can be filtered by yearly fee, and JEE colleges sorted by how far they are from a city you pick (`public/home.js`). Distances are straight lines, for colleges whose place on the map we know.
+- **To share:** a picture of your best options, and a one-page summary for your family to print. Both are made in the browser.
+- **Branch guide and sources:** `public/branches.js` holds the introductions we wrote, and `public/sources.js` lists where every figure comes from. Change its row whenever a data file changes.
+- **Counting:** `public/usage.js` counts how the site is used without anything that identifies someone. It's off until `public/config.js` has a PostHog key.
 - **Starter list:** begin with up to 16 choices, from reaches to safe ones, then drag them into order, add notes and download them.
 - **Share your results:** send a link that shows your results without changing what the other person has saved.
 - **My ranks:** keep your rank for every exam in one place.
