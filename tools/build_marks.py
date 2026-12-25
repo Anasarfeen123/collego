@@ -6,7 +6,7 @@ Everything comes from official documents:
 - JEE Main: how many people sat it in either session, from NTA's result notices
 
 The one exception is JEE Main marks to percentile. NTA doesn't publish that, so data/jee-main-shifts.csv holds
-estimates made by other people after each result, with who made them. The README says how far they can be trusted.
+estimates made by other people after each result, with who made them. docs/data.md says how far they can be trusted.
 """
 import csv
 import json

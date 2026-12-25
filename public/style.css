@@ -345,12 +345,11 @@ body[data-busy]::before { content: ""; position: fixed; z-index: 30; inset: 0 0 
 
 /* ---------- the dark look ---------- */
 /* Only the named colours change. Anything on lime or orange keeps the light set, so its text stays dark. */
-:root[data-theme=dark] { color-scheme: dark; --ink: #f1f1ee; --ink-2: #adada8; --paper: #141414; --lift: #1e1e1e; --lift-2: #292929; --lime-soft: #1e1e1e; --rule: #3a3a3a; --warn: #3b2d14; --bad: #46211d; --grey: #2c2c2c; --tint-row: #1a1a1a; --good: #3d5210; --red: #ffa79f; --green: #bfe84a; --amber: #ffc878; --press: #fff; }
-:where([data-theme=dark]) :where(.exams a[aria-current], .bands [aria-pressed=true], .second:hover, .all:hover, .save:hover, .want:hover, .chips button, .picks :checked + span, .college em, .doors a:hover, .doors a:focus-visible, .parts span, .tag2, .how:not(.early, .few, .others), .day.now time, .main, .me, .pic.blank, .pic.logo, .crest, .google, i.likely, .tag.safe, .tag.likely, .top nav a[aria-current]) { --ink: #161616; --ink-2: #444; --paper: #fff; --lime-soft: #eefbc8; --rule: #d5dbdf; --press: #000; --green: #3f5f00; --red: #a3161f; --warn: #ffe5b8; --grey: #e8ecee; color: var(--ink); }
+:root[data-theme=dark] { color-scheme: dark; --ink: #f1f1ee; --ink-2: #adada8; --paper: #141414; --lift: #1e1e1e; --lift-2: #292929; --lime-soft: #26320d; --rule: #3a3a3a; --warn: #3b2d14; --bad: #46211d; --grey: #2c2c2c; --tint-row: #1a2010; --good: #465c0c; --red: #ffa79f; --green: #bfe84a; --amber: #ffc878; --press: #fff; }
+:where([data-theme=dark]) :where(.top, .home, .drawer header, .modal header, .banner > div, .banner.plain, .signin:not(.clash), .exams a[aria-current], .bands [aria-pressed=true], .second:hover, .all:hover, .save:hover, .want:hover, .chips button, .picks :checked + span, .college em, .doors a:hover, .doors a:focus-visible, .parts span, .tag2, .how:not(.early, .few, .others), .day.now time, .main, .me, .pic.blank, .pic.logo, .crest, .google, i.likely, .tag.safe, .tag.likely, .top nav a[aria-current]) { --ink: #161616; --ink-2: #444; --paper: #fff; --lime-soft: #eefbc8; --rule: #d5dbdf; --press: #000; --green: #3f5f00; --red: #a3161f; --warn: #ffe5b8; --grey: #e8ecee; color: var(--ink); }
 :where([data-theme=dark]) :where(.doors, .answer, .verdict, .next, .toast, .sides .door) { --ink: #292929; --paper: #fff; } :where([data-theme=dark]) :where(.exams) { --ink: #1e1e1e; --paper: #f1f1ee; }
-/* In the dark, lime marks what you can press or have picked. It never fills a whole part of the page. */
-:root[data-theme=dark] :is(.top, .home, .banner.plain) { background: var(--paper); color: var(--ink); } :root[data-theme=dark] :is(.drawer header, .modal header, .banner > div, .signin:not(.clash)) { background: var(--lift-2); color: var(--ink); }
-:root[data-theme=dark] :is(.main, .me) { background: var(--lime); color: #161616; } :root[data-theme=dark] .top { border-bottom: 1px solid var(--rule); }
+/* The header, the front page and name plates stay lime in the dark too. Solid lime is the main button; a lime outline is what you've picked. */
+:root[data-theme=dark] .main { background: var(--lime); color: #161616; } :root[data-theme=dark] .me { background: #161616; color: #fff; }
 .pills.small button { justify-content: center; }
 
 /* ---------- the front page: one place to start ---------- */
@@ -390,7 +389,7 @@ form:not([data-step]) .stepper { display: none; }
 /* "I have my" shares its name with a small lime tag, which was painting a strip behind it. */
 #how { background: none; border-radius: 0; padding: 0; font-size: inherit; font-weight: inherit; white-space: normal; } :root[data-theme=dark] .door small:not(.yours) { color: #e8ecee; }
 /* The front page's white panels go dark too. Its lime ones stay lime. */
-:root[data-theme=dark] :is(.lit, .go, .quick) { --paper: #1e1e1e; } :root[data-theme=dark] :is(.home, .extra) { border-color: var(--rule); }
+:root[data-theme=dark] :is(.lit, .go, .quick) { --ink: #f1f1ee; --ink-2: #adada8; --paper: #1e1e1e; --lime-soft: #26320d; --rule: #3a3a3a; --press: #fff; --green: #bfe84a; --red: #ffa79f; --warn: #3b2d14; --grey: #2c2c2c; color: var(--ink); } :root[data-theme=dark] :is(.home, .extra) { border-color: #161616; }
 .look[hidden] { display: none; }
 .after dl { display: block; } .offered li { max-width: 68ch; }
 #colleges .pills { position: relative; }
@@ -481,3 +480,15 @@ form:not([data-step]) .stepper { display: none; }
 .cards4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; } .cards4 a { display: block; color: inherit; text-decoration: none; transition: border-color .15s; } .cards4 a:hover { border-color: var(--ink); } .cards4 h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .3rem; } .cards4 p { margin: .7rem 0 0; line-height: 1.3; } .cards4 p > * { display: block; } .cards4 .tally { margin: 0; } .cards4 .tally b { display: inline; font-size: 1.5rem; } .cards4 small { color: var(--ink-2); }
 @media (max-width: 760px) { .choices li > .tag { justify-self: end; } }
 @media (max-width: 760px) { #college .links { grid-template-columns: repeat(2, minmax(0, 1fr)); } #college .links .second { min-width: 0; overflow-wrap: anywhere; } .facts dd { overflow-wrap: anywhere; } }
+/* The dark look: what you've picked, and the closed side of the chart */
+:root[data-theme=dark] :is(.modes :checked + span, .tabs [aria-pressed=true], .pills [aria-pressed=true], .taps [aria-pressed=true], .save[aria-pressed=true]) { color: #d6f774; }
+:root[data-theme=dark] :is(.modes :checked + span, .tabs [aria-pressed=true], .pills [aria-pressed=true])::before { background: #2c3b0e; box-shadow: inset 0 0 0 2px var(--lime); } :root[data-theme=dark] :is(.taps, .item, .course, .row) [aria-pressed=true]:is(.taps button, .save) { background: #2c3b0e; border-color: var(--lime); }
+:root[data-theme=dark] #start :is(.modes :checked + span, .pills [aria-pressed=true]) { color: #fff; } :root[data-theme=dark] #start :is(.modes :checked + span, .pills [aria-pressed=true])::before { background: #161616; box-shadow: none; }
+:root[data-theme=dark] .stage { background: linear-gradient(90deg, transparent var(--at), #161616 var(--at) calc(var(--at) + 4px), #1e1e1e calc(var(--at) + 4px)); } :root[data-theme=dark] .open.spot { --ink: #f1f1ee; --paper: #1e1e1e; }
+/* Room to breathe */
+.seats .line .row { grid-template-columns: minmax(0, 1fr) repeat(3, 4.6rem) 7.6rem; } .seats .line .tag { white-space: nowrap; } #college .fineprint + h2 { margin-top: 2.4rem; } #ranks .signin + p { margin-top: .7rem; } #support h1 + p { margin-top: .8rem; }
+.under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; } .under .note { margin: .4rem 0; }
+@media (min-width: 1000px) { #branchlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; align-items: start; } #branches > #branchlist { max-width: none; } #percentile:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 3.5rem; align-items: start; } #percentile > h1 { grid-column: 1 / -1; } #percentile > #shifts { grid-area: 2 / 2 / 4 / 3; grid-template-columns: minmax(0, 1fr); } #percentile #shifts > :first-child, #percentile #shifts > :first-child > h2:first-child { margin-top: 0; } }
+@media (max-width: 760px) { .seats .line .row { grid-template-columns: minmax(0, 1fr) repeat(3, max-content); } #colleges #lately { margin: .2rem 0 .3rem; } #lately .strip a { flex: none; max-width: 15rem; padding: .55rem .9rem; border-radius: 99px; } #lately .strip b { display: block; white-space: nowrap; text-overflow: ellipsis; font-size: .95rem; } #lately .strip small { display: none; } #colleges .pills { margin-top: .6rem; } #colleges .tools { margin-top: .7rem; } }
+@media (max-width: 760px) { .under { flex-wrap: nowrap; gap: .8rem; } .under .note { font-size: .9rem; } }
+:root[data-theme=dark] .go { border-color: #161616; }
