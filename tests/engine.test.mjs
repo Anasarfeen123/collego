@@ -1,3 +1,5 @@
+import { say } from '../public/lang.js';
+import { SEATS, PAPERS, advise, grantsFor } from '../public/seat.js';
 import test from 'node:test';
 import * as usage from '../public/usage.js';
 import assert from 'node:assert/strict';
@@ -269,7 +271,7 @@ test('engineering NIRF ranks are all from 2025, and no two colleges share one un
 });
 test('medical and dental NIRF ranks are all from 2025 and never mixed up', () => {
   const d = JSON.parse(readFileSync(new URL('../public/data/colleges.json', import.meta.url), 'utf8')).neet, ranked = Object.entries(d).filter(([, c]) => c.nirf);
-  for (const [dental, size, last] of [[false, 38, 50], [true, 28, 40]]) { const list = ranked.filter(([, c]) => !!c.dental === dental); assert.equal(list.length, size); assert.equal(new Set(list.map(([, c]) => c.nirf)).size, size); assert.ok(list.every(([n, c]) => c.year === 2025 && c.nirf <= last && /dent|D\.C\./i.test(n) === dental)); }
+  for (const [dental, size, last] of [[false, 38, 50], [true, 29, 40]]) { const list = ranked.filter(([, c]) => !!c.dental === dental); assert.equal(list.length, size); assert.equal(new Set(list.map(([, c]) => c.nirf)).size, size); assert.ok(list.every(([n, c]) => c.year === 2025 && c.nirf <= last && /dent|D\.C\.|Den Sci/i.test(n) === dental)); }
   assert.equal(d['Maulana Azad Institute of Dental Sciences, New Delhi'].nirf, 3);
   assert.equal(d['AIIMS, New Delhi'].nirf, 1); assert.equal(d['JIPMER Puducherry'].nirf, 4); assert.equal(d['Chettinad Hospital & Research Institute, Kanchipuram'].nirf, 49);
 });
@@ -290,3 +292,16 @@ test('a budget keeps only courses with a known fee inside it, and distances are 
   for (const [c, [a, b]] of Object.entries(CITIES)) assert.ok(a > 8 && a < 35 && b > 68 && b < 95, c);
   for (const [c, name] of [['Raipur', 'NIT Raipur'], ['Rourkela', 'NIT Rourkela'], ['Warangal', 'NIT Warangal'], ['Patna', 'NIT Patna'], ['Agartala', 'NIT Agartala'], ['Srinagar', 'NIT Srinagar'], ['Surat', 'SVNIT Surat'], ['Nagpur', 'VNIT Nagpur'], ['Bhopal', 'MANIT Bhopal'], ['Jaipur', 'MNIT Jaipur']]) { const at = places.jee[name]?.at; if (at) assert.ok(km(CITIES[c], at) <= 40, `${name} ${km(CITIES[c], at)}`); }
 });
+
+test('what to do with a seat follows each counselling\'s own rules', () => {
+  assert.equal(advise('main', 0, 1, 0)[0], 'Freeze'); assert.equal(advise('main', 0, 5, 2)[0], 'Float'); assert.equal(advise('main', 1, 5, 2, true)[0], 'Slide or float'); assert.equal(advise('main', 4, 5, 2)[0], 'Accept it');
+  assert.match(advise('mht', 0, 1, 0)[0], /by itself/); assert.equal(advise('mht', 0, 2, 1)[0], 'Accept and stay in'); assert.match(advise('mht', 1, 3, 2)[0], /by itself/); assert.match(advise('mht', 2, 6, 2)[0], /by itself/); assert.equal(advise('mht', 2, 7, 2)[0], 'Accept and stay in');
+  assert.equal(advise('kcet', 0, 4, 1)[0], 'Choice 2'); assert.match(advise('kcet', 1, 4, 1)[0], /^Choice 1/); assert.equal(advise('comedk', 2, 4, 1)[0], 'Accept & Freeze'); assert.equal(advise('neet', 2, 4, 1)[0], 'Join it');
+  for (const [id, s] of Object.entries(SEATS)) { assert.ok(PAPERS[id].all.length > 3, id); for (const [name, says, mind] of s.rounds) assert.ok(name && says.length && mind, id); }
+});
+test('scholarships are only hidden when something rules them out', () => {
+  const names = (m) => grantsFor(m).map((g) => g.name).join(); assert.match(names({ to: 'eng' }), /SC students.*ST students/); assert.doesNotMatch(names({ to: 'eng', cat: 'GEN' }), /SC students|ST students/);
+  assert.match(names({ to: 'eng', girl: true, income: 8 }), /Pragati/); assert.doesNotMatch(names({ to: 'eng', girl: true, income: 10 }), /Pragati/); assert.doesNotMatch(names({ to: 'med', girl: true }), /Pragati/); assert.doesNotMatch(names({ income: 6 }), /Central Sector/);
+});
+
+test('a translation keeps the spaces and leaves names alone', () => { const list = { 'My list': 'मेरी सूची' }; assert.equal(say(' My list ', list), ' मेरी सूची '); assert.equal(say('IIT Bombay', list), 'IIT Bombay'); assert.equal(say('  ', list), '  '); });

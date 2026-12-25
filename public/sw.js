@@ -1,6 +1,6 @@
 // Keeps a copy of whatever you've opened, so Collego still works with no signal. The network always wins when there is one.
-const NAME = 'collego-4', PHOTOS = 'collego-photos-1';
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(NAME).then((c) => c.addAll(['./', 'jee-main/', 'jee-advanced/', 'viteee/', 'kcet/', 'comedk/', 'mht-cet/', 'neet/', 'style.css', 'app.js', 'engine.js', 'exams.js', 'results.js', 'check.js', 'config.js', 'usage.js', 'card.js', 'home.js', 'branches.js', 'sources.js', 'names.js', 'icons.svg', 'icon.svg', 'fonts/bricolage.woff2', 'data/start.json', 'data/colleges.json'])).then(() => self.skipWaiting())); });
+const NAME = 'collego-6', PHOTOS = 'collego-photos-1';
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(NAME).then((c) => c.addAll(['./', 'jee-main/', 'jee-advanced/', 'viteee/', 'kcet/', 'comedk/', 'mht-cet/', 'neet/', 'style.css', 'app.js', 'engine.js', 'exams.js', 'results.js', 'check.js', 'config.js', 'usage.js', 'card.js', 'home.js', 'branches.js', 'sources.js', 'names.js', 'proper.js', 'seat.js', 'lang.js', 'theme.js', 'icons.svg', 'icon.svg', 'fonts/bricolage.woff2', 'data/start.json', 'data/colleges.json'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((all) => Promise.all(all.filter((k) => k.startsWith('collego-') && k !== NAME && k !== PHOTOS).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);

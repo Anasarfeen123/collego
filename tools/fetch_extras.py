@@ -63,12 +63,12 @@ rows, count = {}, {}
 def save():
     with open(ROOT / 'data/college-photos.csv', 'w', newline='') as g:
         w = csv.writer(g); w.writerow('title photo photo_by photo_license photo_page'.split()); w.writerows(rows[i] for i in sorted(rows))
-todo = []
+todo = []; skip = set((ROOT / 'data/photo-skip.txt').read_text().split())  # looked at and turned down
 for i, p in enumerate(picks):
     c = credit.get(p['file'])
     if not c: continue
     n = count[p['title']] = count.get(p['title'], 1) + 1; name = f"{slug(p['title'])}-{slug(p['file'].rsplit('.', 1)[0])[:24].strip('-') or n}"
-    if (ROOT / f'public/photos/{name}.webp').exists(): rows[i] = [p['title'], name, *c[1:]]
+    if name in skip or (ROOT / f'public/photos/{name}.webp').exists(): rows[i] = [p['title'], name, *c[1:]]
     else: todo.append((i, p, name, c))
 save(); print(len(rows), 'photos here,', len(todo), 'to fetch', flush=True)
 for i, p, name, c in [] if '--no-photos' in sys.argv else todo:

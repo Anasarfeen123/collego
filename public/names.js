@@ -1,3 +1,4 @@
+import { proper } from './proper.js';
 /** Other names people type for a college. The data uses official names, but students search for "rvce" and "nit trichy". */
 const TABLE = [
   [/^IIT Kharagpur/, 'iitkgp kgp'], [/^IIT Bombay/, 'iitb mumbai'], [/^IIT Madras/, 'iitm chennai'], [/^IIT Delhi/, 'iitd'], [/^IIT Kanpur/, 'iitk'], [/^IIT Roorkee/, 'iitr'], [/^IIT Guwahati/, 'iitg'], [/^IIT Hyderabad/, 'iith'], [/^IIT \(BHU\)/, 'iitbhu banaras'], [/^IIT \(ISM\)/, 'ism iitism'], [/^IISc/, 'indian institute of science bengaluru'],
@@ -10,9 +11,9 @@ const TABLE = [
 const CITY = [['bengaluru', 'bangalore'], ['mysuru', 'mysore'], ['mangaluru', 'mangalore'], ['belagavi', 'belgaum'], ['hubballi', 'hubli'], ['kalaburagi', 'gulbarga'], ['tumakuru', 'tumkur'], ['shivamogga', 'shimoga'], ['puducherry', 'pondicherry'], ['prayagraj', 'allahabad'], ['aurangabad', 'chhatrapati sambhajinga']];
 const known = new Map();
 /** Everything else a college is called, in lower case, to search along with its name. */
-export function also(name, place = '') {
+export function also(name, place = '') { // the tidy name too, so either spelling finds it
   const id = `${name}|${place}`; if (known.has(id)) return known.get(id);
-  const text = `${name} ${place}`.toLowerCase(), out = [...TABLE.filter(([is]) => is.test(name)).map(([, more]) => more), ...CITY.flatMap(([a, b]) => (text.includes(a) ? [b] : text.includes(b) ? [a] : []))].join(' ');
+  const text = `${name} ${place}`.toLowerCase(), out = [...TABLE.filter(([is]) => is.test(name)).map(([, more]) => more), ...CITY.flatMap(([a, b]) => (text.includes(a) ? [b] : text.includes(b) ? [a] : [])), proper(name) === name ? '' : proper(name).toLowerCase()].join(' ');
   known.set(id, out); return out;
 }
 /** Well-known colleges whose own admissions aren't here, so a search for one can say why. */

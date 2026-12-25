@@ -31,7 +31,7 @@ async function visit(name, path, size, act = async () => {}) {
   console.log(wrong.length ? 'FAILED' : 'ok', name, ...wrong.map((w) => `\n   ${w}`)); bad += wrong.length ? 1 : 0; await context.close();
 }
 const seen = (p, s) => p.locator(s).filter({ visible: true }).count(), text = (p, s) => p.locator(s).first().innerText();
-const ask = (exam, value, box = `#${exam}rank`) => async (p) => { await p.fill(box, value); await p.click(`#${exam}form button.main:not([type=button])`); await p.waitForSelector(`#${exam}out:not([hidden]) .report .panel, #${exam}out:not([hidden]) .item`); };
+const ask = (exam, value, box = `#${exam}rank`) => async (p) => { await p.fill(box, value); await p.click(`#${exam}form button.main:not([type=button])`); if (await p.$(`#${exam}form[data-step="2"]`)) await p.click(`#${exam}form button.main:not([type=button])`); await p.waitForSelector(`#${exam}out:not([hidden]) .report .panel, #${exam}out:not([hidden]) .item`); };
 const main = ask('main', '25000', '#mainranks input');
 
 for (const [size, w] of [[PHONE, 'phone'], [DESK, 'desktop'], [{ width: 320, height: 640 }, 'small phone']]) {
@@ -49,6 +49,42 @@ for (const [size, w] of [[PHONE, 'phone'], [DESK, 'desktop'], [{ width: 320, hei
 await visit('a college page leads into the app', 'college/kcet/pes-university-ring-road-campus-bengaluru/', PHONE, async (p) => { await p.click('a.main'); await p.waitForSelector('#college h1'); assert.match(await text(p, '#college h1'), /PES University, Ring Road/); });
 await visit('search knows what students call colleges', '', PHONE, async (p) => {
   for (const [q, want] of [['rvce', /R\.? V\.? College/i], ['bmsce', /B ?M ?S College/i], ['msrit', /Ramaiah Institute/], ['nitk', /NIT Karnataka/], ['iitb', /IIT Bombay/], ['pict', /Pune Institute of Computer/], ['mamc', /Maulana Azad Medical/], ['kmc manipal', /Kasturba.*Manipal/], ['nit trichy', /Tiruchirappalli/], ['vjti', /Jijabai/], ['aiims delhi', /AIIMS, New Delhi/], ['bits pilani', /BITSAT/], ['iiit hyderabad', /isn't on Collego yet/]]) { await p.fill('#seek', ''); await p.fill('#seek', q); await p.waitForTimeout(120); assert.match(await text(p, '#found li'), want, q); }
+});
+await visit('one clear start on the front page', '', PHONE, async (p) => {
+  await p.click('#quick .main'); assert.match(await text(p, '#quickoops'), /Type your rank/); assert.ok(await p.evaluate(() => document.querySelector('#quick .main').getBoundingClientRect().bottom < innerHeight - 60)); // on the first screen
+  await p.selectOption('#quickexam', 'neet'); await p.fill('#quickrank', '20000'); await p.click('#quick .main'); await p.waitForURL(/neet/); await p.waitForSelector('#neetout:not([hidden]) .panel');
+});
+await visit('a first visit on a phone asks one thing at a time', 'neet/', PHONE, async (p) => {
+  assert.equal(await p.isVisible('#neetcategory'), false); await p.click('#neetform .main'); assert.match(await text(p, '#neetoops'), /Type your rank/); await p.fill('#neetrank', '20000'); await p.click('#neetform .main'); assert.equal(await p.isVisible('#neetcategory'), true); assert.equal(await p.isVisible('#neetrank'), false);
+  await p.click('#neetform .stepper button'); assert.equal(await p.isVisible('#neetrank'), true); await p.click('#neetform .main'); await p.click('#neetform .main'); await p.waitForSelector('#neetout .panel'); assert.equal(await p.isVisible('#neetrank'), true); assert.equal(await p.isVisible('#neetcategory'), true);
+});
+await visit('medical and dental are kept apart', 'neet/#colleges', DESK, async (p) => {
+  await p.waitForSelector('.sideswitch'); assert.doesNotMatch(await text(p, '#browserows'), /Dental/); await p.click('.sideswitch button:nth-child(2)'); await p.waitForTimeout(400); assert.match(await text(p, '#browserows'), /Maulana Azad Institute of Dental/); assert.doesNotMatch(await text(p, '#browserows'), /Sce\.|Hospt/);
+  await p.click('.sideswitch button:nth-child(1)'); await p.fill('#browsetools input', 'saveetha dental'); await p.waitForTimeout(500); assert.match(await text(p, '#browserows'), /Saveetha Dental College/); // found on the other side
+});
+// What a degree costs, the placement paper, and what KCET's answers mean.
+for (const [on, size] of [['desktop', DESK], ['phone', PHONE]]) {
+  await visit(`what a degree costs, ${on}`, `comedk/#college/comedk/${encodeURIComponent('R V College of Engineering, Bengaluru')}`, size, async (p) => {
+    await p.waitForSelector('.whole'); const before = await text(p, '.whole .sumup'); assert.match(before, /₹[\d,]+\s+in fees for four years/); await p.fill('.whole input', '90,000'); const after = await text(p, '.whole .sumup'); assert.match(after, /₹3,60,000 for the hostel/);
+    const rupees = (s) => +s.match(/₹([\d,]+)/)[1].replace(/,/g, ''); assert.equal(rupees(after) - rupees(before), 360000); assert.equal(await p.locator('.links a:has-text("Placements")').count(), 0); // NIRF doesn't rank it
+    await p.goto(`${B}comedk/#college/comedk/${encodeURIComponent('M.S. Ramaiah Institute of Technology, Bengaluru')}`); await p.reload(); assert.match(await p.getAttribute('.links a:has-text("Placements")', 'href'), /nirfindia\.org\/.*\.pdf$/);
+  });
+  await visit(`a KCET seat, round by round, ${on}`, 'kcet/', size, async (p) => { await ask('kcet', '15000')(p); await p.locator('#kcetout button', { hasText: 'Start my list' }).first().click(); await p.goto(`${B}kcet/#list`); await p.click('.after summary'); await p.selectOption('.offered label:nth-of-type(2) select', { index: 8 }); assert.match(await text(p, '.offeransw'), /^Choice/); });
+  await visit(`a direct link opens at the top, ${on}`, '#dates', size, async (p) => { await p.waitForTimeout(500); assert.equal(await p.evaluate(() => scrollY), 0); });
+}
+for (const [on, size] of [['desktop', DESK], ['phone', PHONE]]) await visit(`after your result, ${on}`, 'neet/#after', size, async (p) => {
+  await p.waitForSelector('#afterbody .round'); assert.match(await text(p, '#afterbody'), /free exit/); assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  await p.click('#aftertabs button:nth-child(2)'); await p.waitForTimeout(300); await p.click('.tocarry label'); assert.match(await text(p, '.readycount'), /^1 of/); await p.reload(); await p.waitForSelector('.tocarry'); assert.match(await text(p, '.readycount'), /^1 of/);
+  await p.click('#aftertabs button:nth-child(3)'); await p.waitForSelector('.grant'); const n = await p.locator('.grant').count(); await p.selectOption('.mine label:nth-child(2) select', { label: 'Above ₹10 lakh' }); await p.waitForTimeout(200); assert.ok(await p.locator('.grant').count() < n);
+  assert.equal(await p.evaluate(() => Object.entries(localStorage).some(([k, v]) => k !== 'collego-money' && /"income"/.test(v))), false); assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+});
+await visit('the dark look can be read', 'neet/', DESK, async (p) => {
+  await p.selectOption('#look', 'dark'); await ask('neet', '20000')(p); assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), 'dark'); await p.waitForTimeout(600);
+  const dim = await p.evaluate(() => { // every piece of text against the nearest solid colour behind it
+    const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; }, rgb = (s) => (s.match(/[\d.]+/g) || []).map(Number), bad = [];
+    for (const n of document.querySelectorAll('body *')) { if (![...n.childNodes].some((c) => c.nodeType === 3 && c.data.trim()) || !n.getClientRects().length || n.closest('.pic, .door, [disabled], .unseen, [aria-pressed=true], .modes, .tabs')) continue; let b = n, back = null; while (b && !back) { const s = getComputedStyle(b), c = rgb(s.backgroundColor); if (s.backgroundImage !== 'none' && !/^linear-gradient\(rgb\((\d+), (\d+), (\d+)\), rgb\(\1/.test(s.backgroundImage)) break; if (c.length === 3 || c[3] === 1) back = c; b = b.parentElement; } if (!back) continue; const a = lum(rgb(getComputedStyle(n).color).slice(0, 3)), z = lum(back.slice(0, 3)), r = (Math.max(a, z) + .05) / (Math.min(a, z) + .05); if (r < 4.4) bad.push(`${n.textContent.trim().slice(0, 30)} ${r.toFixed(1)}`); }
+    return [...new Set(bad)].slice(0, 8);
+  }); assert.deepEqual(dim, []);
 });
 await visit('front page takes percentile and marks', '', DESK, async (p) => {
   const pick = async (exam, how, value) => { await p.check(`#pick input[value=${exam}]`, { force: true }); await p.waitForTimeout(250); await p.check(`#how input[value=${how}]`, { force: true }); await p.waitForTimeout(250); await p.fill('#startrank', value); assert.match(await text(p, '#asknote'), /rank [\d,]+/i, `${exam} ${how}`); };
@@ -91,8 +127,8 @@ await visit('the tab bar stays above everything', '#colleges', PHONE, async (p) 
   await p.waitForSelector('#browserows .college'); for (const y of [300, 700, 1100, 1500]) { await p.evaluate((n) => scrollTo({ top: n, behavior: 'instant' }), y); assert.ok(await p.evaluate(() => [40, 130, 230, 340].every((x) => document.elementFromPoint(x, innerHeight - 25)?.closest('.top nav'))), `covered at ${y}`); }
 });
 for (const [exam, slug] of [['main', 'jee-main'], ['advanced', 'jee-advanced'], ['neet', 'neet'], ['kcet', 'kcet'], ['comedk', 'comedk'], ['mht', 'mht-cet']]) await visit(`every type of ${slug} college opens`, `${slug}/`, DESK, async (p) => {
-  const names = await p.evaluate(async (id) => { const { catalog, unpack } = await import(new URL('../engine.js', location.href)), split = ['mht', 'kcet'].includes(id), d = await (await fetch(`../data/${split ? `${id}-now` : { main: 'josaa', advanced: 'josaa' }[id] || id}.json`)).json(), by = {}; for (const o of catalog(id, split ? unpack(d) : d)) { by[o.kind] ??= new Set(); if (by[o.kind].size < 3) by[o.kind].add(o.institute); } return Object.values(by).flatMap((s) => [...s]); }, exam);
-  assert.ok(names.length > 0); for (const n of names) { await p.evaluate(([e, x]) => { location.hash = `college/${e}/${encodeURIComponent(x)}`; }, [exam, n]); await p.waitForFunction((x) => document.querySelector('#college:not([hidden]) h1')?.textContent === x && document.querySelector('#college .course'), n); }
+  const names = await p.evaluate(async (id) => { const { catalog, unpack } = await import(new URL('../engine.js', location.href)), { proper } = await import(new URL('../proper.js', location.href)), split = ['mht', 'kcet'].includes(id), d = await (await fetch(`../data/${split ? `${id}-now` : { main: 'josaa', advanced: 'josaa' }[id] || id}.json`)).json(), by = {}; for (const o of catalog(id, split ? unpack(d) : d)) { by[o.kind] ??= new Set(); if (by[o.kind].size < 3) by[o.kind].add(o.institute); } return Object.values(by).flatMap((s) => [...s].map((n) => [n, proper(n)])); }, exam);
+  assert.ok(names.length > 0); for (const [n, shown] of names) { await p.evaluate(([e, x]) => { location.hash = `college/${e}/${encodeURIComponent(x)}`; }, [exam, n]); await p.waitForFunction((x) => document.querySelector('#college:not([hidden]) h1')?.textContent === x && document.querySelector('#college .course'), shown); }
 });
 for (const size of [PHONE, DESK]) {
   const on = size === PHONE ? 'phone' : 'desktop';
@@ -115,7 +151,7 @@ for (const width of [360, 1366]) await visit(`nothing overlaps in a long list, $
 for (const size of [PHONE, DESK]) {
   const on = size === PHONE ? 'phone' : 'desktop', list = async (p) => { await ask('main', '24681', '#mainranks input')(p); await p.click('.starter button'); await p.evaluate(() => { location.hash = 'list'; }); await p.waitForSelector('.whatif input'); };
   await visit(`idea: what if your rank changed, ${on}`, 'jee-main/', size, async (p) => { await list(p); const was = await text(p, '.verdict'), set = (v) => p.locator('.whatif input').evaluate((i, x) => { i.value = x; i.dispatchEvent(new Event('input')); }, v); await set(-50); await p.waitForFunction((w) => document.querySelector('.verdict').innerText !== w, was); assert.match(await text(p, '.verdict'), /At that rank/); assert.match(await text(p, '.whatif output'), /50% better/); await p.click('.whatif button'); await p.waitForFunction((w) => document.querySelector('.verdict').innerText === w, was); });
-  await visit(`idea: freeze, float or slide, ${on}`, 'jee-main/', size, async (p) => { await list(p); await p.click('.after summary'); await p.selectOption('.offered select', '0'); assert.match(await text(p, '.offeransw'), /^Freeze/); await p.selectOption('.offered select', { index: 14 }); assert.ok(await seen(p, '.offered li') > 5); });
+  await visit(`idea: freeze, float or slide, ${on}`, 'jee-main/', size, async (p) => { await list(p); await p.click('.after summary'); await p.selectOption('.offered label:nth-of-type(2) select', '0'); assert.match(await text(p, '.offeransw'), /^Freeze/); await p.selectOption('.offered label:nth-of-type(2) select', { index: 14 }); assert.ok(await seen(p, '.offered li') > 5); });
   await visit(`idea: a summary for the family, ${on}`, 'jee-main/', size, async (p) => { await list(p); await p.click('#lists a[href="#summary/main"]'); await p.waitForSelector('#summarybody .plain'); assert.match(await text(p, '#summarybody'), /rank 24,681/); assert.ok(await seen(p, '#summarybody .plain') === 3); });
   await visit(`idea: branch guide, ${on}`, '#branches', size, async (p) => { assert.equal(await seen(p, '.branch2'), 10); await p.click('.branch2 summary'); assert.ok(await seen(p, '.branch2 dd') === 4); });
   await visit(`idea: nearest home first, ${on}`, 'jee-main/', size, async (p) => {
@@ -123,7 +159,7 @@ for (const size of [PHONE, DESK]) {
     const far = await p.locator('#mainrows .where').evaluateAll((l) => l.map((x) => +(x.textContent.match(/([\d,]+) km/)?.[1] || '99999').replace(',', ''))); assert.deepEqual(far, [...far].sort((a, b) => a - b));
     await p.evaluate(() => { location.hash = 'college/main/NIT%20Warangal'; }); await p.waitForSelector('#college .facts'); assert.match(await text(p, '#college .facts'), /km from Pune/);
   });
-  await visit(`idea: a budget for COMEDK, ${on}`, 'comedk/', size, async (p) => { await p.fill('#comedkrank', '20000'); await p.keyboard.press('Enter'); await p.waitForSelector('#comedkreport .panel'); if (size === PHONE) await p.click('.tabs button:nth-child(2)'); const n = await text(p, '#comedkfor'); await p.click('#comedktools .filter'); await p.locator('#drawer label', { hasText: '₹2 lakh' }).click(); await p.locator('#drawer .main').click(); await p.waitForFunction((x) => document.querySelector('#comedkfor').innerText !== x, n); assert.match(await text(p, '#comedktools .chips'), /2,00,000/); });
+  await visit(`idea: a budget for COMEDK, ${on}`, 'comedk/', size, async (p) => { await ask('comedk', '20000')(p); if (size === PHONE) await p.click('.tabs button:nth-child(2)'); const n = await text(p, '#comedkfor'); await p.click('#comedktools .filter'); await p.locator('#drawer label', { hasText: '₹2 lakh' }).click(); await p.locator('#drawer .main').click(); await p.waitForFunction((x) => document.querySelector('#comedkfor').innerText !== x, n); assert.match(await text(p, '#comedktools .chips'), /2,00,000/); });
 }
 await visit('our own machines are never counted', 'jee-main/#privacy', DESK, async (p) => { const sent = []; p.on('request', (r) => { if (r.url().includes('posthog')) sent.push(r.url()); }); assert.ok(await p.isVisible('#notcounted')); await p.evaluate(() => { location.hash = ''; }); await ask('main', '24681', '#mainranks input')(p); await p.waitForTimeout(4500); assert.equal(sent.length, 0); });
 for (const no of [false, true]) await visit(no ? 'someone who says no is not counted' : 'counting never sends a rank, a list or an address', 'jee-main/#privacy', DESK, async (p) => {

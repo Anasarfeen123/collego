@@ -52,6 +52,17 @@ export const FEES = {
     note: 'Each NIT adds its own charges for exams, the hostel and food. IIITs and other colleges set their own fees, and many charge more.',
     small: ['We read two NITs\' own lists for 2026-27 and they agree. Check your college\'s list too. Source: ', 'https://nitsikkim.ac.in/documents/Fee%20Structure/2026_April/B.Tech.%20Fee%20structure%20for%20Academic%20Year%202026-27.pdf', 'NIT Sikkim', 'https://www.nituk.ac.in/uploads/topics/Fees%20structure%20-%20B.Tech%202026%20batch%20(1).pdf', 'NIT Uttarakhand'] },
 };
+FEES.advanced = { title: 'What tuition costs at an IIT', heads: ['Who you are', 'Tuition for a year'], rows: [['Most students', '₹2,00,000'], ['SC, ST or PwD, any income', 'Nothing']],
+  note: 'Tuition is ₹1,00,000 a semester. IIT Bombay adds about ₹8,150 a semester in other fees, and ₹16,000 once when you join. Many IITs also cut or drop tuition for families with low incomes, so ask yours.',
+  small: ['IIT Bombay\'s fees for students who joined in 2026. Other IITs\' extra fees differ. Source: ', 'https://acad.iitb.ac.in/sites/default/files/Fee_Circular_for_UG_New_Entrants_2026-2027.pdf', 'IIT Bombay\'s circular'] };
+/** Yearly fees to pick from when adding up a whole degree. COMEDK's come from each course instead. */
+export const YEARLY = {
+  main: [['Family income above ₹5 lakh', 125000], ['₹1 lakh to ₹5 lakh', 41670], ['Below ₹1 lakh, or SC, ST or PwD', 0]],
+  advanced: [['Most students', 216300], ['SC, ST or PwD', 16300]],
+  kcet: [['Government college', 47100], ['Government, for mechanical, civil, automobile, textile or silk', 29985], ['Private college, lower fee', 120320], ['Private college, higher fee', 130320], ['UVCE', 56500], ['Fee waiver seat (SNQ) at a private college', 32320]],
+};
+/** What a year in the hostel costs, with food, to give people an idea. From each college's own 2026-27 list. */
+export const HOSTELS = [['NIT Calicut', 90000, 'https://nitc.ac.in/imgserver/uploads/attachments/hostel-fee-structure-2026-27-ay_2a4d4e68-3576-4409-8b73-07945b3029ee_0.pdf'], ['NIT Trichy', 104700, 'https://nitt.edu/home/students/facilitiesnservices/hostelsnmess/HOSTEL_FEES_ODD_SEM_2026-27_UG_FY.pdf']];
 /** Today in India, like '2026-12-23', whatever the visitor's own time zone. */
 export const today = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(now);
 export const daysTo = (day, from) => Math.round((Date.parse(day) - Date.parse(from)) / 864e5);
