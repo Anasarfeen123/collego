@@ -1,7 +1,9 @@
-import { addPast, unpack, CHANCES, FULL, MHT_GROUPS, MOST, NO_FILTERS, SORTS, advancedRank, catalog, comedkOptions, estimated, kcetOptions, kcetScore, mainRank, marksFor, mhtOptions, mhtRank, narrow, neetOptions, neetRank, options, order, readRank, readScore, roughly, seatsAt, shift, shiftPercentile, vitOptions, vitPick, VIT_CHANCES, VIT_FEES, VIT_SORTS, PHASES, phaseOf, wouldGet } from './engine.js';
+import { addPast, band as bandAt, checkList, unpack, CHANCES, FULL, MHT_GROUPS, MOST, NO_FILTERS, SORTS, advancedRank, catalog, comedkOptions, estimated, kcetOptions, kcetScore, mainRank, marksFor, mhtOptions, mhtRank, narrow, neetOptions, neetRank, options, order, readRank, readScore, roughly, seatsAt, shift, shiftPercentile, vitOptions, vitPick, VIT_CHANCES, VIT_FEES, VIT_SORTS, PHASES, phaseOf, wouldGet } from './engine.js';
 
 import * as community from './results.js';
 import * as usage from './usage.js';
+import { draw as drawCard } from './card.js';
+import { STANDING, SOURCES } from './sources.js';
 import { FEES, CHECKED, GUIDES, coming, daysTo, today } from './exams.js';
 import { also, away as notHere } from './names.js';
 
@@ -282,7 +284,30 @@ function shareBox(id) {
   const box = el('details', { className: 'sharer' }, el('summary', {}, icon('share'), 'Share these results')), says = el('p');
   const link = () => { const q = new URLSearchParams(); if (boards[id]?.one || id === 'vit') q.set('rank', you[id]); else for (const k of JEE_RANKS) if (ranksFor(id)[k]) q.set(k, ranksFor(id)[k]); for (const k of SHARED[id]) if (you[k]) q.set(k, you[k] === true ? 1 : you[k]); return `${at(`${SLUGS[id]}/`)}#see?${q}`; };
   box.ontoggle = () => { if (!box.open) return; const has = [boards[id] ? boards[id].rank() : `rank ${num(you.vit)}`, ...SHARED[id].filter((k) => you[k]).map((k) => { const b = $(k === 'category' || k === 'state' || k === 'female' || k === 'pwd' ? id + k : k); return b.type === 'checkbox' ? b.parentNode.textContent.trim().replace('Include ', '') : b.selectedOptions[0]?.textContent; })].filter(Boolean); says.textContent = `Anyone with the link can see: ${has.join(', ')}. Your list and other exams aren't in it.`; };
-  box.append(says, el('button', { type: 'button', className: 'second', textContent: 'Share the link', onclick: () => shareThis(HOME, link()) })); return box;
+  box.append(says, el('button', { type: 'button', className: 'second', textContent: 'Share the link', onclick: () => shareThis(HOME, link()) }), ...(boards[id] ? [' ', el('button', { type: 'button', className: 'second', textContent: 'Make a picture', onclick: () => openCard(boards[id]) })] : [])); return box;
+}
+/** Shows the picture first, so you see exactly what you'd be sending. Your rank is only on it if you tick the box. */
+async function openCard(board) {
+  const box = $('cardbox'), shown = el('img', { alt: `Your best ${board.name} options as a picture`, width: 1080, height: 1350 }), tick = el('input', { type: 'checkbox' }), go = el('button', { type: 'button', className: 'main', textContent: 'Send it' }), keep = el('a', { className: 'second', textContent: 'Save the picture', download: 'my-colleges.png' }); let file, url = '';
+  const paint = async () => {
+    const n = board.all.filter((o) => o.band === 'safe').length; file = await drawCard({ exam: board.name, rank: tick.checked ? board.rank().replace(/rank /, '') : '', more: n ? `${num(n)} safe ${n === 1 ? 'course' : 'courses'} in all` : 'See what yours could get', picks: board.picks.map((o) => ({ college: o.institute, course: o.course, chance: bandName(board.id, o.band) })) });
+    if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(file); shown.src = keep.href = url; go.hidden = !navigator.canShare?.({ files: [file] });
+  };
+  if (!board.picks?.length) { toast('There\'s nothing close to your rank to show yet'); return; }
+  const shut = () => { box.close(); URL.revokeObjectURL(url); }; tick.onchange = paint; await paint();
+  go.onclick = async () => { try { await navigator.share({ files: [file], text: `See what your rank could get you: ${at(`${SLUGS[board.id]}/`)}` }); usage.saw('shared', { what: 'picture' }); } catch (e) { if (e.name !== 'AbortError') toast('That didn\'t work. Save the picture and send it yourself.'); } }; keep.onclick = () => usage.saw('shared', { what: 'saved picture' });
+  box.replaceChildren(el('header', {}, el('h2', { id: 'cardtitle', textContent: 'Your picture' }), el('button', { type: 'button', className: 'shut', textContent: 'Close', onclick: shut })), el('div', { className: 'body' }, shown, el('label', { className: 'tick' }, tick, 'Show my rank on it'), el('div', { className: 'links' }, go, keep)));
+  box.onclick = (e) => { if (e.target === box) shut(); }; box.showModal(); move(box, { opacity: [0, 1], transform: ['translateY(24px)', 'none'] }, { duration: 300 });
+}
+/** One tap to say if the results helped. Only there when we can hear the answer. */
+function helped(id) {
+  if (!usage.counted || usage.refused() || $(`${id}out`).querySelector('.helped')) return;
+  const box = el('div', { className: 'helped' }, el('span', { textContent: 'Did this help?' }), ...['Yes', 'Not really'].map((t) => el('button', { type: 'button', className: 'second', textContent: t, onclick: () => { usage.saw('helped', { exam: id, answer: t }); box.replaceChildren(el('span', { textContent: t === 'Yes' ? 'Good to hear. Thanks for telling us.' : 'Thanks for telling us.' }), ...(t === 'Yes' ? [] : [' ', mistake(`${EXAMS[id].name} results`, 'Tell us what was missing')])); } }))); $(`${id}out`).append(box);
+}
+/** Where the data comes from, one table for each kind. */
+function drawSources() {
+  if ($('sourcelist').childElementCount) return;
+  $('sourcelist').append(...SOURCES.map(([title, rows]) => el('section', {}, el('h2', { textContent: title }), el('ul', { className: 'sources' }, ...rows.map(([what, who, href, covers, how]) => el('li', {}, el('b', { textContent: what }), el('span', { className: `how ${how}`, textContent: STANDING[how] }), el('p', {}, 'From ', href ? el('a', { href, target: '_blank', rel: 'noopener', textContent: who }) : who, `. ${covers}.`)))))));
 }
 /** A balanced first list: some reaches, some even chances and enough safe ones, never more than two from one college. */
 function starter(board) {
@@ -341,6 +366,7 @@ function drawReport(board) {
   const groupOf = (o) => (id === 'neet' ? `${o.course}|${{ iit: 1, nit: 0, other: 2 }[o.kind]}` : o.field), names = [...new Set(all.map(groupOf))].filter((k) => k !== 'other' && k !== 'Other');
   const best = (k, bands) => order(all.filter((o) => groupOf(o) === k && bands.includes(o.band)), 'hard')[0];
   const picks = names.map((k) => [k, best(k, ['safe']), best(k, ['close', 'reach'])]).filter(([, a, b]) => a || b).sort((a, b) => (a[1]?.best.closing[2] || 1e9) - (b[1]?.best.closing[2] || 1e9)).slice(0, 7);
+  board.picks = picks.map(([, a, b]) => a || b).slice(0, 5);
   const seat = (o, none) => (o ? el('a', { href: collegeLink(id, o.institute) }, el('b', { textContent: o.institute }), el('small', { textContent: id === 'neet' ? `Closed at ${num(o.best.closing[2])}` : `${o.course}, closed at ${num(o.best.closing[2])}` })) : el('span', { className: 'none', textContent: none }));
   const main = ranksFor(board.one ? 'main' : id), rank = board.one ? you[id] : main.category || main.crl || main.pwd || main.openpwd;
   const rows = either(id, rank).map(([r, text]) => { const open = (r === rank ? all : board.find(board.data, r / rank)).filter((o) => isOpen(o)); return { rank: r, text, n: open.length }; });
@@ -422,6 +448,7 @@ async function results(board, go = false) {
 }
 /** What people ask for: the exam, a wide band of ranks, and how they gave it. Category and state go separately, so they can't be put back together with the rest. */
 function countResults(id, rank, more = {}) {
+  helped(id);
   if (viewing) { usage.saw('opened shared results', { exam: id }); return; }
   usage.saw('results', { exam: id, ranks: usage.band(rank), gave: mode(id), ...more });
   usage.alone('category', { exam: id, category: { neet: you.neetcategory, kcet: you.kcetcategory, comedk: you.comedkcategory, mht: you.mhtcategory, vit: '' }[id] ?? you.category }); if (id === 'main') usage.alone('state', { state: you.state || 'not given' });
@@ -723,7 +750,7 @@ function oneList({ name, list: key, from, coded }) {
   if (!ready.length) parts.push(el('p', { className: 'advice' }, el('a', { href: examHref(from[0]), textContent: `Add your ${name} rank` }), ' to see which of these you\'d have got.'));
   else {
     parts.push(el('div', { className: 'verdict' }, isVit ? 'Going by 2025 reports, you\'d probably get' : 'In 2026, this list would have got you', el('strong', { textContent: got ? `${got.institute}, ${got.course}` : 'No seat' }), got ? `Your choice ${won + 1} of ${list.length}` : isVit ? 'None of these looks likely at your rank. Add some from the Likely group.' : 'Every choice closed before your rank. Add some from the Safe group.'));
-    if (got && !isVit && !list.some((o) => o?.band === 'safe')) parts.push(el('p', { className: 'advice', textContent: 'None of these is safe. Add a few from the Safe group to the bottom of your list.' }));
+    if (!isVit) parts.push(listCheck(list));
   }
   parts.push(el('p', { className: 'advice', textContent: 'Put the one you want most at the top, even if it\'s a long shot. It doesn\'t hurt the ones below.' }));
   const id = `choices-${name}`, move = async (i, by) => { [keys[i], keys[i + by]] = [keys[i + by], keys[i]]; save(); await drawList(); $(id).children[i + by].querySelector(`[data-by="${by}"]:not(:disabled), [data-by]:not(:disabled)`)?.focus(); };
@@ -745,7 +772,7 @@ function oneList({ name, list: key, from, coded }) {
   };
   parts.push(el('ol', { className: 'choices', id }, ...list.map((o, i) => {
     const [title, course, extra] = keys[i].split('|'), up = button('↑', `Move ${title} up`, () => move(i, -1), i === 0), down = button('↓', `Move ${title} down`, () => move(i, 1), i === list.length - 1); up.dataset.by = -1; down.dataset.by = 1;
-    return keyed(keys[i], { className: i === won ? 'won' : '' }, el('span', { className: 'n' }, grip(i), String(i + 1)), el('span', {}, el('a', { href: isVit ? examHref('vit') : collegeLink(from[0] === 'main' && title.startsWith('II') && places.jee[title] && all.find((x) => x.institute === title)?.kind === 'iit' ? 'advanced' : from[0], title), textContent: title }), el('small', { textContent: coded || isVit ? `${course}, ${extra}` : course }), noteBox(noteOf(keys[i]), title, (t) => keepNote(keys[i], t))), el('span', { textContent: !ready.length ? '' : o ? bandName(from[0], o.band) || 'Very unlikely' : 'Not open to you' }),
+    return keyed(keys[i], { className: i === won ? 'won' : '' }, el('span', { className: 'n' }, grip(i), String(i + 1)), el('span', {}, el('a', { href: isVit ? examHref('vit') : collegeLink(from[0] === 'main' && title.startsWith('II') && places.jee[title] && all.find((x) => x.institute === title)?.kind === 'iit' ? 'advanced' : from[0], title), textContent: title }), el('small', { textContent: coded || isVit ? `${course}, ${extra}` : course }), noteBox(noteOf(keys[i]), title, (t) => keepNote(keys[i], t))), el('span', { className: `tag ${ready.length && o?.band ? o.band : ''}`, textContent: !ready.length ? '' : o ? bandName(from[0], o.band) || 'Very unlikely' : 'Not open to you' }),
       el('span', { className: 'moves' }, up, down, button('Remove', `Remove ${title}`, () => take(i))));
   })));
   const advice = lookup[from[0]].advice; if (advice) parts.push(el('p', { className: 'advice', textContent: advice }));
@@ -760,6 +787,12 @@ function oneList({ name, list: key, from, coded }) {
   if (name === 'JEE') parts.push(after());
   return el('section', { className: 'board' }, ...parts);
 }
+/** The list check, in words. */
+function listCheck(list) {
+  const which = (a) => `${a.length === 1 ? 'Choice' : 'Choices'} ${a.slice(0, 6).join(', ').replace(/, ([^,]*)$/, ' and $1')}${a.length > 6 ? ` and ${a.length - 6} more` : ''}`, found = checkList(list);
+  const say = { nosafe: () => ['Nothing here is safe', 'Every choice could close before your rank. Add a few from the Safe group at the bottom.'], closed: (f) => [`${which(f.at)} ${f.at.length === 1 ? 'is' : 'are'} very unlikely`, 'They closed well before your rank or aren\'t open to your category. Keep them only if there\'s room.'], hidden: (f) => [`${which(f.at)} may never get a turn`, `Choice ${f.after} is safe, so you'd very likely get that first. If you want ${f.at.length === 1 ? 'this one' : 'these'} more, move ${f.at.length === 1 ? 'it' : 'them'} above it.`], short: (f) => [`Only ${f.n} ${f.n === 1 ? 'choice' : 'choices'} so far`, 'A longer list doesn\'t hurt the choices at the top, and it leaves you less to chance.'] };
+  return el('div', { className: `check${found.length ? '' : ' fine'}` }, el('h3', { textContent: found.length ? 'Check your list' : 'Your list looks sensible' }), found.length ? el('ul', {}, ...found.map((f) => { const [a, b] = say[f.kind](f); return el('li', {}, el('b', { textContent: a }), ` ${b}`); })) : el('p', { textContent: 'It has safe choices, and nothing hard to get is stuck below them. Only you can say if the order is what you want.' }));
+}
 /** A short note to yourself on one choice. */
 function noteBox(text, title, keep) {
   const box = el('span', { className: 'jot' }), open = () => { const input = el('input', { value: text, maxLength: 160, placeholder: 'Fees, distance, who to ask' }); input.setAttribute('aria-label', `Note on ${title}`); let over = false; const done = () => { if (over) return; over = true; text = input.value.trim(); keep(text); shut(); }; input.onblur = done; input.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); done(); box.querySelector('button').focus(); } }; box.replaceChildren(input); input.focus(); };
@@ -769,11 +802,11 @@ function noteBox(text, title, keep) {
 /** Up to four choices side by side. */
 const comparing = {};
 function compare(name, keys, list, from) {
-  const on = (comparing[name] ??= keys.slice(0, Math.min(keys.length, 3))).filter((k) => keys.includes(k)); comparing[name] = on;
-  const info = (k) => places[group(from[0])][k.split('|')[0]] || {}, box = el('div', { className: 'compare' });
+  const on = (comparing[name] ??= keys.slice(0, Math.min(keys.length, 3))).filter((k) => keys.includes(k)); comparing[name] = on; // folded away, because the list itself matters more
+  const info = (k) => places[group(from[0])][k.split('|')[0]] || {}, box = el('details', { className: 'compare', open: !!comparing.open, ontoggle: (e) => { comparing.open = e.target.open; } });
   const lines = [['Chance', (k, o) => (o ? bandName(from[0], o.band) || 'Very unlikely' : 'Unknown')], ['2026 closing rank', (k, o) => (o ? num(o.best.closing[2]) : '')], ['2025', (k, o) => (o?.best.closing[1] ? num(o.best.closing[1]) : '')], ['2024', (k, o) => (o?.best.closing[0] ? num(o.best.closing[0]) : '')], [whereWord(from[0]), (k) => info(k).place], ['NIRF rank', (k) => (info(k).nirf ? `${info(k).nirf} in ${info(k).year}` : '')], ['Founded', (k) => info(k).founded]];
   const cells = lines.map(([t, f]) => [t, on.map((k) => f(k, list[keys.indexOf(k)]) || 'Not known')]).filter(([, v]) => v.some((x) => x !== 'Not known'));
-  box.append(el('h3', { textContent: 'Side by side' }), el('div', { className: 'picks' }, ...keys.map((k) => { const [a, c] = k.split('|'), input = el('input', { type: 'checkbox', checked: on.includes(k), disabled: !on.includes(k) && on.length > 3, onchange: () => { comparing[name] = input.checked ? [...on, k] : on.filter((x) => x !== k); const fresh = compare(name, keys, list, from); box.replaceWith(fresh); fresh.querySelectorAll('.picks input')[keys.indexOf(k)].focus(); } }); return el('label', {}, input, el('span', { textContent: `${a}, ${c}` })); })), el('small', { textContent: 'Pick up to four.' }));
+  box.append(el('summary', { textContent: 'Compare side by side' }), el('div', { className: 'picks' }, ...keys.map((k) => { const [a, c] = k.split('|'), input = el('input', { type: 'checkbox', checked: on.includes(k), disabled: !on.includes(k) && on.length > 3, onchange: () => { comparing[name] = input.checked ? [...on, k] : on.filter((x) => x !== k); const fresh = compare(name, keys, list, from); box.replaceWith(fresh); fresh.querySelectorAll('.picks input')[keys.indexOf(k)].focus(); } }); return el('label', {}, input, el('span', { textContent: `${a}, ${c}` })); })), el('small', { textContent: 'Pick up to four.' }));
   if (on.length) box.append(el('div', { className: 'scroll', tabIndex: 0 }, el('table', {}, el('thead', {}, el('tr', {}, el('td'), ...on.map((k) => { const [a, c] = k.split('|'); return el('th', { scope: 'col' }, picture(from[0], a), el('b', { textContent: a }), el('span', { textContent: c })); }))), el('tbody', {}, ...cells.map(([t, v]) => el('tr', {}, el('th', { scope: 'row', textContent: t }), ...v.map((x) => el('td', { textContent: x }))))))));
   return box;
 }
@@ -944,6 +977,13 @@ async function shareThis(title, url = location.href) {
   usage.saw('shared', { what: url.includes('#see?') ? 'results' : url.includes('#college/') ? 'college' : 'page' });
   try { if (navigator.share) await navigator.share({ title, url }); else { await navigator.clipboard.writeText(url); toast('Link copied'); } } catch (e) { if (e.name !== 'AbortError') toast('Copy the link from the address bar'); }
 }
+/** The answer first: what your rank could get you at this college. */
+function chancesHere(board, here, total) {
+  const safe = here.filter((o) => o.band === 'safe'), best = safe[0] || [...here].sort((a, b) => b.p - a.p)[0], up = here.find((o) => o !== best && o.band !== 'safe' && (!best || o.ratio < best.ratio));
+  const one = (title, o) => el('div', {}, el('small', { textContent: title }), el('b', { textContent: o.course }), el('span', { className: `tag ${o.band}`, textContent: bandName(board.id, o.band) }));
+  return el('div', { className: `myodds${here.length ? '' : ' no'}` }, el('h2', { textContent: here.length ? `${here.length === total ? (total === 1 ? 'The only course here is' : `All ${num(total)} courses are`) : `${num(here.length)} of ${num(total)} courses ${here.length === 1 ? 'is' : 'are'}`} within reach` : 'Nothing here is within reach yet' }),
+    here.length ? el('div', {}, one(safe.length ? 'Best safe choice' : 'Your best chance', best), ...(up ? [one('Worth a try above it', up)] : [])) : el('p', {}, `Every course closed well before your ${board.name} ${board.rank()} in 2026. `, el('a', { href: examHref(board.id), textContent: 'See the colleges that fit it' })));
+}
 async function drawCollege(exam, name) {
   const box = $('college'), board = boards[exam];
   if (!board) { location.replace('#colleges'); return; }
@@ -956,17 +996,18 @@ async function drawCollege(exam, name) {
   const fact = (k, v, name) => (v ? el('div', {}, el('dt', {}, icon(name), k), el('dd', { textContent: v })) : null);
   const mine = single(exam) ? you[`${exam}category`] : you.category, choice = $(`${exam}category`).cloneNode(true); choice.id = 'collegecategory'; choice.value = mine; choice.setAttribute('aria-label', 'Category');
   const find = el('input', { type: 'search', maxLength: 80, placeholder: 'Find a course' }); find.setAttribute('aria-label', 'Find a course here');
-  const rows = el('div', { className: 'seats' }), opened = new Set();
+  const rows = el('div', { className: 'seats' }), opened = new Set(), here = board.has() ? order(board.all.filter((o) => o.institute === name && o.band), 'hard') : [], reach = new Set(here.map((o) => o.key));
   const paint = () => {
     const code = choice.value, g = exam === 'neet' ? (code === 'GEN' ? 'Open' : code.replace('-NCL', '')) : exam === 'kcet' ? `${code}G` : exam === 'comedk' || exam === 'mht' ? code : code === 'GEN' ? 'OPEN' : code;
     const list = seatsAt(exam, data, name, g, exam === 'mht' ? you.mhtfemale : you.female).filter((x) => x.course.toLowerCase().includes(find.value.trim().toLowerCase()));
-    rows.replaceChildren(...(list.length ? [...list.reduce((m, x) => m.set(x.key, [...(m.get(x.key) || []), x]), new Map()).values()].map((l) => course(l, code === mine)) : [el('p', { className: 'nothing', textContent: 'No seats here for that category or course.' })]));
+    const groups = [...list.reduce((m, x) => m.set(x.key, [...(m.get(x.key) || []), x]), new Map()).values()]; if (code === mine) groups.sort((a, b) => reach.has(b[0].key) - reach.has(a[0].key)); // what you could get comes first
+    rows.replaceChildren(...(list.length ? groups.map((l) => course(l, code === mine)) : [el('p', { className: 'nothing', textContent: 'No seats here for that category or course.' })]));
   };
   function course(lines, own) {
     const x = lines[0], box = el('div', { className: 'item course' }, el('div', { className: 'which' }, el('strong', { textContent: x.course }), el('small', { textContent: [x.degree, x.fee ? `${rupees(x.fee)} a year` : ''].filter(Boolean).join(', ') })), el('div', {}, ...lines.map((l) => seat(l, own))), saveButton(x.key, board, x.course)); box.dataset.key = x.key; return box;
   }
   function seat(x, own) {
-    const o = own && board.all.find((k) => k.key === x.key), band = o && label(o), id = `${x.key}|${x.quota}|${x.female}`, item = el('div', { className: 'line' }), open = el('button', { type: 'button', className: 'name', textContent: [{ HS: 'Home state', OS: 'Other states', GO: 'Goa', JK: 'Jammu and Kashmir', LA: 'Ladakh', HU: 'Home area', OHU: 'Other areas', SL: 'Whole state' }[x.quota], x.female ? (x.quota ? 'women only' : 'Women only') : ''].filter(Boolean).join(', ') || 'Closing rank' });
+    const o = own && board.all.find((k) => k.key === x.key), pools = o ? o.pools.filter((p) => !x.quota || (p.quota === x.quota && !!p.female === !!x.female)) : [], band = pools.length ? bandAt(Math.max(...pools.map((p) => p.p))) : '', id = `${x.key}|${x.quota}|${x.female}`, item = el('div', { className: 'line' }), open = el('button', { type: 'button', className: 'name', textContent: [{ HS: 'Home state', OS: 'Other states', GO: 'Goa', JK: 'Jammu and Kashmir', LA: 'Ladakh', HU: 'Home area', OHU: 'Other areas', SL: 'Whole state' }[x.quota], x.female ? (x.quota ? 'women only' : 'Women only') : ''].filter(Boolean).join(', ') || 'Closing rank' });
     const toggle = async (first) => {
       const on = opened.has(id), was = item.querySelector('.more'); open.setAttribute('aria-expanded', on); if (!on) { if (was) fold(was); return; }
       const more = el('div', { className: 'more' }); item.append(more);
@@ -978,7 +1019,7 @@ async function drawCollege(exam, name) {
     };
     open.onclick = () => { if (!opened.delete(id)) opened.add(id); toggle(); };
     const cell = (y, v) => el('span', { className: 'year' }, el('small', { textContent: y }), v ? num(v) : 'none');
-    item.append(el('div', { className: 'row' }, open, cell('2024', x.closing[0]), cell('2025', x.closing[1]), cell('2026', x.closing[2]), el('span', { className: `tag ${band ? o.band : ''}`, textContent: band ? bandName(exam, o.band) : o ? 'Very unlikely' : '' })  )); toggle(true); return item;
+    item.append(el('div', { className: 'row' }, open, cell('2024', x.closing[0]), cell('2025', x.closing[1]), cell('2026', x.closing[2]), el('span', { className: `tag ${band || ''}`, textContent: band ? bandName(exam, band) : pools.length ? 'Very unlikely' : '' })  )); toggle(true); return item;
   }
   choice.onchange = find.oninput = () => slide(rows, paint); paint();
   const map = info.at ? `https://www.openstreetmap.org/?mlat=${info.at[0]}&mlon=${info.at[1]}#map=14/${info.at[0]}/${info.at[1]}` : '', everything = catalog(exam, data), offered = everything.filter((o) => o.institute === name), wiki = info.article ? `https://en.wikipedia.org/wiki/${encodeURIComponent(info.article.replace(/ /g, '_'))}` : '';
@@ -994,6 +1035,7 @@ async function drawCollege(exam, name) {
     el('dl', { className: 'facts' }, fact('NIRF rank', info.nirf ? `${info.nirf} in ${info.year}` : '', 'trophy'), fact('Founded', info.founded, 'clock'), fact(whereWord(exam), info.place, 'pin'), fact('Campus', note.acres ? `${num(note.acres)} acres` : '', 'globe'), fact('Courses here', num(offered.length), 'book'), fact('Type', single(exam) ? (board.kinds[kind] || '').replace(/ies$/, 'y').replace(/s$/, '') : '', 'college')),
     note.text ? el('div', { className: 'intro' }, el('p', { textContent: note.text }), el('small', {}, 'From ', el('a', { href: wiki, target: '_blank', rel: 'noopener', textContent: 'Wikipedia' }), ', ', el('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', target: '_blank', rel: 'noopener', textContent: 'CC BY-SA 4.0' }))) : '',
     el('div', { className: 'links' }, info.site ? out(info.site, 'Official website', 'globe') : '', map ? out(map, 'Map', 'pin') : '', wiki ? out(wiki, 'Wikipedia', 'book') : '', el('button', { type: 'button', className: 'second', onclick: () => shareThis(`${name} on Collego`) }, icon('share'), 'Share')),
+    ...(board.has() ? [chancesHere(board, here, offered.length)] : []),
     el('h2', { textContent: 'Courses and closing ranks' }), board.has() ? el('p', { className: 'note', textContent: `Chances are for your ${board.name} ${board.rank()}.` }) : el('p', { className: 'note' }, el('a', { href: examHref(exam), textContent: `Add your ${board.name} rank` }), ' to see your chance at each one.'),
     el('div', { className: 'tools' }, find, choice), rows, ...(exam === 'kcet' || (exam === 'main' && kind === 'nit') ? [el('details', { className: 'path costs' }, el('summary', { textContent: FEES[exam].title }), ...feeTable(exam))] : []), mistake(name, 'Something wrong on this page? Tell us'),
     ...(similar.length ? [el('h2', { className: 'also', textContent: 'Colleges that are about as hard to get into' }), el('div', { className: 'cards' }, ...similar.map((n) => collegeCard(exam, n, [about(exam)(n).place])))] : [])];
@@ -1274,7 +1316,7 @@ let missing = 0; $('seek').oninput = async () => {
 };
 
 /* ---------- moving between pages ---------- */
-const HOME = document.title, TITLES = { percentile: 'Marks to percentile', dates: 'Exam dates', colleges: 'Colleges', college: 'College', list: 'My list', ranks: 'My ranks', about: 'About the numbers', privacy: 'Privacy' };
+const HOME = document.title, TITLES = { percentile: 'Marks to percentile', dates: 'Exam dates', colleges: 'Colleges', college: 'College', list: 'My list', ranks: 'My ranks', about: 'About the numbers', privacy: 'Privacy', sources: 'Where our data comes from' };
 /** Addresses from before each exam had its own page, and links to something that lives on another exam's page. */
 function elsewhere([asked, exam1, ...rest]) {
   if (SLUGS[asked] && asked !== SITE) return examHref(asked);
@@ -1317,7 +1359,7 @@ async function show(moved = true) {
     const t = document.startViewTransition(swap); t.ready.catch(() => {}); t.finished.catch(() => {}).then(() => name2(null)); await t.updateCallbackDone;
   } else { swap(); name2(null); }
   if ((changedPage || !moved) && page !== 'college') usage.saw('page', { page, exam: SITE || 'front page' });
-  if (page === 'dates') drawDates(); else if (page === 'colleges') { if (browsed !== browsing()) drawBrowse(true); } else if (page === 'home' && !SITE) stage(!moved);
+  if (page === 'sources') drawSources(); else if (page === 'dates') drawDates(); else if (page === 'colleges') { if (browsed !== browsing()) drawBrowse(true); } else if (page === 'home' && !SITE) stage(!moved);
   else if (page === 'home') {
     drawExtra(); if (first === 'marks') { setMode(SITE, SITE === 'mht' ? 'percentile' : 'marks'); $(`${SITE}form`).scrollIntoView(); }
     if (SITE === 'vit') { if (you.vit) drawVit(go); } else if (go || !boards[SITE].shown || boards[SITE].drawn !== JSON.stringify(kept())) await results(boards[SITE], go);

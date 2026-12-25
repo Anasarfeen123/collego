@@ -94,6 +94,24 @@ for (const [exam, slug] of [['main', 'jee-main'], ['advanced', 'jee-advanced'], 
   const names = await p.evaluate(async (id) => { const { catalog, unpack } = await import(new URL('../engine.js', location.href)), split = ['mht', 'kcet'].includes(id), d = await (await fetch(`../data/${split ? `${id}-now` : { main: 'josaa', advanced: 'josaa' }[id] || id}.json`)).json(), by = {}; for (const o of catalog(id, split ? unpack(d) : d)) { by[o.kind] ??= new Set(); if (by[o.kind].size < 3) by[o.kind].add(o.institute); } return Object.values(by).flatMap((s) => [...s]); }, exam);
   assert.ok(names.length > 0); for (const n of names) { await p.evaluate(([e, x]) => { location.hash = `college/${e}/${encodeURIComponent(x)}`; }, [exam, n]); await p.waitForFunction((x) => document.querySelector('#college:not([hidden]) h1')?.textContent === x && document.querySelector('#college .course'), n); }
 });
+for (const size of [PHONE, DESK]) {
+  const on = size === PHONE ? 'phone' : 'desktop';
+  await visit(`a picture of your results, ${on}`, 'jee-main/', size, async (p) => {
+    await ask('main', '24681', '#mainranks input')(p); await p.click('#mainout .sharer summary'); await p.click('#mainout .sharer button:has-text("Make a picture")'); await p.waitForSelector('#cardbox[open] img[src^="blob:"]');
+    const [file] = await Promise.all([p.waitForEvent('download'), p.click('#cardbox a[download]')]); assert.equal(file.suggestedFilename(), 'my-colleges.png'); if (SHOTS) await file.saveAs(join(SHOTS, `card-${on}.png`));
+    const before = await p.getAttribute('#cardbox img', 'src'); await p.check('#cardbox input'); await p.waitForFunction((b) => document.querySelector('#cardbox img').src !== b, before); if (SHOTS) { const [f2] = await Promise.all([p.waitForEvent('download'), p.click('#cardbox a[download]')]); await f2.saveAs(join(SHOTS, `card-rank-${on}.png`)); }
+  });
+  await visit(`the list check speaks up, ${on}`, 'jee-main/', size, async (p) => { await ask('main', '24681', '#mainranks input')(p); if (size === PHONE) await p.click('.tabs button:nth-child(2)'); await p.locator('.item .save').filter({ visible: true }).first().click(); await p.evaluate(() => { location.hash = 'list'; }); await p.waitForSelector('.check h3'); assert.match(await text(p, '.check'), /Only 1 choice so far/); });
+  await visit(`where the data comes from, ${on}`, '#sources', size, async (p) => { assert.ok(await seen(p, '.sources li') >= 20); });
+}
+await visit('a college answers for your rank, and never judges a seat that is not yours', 'jee-main/', PHONE, async (p) => {
+  await ask('main', '24681', '#mainranks input')(p); await p.evaluate(() => { location.hash = 'college/main/NIT%20Raipur'; }); await p.waitForSelector('.myodds'); assert.match(await text(p, '.myodds h2'), /of 11 courses/);
+  const rows = await p.locator('.seats .line').evaluateAll((l) => l.map((x) => [x.querySelector('.name').textContent, x.querySelector('.tag').textContent])); assert.ok(rows.some(([n, t]) => n === 'Other states' && t)); assert.ok(rows.filter(([n]) => n === 'Home state').every(([, t]) => !t));
+});
+for (const width of [360, 1366]) await visit(`nothing overlaps in a long list, ${width} wide`, 'jee-main/', { width, height: 800 }, async (p) => {
+  await ask('main', '24681', '#mainranks input')(p); await p.click('.starter button'); await p.evaluate(() => { location.hash = 'list'; }); await p.waitForSelector('.choices li:nth-child(12)');
+  assert.deepEqual(await p.locator('.choices li').evaluateAll((l) => l.flatMap((li, i) => { const r = [...li.children].map((c) => c.getBoundingClientRect()); return r.flatMap((a, x) => r.slice(x + 1).filter((b) => a.width && b.width && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1).map(() => i + 1)); })), []);
+});
 for (const no of [false, true]) await visit(no ? 'someone who says no is not counted' : 'counting never sends a rank, a list or an address', 'jee-main/#privacy', DESK, async (p) => {
   const sent = []; await p.route('https://eu.i.posthog.com/**', (r) => { sent.push(r.request().postData()); return r.fulfill({ status: 200, body: '{}' }); });
   await p.route(/config\.js/, (r) => r.fulfill({ contentType: 'text/javascript', body: "export const SUPABASE_URL='',SUPABASE_KEY='',TURNSTILE_KEY='',USAGE_HOST='https://eu.i.posthog.com',USAGE_KEY='phc_test';" }));

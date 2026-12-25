@@ -2,7 +2,7 @@ import test from 'node:test';
 import * as usage from '../public/usage.js';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { addPast, unpack, NO_FILTERS, SORTS, advancedRank, band, catalog, chance, eligible, kcetOptions, mainRank, marksFor, narrow, neetOptions, neetRank, options, order, roughly, seatsAt, shift, shiftPercentile, VIT_FEES, vitOptions, vitPick, wouldGet } from '../public/engine.js';
+import { addPast, checkList, unpack, NO_FILTERS, SORTS, advancedRank, band, catalog, chance, eligible, kcetOptions, mainRank, marksFor, narrow, neetOptions, neetRank, options, order, roughly, seatsAt, shift, shiftPercentile, VIT_FEES, vitOptions, vitPick, wouldGet } from '../public/engine.js';
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../public/data/${f}.json`, import.meta.url)));
 const whole = (f) => addPast(unpack(read(`${f}-now`)), read(`${f}-past`));
@@ -272,3 +272,9 @@ test('usage: nothing that could name someone gets through', () => {
   assert.equal(usage.collegeLike('Ramesh Kumar'), ''); assert.equal(usage.collegeLike('ramesh 9876543210 college'), ''); assert.equal(usage.collegeLike('a@b.com college'), ''); assert.equal(usage.collegeLike('Christ College Pune'), 'christ college pune');
   assert.equal(usage.plainError('No college "Ramesh" at https://x.in/collego/neet/#see?rank=14302 for 14302'), 'No college "…" at  for N');
 });
+test('the list check finds what matters and stays quiet otherwise', () => {
+  const of = (...bands) => listOf(bands.map((band) => (band ? { band } : null))), kinds = (l) => l.map((f) => f.kind);
+  assert.deepEqual(checkList([]), []); assert.deepEqual(kinds(of('reach', 'reach')), ['nosafe', 'short']); assert.deepEqual(of('reach', 'close', 'good', 'safe', 'safe', 'safe'), []);
+  assert.deepEqual(of('safe', 'reach', 'safe', 'good', 'safe', 'safe'), [{ kind: 'hidden', after: 1, at: [2, 4] }]); assert.deepEqual(of('reach', null, 'good', 'safe', 'safe', 'safe'), [{ kind: 'closed', at: [2] }]);
+});
+function listOf(l) { return checkList(l); }
