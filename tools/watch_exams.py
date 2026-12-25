@@ -20,6 +20,9 @@ SITES = {
     'KCET': ['https://cetonline.karnataka.gov.in/kea/'],
     'VITEEE': ['https://viteee.vit.ac.in/'],
     'COMEDK': ['https://www.comedk.org/'],
+    'TNEA': ['https://www.tneaonline.org/'],
+    'KEAM': ['https://cee.kerala.gov.in/'],
+    'WBJEE': ['https://wbjeeb.nic.in/wbjee/'],
     'MHT CET': ['https://cetcell.mahacet.org/'],
     'MHT CET counselling': ['https://fe{year}.mahacet.org/StaticPages/HomePage'],  # a new address every year, there from about June
 }

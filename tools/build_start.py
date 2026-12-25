@@ -33,6 +33,15 @@ PICKS = {
     'mht': [('Veermata Jijabai Technological Institute(VJTI), Matunga, Mumbai', CE, 'VJTI Mumbai'), ('COEP Technological University', CSE, 'COEP Pune'), ('Sardar Patel Institute of Technology, Andheri, Mumbai', CE, 'SPIT Mumbai'), ('Walchand College of Engineering, Sangli', CSE, 'Walchand, Sangli'),
             ('Vishwakarma Institute of Technology, Bibwewadi, Pune', CE, 'VIT Pune'), ('Vivekanand Education Society\'s Institute of Technology, Chembur, Mumbai', CE, 'VESIT Mumbai'), ('Government College of Engineering, Amravati', CSE, 'GCOE Amravati'),
             ('K. K. Wagh Institute of Engineering Education and Research, Nashik', CE, 'K. K. Wagh, Nashik'), ('COEP Technological University', MECH, 'COEP Pune'), ('Walchand Institute of Technology, Solapur', CSE, 'Walchand, Solapur'), ('G.H.Raisoni College of Engineering, Nagpur', MECH, 'Raisoni Nagpur')],
+    'tnea': [('College of Engineering Guindy (CEG), Anna University, Chennai', CSE, 'CEG, Guindy'), ('PSG College of Technology, Coimbatore', CSE, 'PSG Tech'), ('Madras Institute of Technology (MIT), Anna University, Chennai', CSE, 'MIT Chennai'), ('Coimbatore Institute of Technology, Coimbatore', CSE, 'CIT Coimbatore'),
+             ('Thiagarajar College of Engineering, Madurai', CSE, 'Thiagarajar, Madurai'), ('Government College of Technology, Coimbatore', CSE, 'GCT Coimbatore'), ('College of Engineering Guindy (CEG), Anna University, Chennai', MECH, 'CEG, Guindy'), ('Government College of Engineering, Salem', CSE, 'GCE Salem'),
+             ('Government College of Engineering, Tirunelveli', CIVIL, 'GCE Tirunelveli'), ('Annamalai University, Cuddalore', CSE, 'Annamalai University'), ('PSG College of Technology, Coimbatore', CIVIL, 'PSG Tech')],
+    'keam': [('College of Engineering Trivandrum (CET), Thiruvananthapuram', CSE, 'CET Trivandrum'), ('Government Engineering College, Thrissur', CSE, 'GEC Thrissur'), ('Model Engineering College, Ernakulam', CSE, 'Model, Kochi'), ('Government Engineering College, Idukki', CSE, 'GEC Idukki'),
+             ('Government Engineering College, Thrissur', MECH, 'GEC Thrissur'), ('Sree Chitra Thirunal College of Engineering (SCT), Thiruvananthapuram', CSE, 'Sree Chitra'), ('College of Engineering Chengannur, Alappuzha', CSE, 'CE Chengannur'), ('NSS College of Engineering, Palakkad', MECH, 'NSS Palakkad'),
+             ('Saintgits College of Engineering, Kottayam', CSE, 'Saintgits, Kottayam'), ('Christ College of Engineering, Thrissur', CSE, 'Christ, Thrissur'), ('Vidya Academy of Science and Technology, Thrissur', MECH, 'Vidya, Thrissur')],
+    'wbjee': [('Jadavpur University, Kolkata', CSE, 'Jadavpur University'), ('Jadavpur University, Kolkata', MECH, 'Jadavpur University'), ('Jadavpur University, Kolkata', CIVIL, 'Jadavpur University'), ('University Institute of Technology, Burdwan University, Bardhaman', CSE, 'UIT Burdwan'),
+              ('Kalyani Government Engineering College, Kalyani, Nadia', CSE, 'Kalyani Government'), ('Jalpaiguri Government Engineering College, Jalpaiguri', CSE, 'Jalpaiguri Government'), ('Heritage Institute of Technology, Kolkata', CSE, 'Heritage, Kolkata'), ('Netaji Subhas Engineering College, Garia, Kolkata', CSE, 'Netaji Subhash'),
+              ('Haldia Institute of Technology, Haldia', CSE, 'Haldia Institute'), ('Techno Main Salt Lake, Kolkata', CSE, 'Techno Main'), ('MCKV Institute of Engineering, Liluah, Howrah', CSE, 'MCKV, Howrah')],
 }
 VIT = [('Vellore', 'CSE (AI and Machine Learning)', 'AI and ML'), ('Vellore', 'CSE (Data Science)', 'Data Science'), ('Vellore', 'Computer Science (core)', 'Computer Science'),
        ('Vellore', 'Electronics and Communication', 'Electronics'), ('Vellore', 'Information Technology', 'IT'), ('Chennai', 'Computer Science (core)', 'Computer Science'),
@@ -44,7 +53,8 @@ def load(name):
     return packed.load(name) if name in ('kcet', 'mht') else json.loads((DATA / f'{name}.json').read_text())
 
 
-josaa, neet, kcet, comedk, mht, vit = (load(n) for n in ('josaa', 'neet', 'kcet', 'comedk', 'mht', 'vit'))
+josaa, neet, kcet, comedk, mht, tnea, vit = (load(n) for n in ('josaa', 'neet', 'kcet', 'comedk', 'mht', 'tnea', 'vit'))
+STATES = {n: load(n) for n in ('keam', 'wbjee')}
 ranks = {}
 for i, c, q, s, female, now, *_ in josaa['rows']:
     if josaa['seats'][s] == 'OPEN' and not female and josaa['quotas'][q] in ('AI', 'OS') and josaa['courses'][c][1] == '4-year BTech':
@@ -63,6 +73,13 @@ def general(cells): return max((now for s, now, *_ in cells if mht['types'][s & 
 for i, c, _, cells in mht['rows']:
     key = 'mht', mht['colleges'][i][0], mht['courses'][c][0]
     ranks[key] = max(general(cells), ranks.get(key, 0))
+for i, c, cells in tnea['rows']:
+    if cells[0][0] == 0: key = 'tnea', tnea['colleges'][i][0], tnea['courses'][c][0].replace(', self-supporting', ''); ranks[key] = min(cells[0][1], ranks.get(key, 10**9))
+
+for exam, d in STATES.items():
+    for i, c, cells, *_ in d['rows']:
+        open_ = [now for s, now, *_ in cells if d['categories'][s] in ('SM', 'AI', 'HS')]
+        if open_: ranks[exam, d['colleges'][i][0], d['courses'][c][0]] = max(open_)
 
 start = {}
 for exam, picks in PICKS.items():
@@ -75,7 +92,7 @@ for exam, items in start.items():
     print(exam, [(a, b, r) for a, b, r, _ in items])
 
 # Every general closing rank by subject, for the bars on the front page. Seats anyone in India can take, so not home state ones.
-subjects = {k: {} for k in ('main', 'advanced', 'neet', 'kcet', 'comedk', 'mht')}
+subjects = {k: {} for k in ('main', 'advanced', 'neet', 'kcet', 'comedk', 'mht', 'tnea', 'keam', 'wbjee')}
 def add(exam, subject, now):
     if now: subjects[exam].setdefault(subject, []).append(now)
 for i, c, q, s, female, now, *_ in josaa['rows']:
@@ -89,6 +106,12 @@ for i, c, cells in kcet['rows']:
 for i, c, cells, _ in comedk['rows']:
     if cells[0][0] == 0: add('comedk', comedk['courses'][c][1], cells[0][1])
 for i, c, _, cells in mht['rows']: add('mht', mht['courses'][c][1], general(cells))
+for i, c, cells in tnea['rows']:
+    if cells[0][0] == 0: add('tnea', tnea['courses'][c][1], cells[0][1])
+for exam, d in STATES.items():
+    for i, c, cells, *_ in d['rows']:
+        for s, now, *_ in cells:
+            if d['categories'][s] in ('SM', 'AI', 'HS'): add(exam, d['courses'][c][1], now)
 start['subjects'] = {e: {k: sorted(v) for k, v in s.items()} for e, s in subjects.items()}
 for e, s in subjects.items(): print(e, {k: (len(v), min(v), max(v)) for k, v in s.items()})
 (DATA / 'start.json').write_text(json.dumps(start, ensure_ascii=False, separators=(',', ':')) + '\n')

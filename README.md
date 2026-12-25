@@ -2,7 +2,7 @@
 
 # Collego
 
-Enter your JEE, NEET, KCET, COMEDK, MHT CET or VITEEE rank and see which colleges it could get you, using real closing ranks.
+Enter your JEE, NEET, KCET, COMEDK, MHT CET, TNEA, KEAM, WBJEE or VITEEE rank and see which colleges it could get you, using real closing ranks.
 
 [![Open Collego](https://img.shields.io/badge/Open%20Collego-a84b00?style=for-the-badge)](https://anasarfeen123.github.io/collego/)
 
@@ -22,6 +22,9 @@ Choose Engineering or Medical, then your exam. Each exam has a page of its own t
 - **KCET:** covers engineering at 238 Karnataka colleges, with the rural and Kannada medium quotas. Kalyana Karnataka (371(J)) seats aren't included.
 - **COMEDK:** covers engineering at 147 Karnataka colleges, with the Kalyana Karnataka seats.
 - **MHT CET:** covers engineering at 387 Maharashtra colleges, by category, home university, women-only seats and tuition fee waiver. Seats for other states and for minorities aren't included.
+- **TNEA:** covers engineering at 419 Tamil Nadu colleges, from your rank or your cutoff mark out of 200. The 7.5% government school seats, and those for sports, disability and ex-servicemen's children, aren't included.
+- **KEAM:** covers engineering at 141 Kerala colleges, with reserved categories, fee waiver seats and the rules for students from outside Kerala. Architecture and the sports, disability and management quotas aren't included.
+- **WBJEE:** covers engineering at 87 West Bengal colleges, by category, home state and fee waiver. The JEE Main seats aren't included.
 - **VITEEE:** shows your chance at all five fee categories for each branch and campus, with VIT's fees, going by what students reported in 2025.
 - **Marks to percentile:** turns JEE Main marks into a percentile and rank for any shift of 2025 or 2026, and shows how the same marks did in every other shift.
 - **Rank, percentile or marks:** start with whichever you have, on the front page or the exam's own page. JEE Main can add up your three subjects.
@@ -31,17 +34,22 @@ Choose Engineering or Medical, then your exam. Each exam has a page of its own t
 - **Colleges:** browse every college with its photos, a short introduction, facts, similar colleges, closing ranks and, for JEE, how each seat moved from round to round.
 - **My list:** put your choices in order, see which seat that list would have won in 2026, and compare up to four side by side.
 - **List check and what if:** warns when a list has nothing safe or a choice is stuck below a safe one, and shows how the list would have done at a better or worse rank.
-- **A seat, round by round:** pick the round and the seat you've been offered, and see what to answer and which choices above it opened up to your rank in 2026. It follows the 2026 rules of JoSAA, MCC, KEA, CAP and COMEDK (`public/seat.js`).
+- **A seat, round by round:** pick the round and the seat you've been offered, and see what to answer and which choices above it opened up to your rank in 2026. It follows the 2026 rules of JoSAA, MCC, KEA, CAP, COMEDK, TNEA, KEAM and WBJEE (`public/seat.js`).
 - **After your result:** what every answer means in every round, a list of papers to tick off, and scholarships that could fit. The family income you pick stays in the browser, even with an account.
 - **What a degree costs:** four years of fees from official papers, plus the hostel figure you type in. Colleges that NIRF ranks also link to the placement figures they gave it.
 - **Full college names:** `public/proper.js` spells out the names counselling sites shorten. The official name is still the key everywhere, and is shown beneath.
 - **Dark mode:** follows the device, or pick one at the bottom of any page (`public/theme.js`).
 - **Report a mistake:** say what's wrong on any college's page in one tap.
-- **Budget and distance:** COMEDK courses can be filtered by yearly fee, and JEE colleges sorted by how far they are from a city you pick (`public/home.js`). Distances are straight lines, for colleges whose place on the map we know.
-- **To share:** a picture of your best options, and a one-page summary for your family to print. Both are made in the browser.
+- **Fees:** shown on courses at NITs, IIITs, IITs, KCET, COMEDK, KEAM and VIT, from official papers. `data/josaa-fees.csv` holds the ones read from JoSAA's college profiles. Where we have no official figure, none is shown.
+- **Budget and distance:** courses can be filtered and sorted by yearly fee where we know it, and JEE colleges sorted by how far they are from a city you pick (`public/home.js`). Distances are straight lines, for colleges whose place on the map we know.
+- **To share:** a picture of your best options, and a page for your parents with your list in order, its fees, chances and dates. It opens from a link, with no account, and can be printed.
 - **Branch guide and sources:** `public/branches.js` holds the introductions we wrote, and `public/sources.js` lists where every figure comes from. Change its row whenever a data file changes.
 - **Counting:** `public/usage.js` counts how the site is used without anything that identifies someone. The PostHog key is in `public/config.js`; empty it to turn counting off. It never runs on localhost.
-- **Starter list:** begin with up to 16 choices, from reaches to safe ones, then drag them into order, add notes and download them.
+- **Build my list for me:** say what you'd study, where, what you can pay and how safe to play it, and get a list to edit. Then drag it into order, add notes and download it.
+- **Compare colleges:** put up to four side by side, even from different exams.
+- **Quick filters:** one tap for computer science, government colleges, NITs, fees under ₹1 lakh or the NIRF top 100.
+- **Support us:** other ways to help, and a UPI button once `UPI_ID` and `UPI_NAME` are filled in in `public/config.js`.
+- **Search:** forgives spelling mistakes, and says which spelling it used.
 - **Share your results:** send a link that shows your results without changing what the other person has saved.
 - **My ranks:** keep your rank for every exam in one place.
 - **College search:** find any college by name or city from the front page.
@@ -57,6 +65,9 @@ Your ranks and lists stay on your device. Once sign-in is set up, you can choose
 | KCET | KEA's cutoff PDFs for rounds 1 to 3 of 2025 and 2026, and the [r/kcet community's database](https://github.com/r-kcet/kcet-cutoff-data) (MIT) for 2021 to 2024 | 2026 round 3 is the provisional list. We couldn't check 2021 to 2024 against KEA's own files. |
 | COMEDK | [COMEDK's](https://www.comedk.org/) closing rank PDFs for 2024, 2025 and 2026 | Official figures. Predicting 2026 from 2025, seats we'd call Safe stayed open 94% of the time. |
 | MHT CET | [The CET Cell's](https://cetcell.mahacet.org/) CAP cutoff PDFs for 2024, 2025 and 2026 | Official figures. The same test gave 98% for Safe. |
+| TNEA | Tamil Nadu's public [allotment lists](https://www.tneaonline.org/), rounds 1 to 3 of 2026 and rounds 1 and 3 of 2025 | Official but provisional, from before students accept or move up. Round 2 of 2025 isn't online, so the chances rest on one incomplete year-to-year change. |
+| KEAM | [CEE Kerala's](https://cee.kerala.gov.in/) last rank lists for 2025 and 2026 | Official figures, but only two years, so the chances rest on one year-to-year change. |
+| WBJEE | The [board's](https://wbjeeb.nic.in/) opening and closing ranks for 2023 to 2026 | Official figures. |
 | VIT | 202 ranks reported by students in 2025, and how full each fee category was after each counselling phase. Fees are from [VIT's fee page](https://vit.ac.in/admission/ug/fee-structure). | Nobody has checked the reports, and many branches have only one or two. VIT doesn't publish cutoffs. |
 
 ### College photos and facts
@@ -66,6 +77,14 @@ Photos, founding years, websites and locations come from Wikipedia. `data/colleg
 `data/photo-picks.csv` lists extra photos from Wikimedia Commons, each picked after looking at it. To add one, put in the Wikipedia article's title and the Commons file name, then run `tools/fetch_extras.py` (it needs Pillow) and `tools/build_colleges.py`. Introductions are the first lines of each Wikipedia article, under CC BY-SA 4.0.
 
 Colleges without a photo show their logo if there is one. Logos belong to the colleges and are only there to identify them. `data/logo-skip.txt` and `data/photo-skip.txt` list files we looked at and left out.
+
+### Kerala and West Bengal
+
+`tools/read_keam.py` reads CEE Kerala's PDFs and `tools/fetch_wbjee.py` fetches the West Bengal board's tables. `tools/build_keam.py` and `tools/build_wbjee.py` then make the files the site uses.
+
+### Tamil Nadu's lists
+
+Save the PDFs named at the top of `tools/read_tnea.py` in a folder, run it, then `tools/build_tnea.py`. The lists have a row for every student, so only the last rank of each seat is written to `data/`. Never commit the PDFs.
 
 ### The two big files
 

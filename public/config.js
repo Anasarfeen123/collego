@@ -6,3 +6,6 @@ export const TURNSTILE_KEY = '';
 // Counting how the site gets used, with no way to tell who anyone is (see usage.js). A PostHog project of Collego's own: its public "phc_" key, and https://eu.i.posthog.com or https://us.i.posthog.com. Empty means off.
 export const USAGE_HOST = 'https://us.i.posthog.com';
 export const USAGE_KEY = 'phc_nhoUjdNEYchtWB35RfcRxg4w8PeWjJNFoHFvRxjRbdyM';
+// Where people can send money, on the Support us page. Everyone can see both, and the name should be the one a UPI app shows. If your UPI ID is your phone number, make another in your UPI app first. Empty leaves payments out.
+export const UPI_ID = '';
+export const UPI_NAME = '';

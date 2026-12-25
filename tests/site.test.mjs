@@ -18,7 +18,7 @@ test('a marks or percentile box only takes what the exam can give', () => {
 });
 test('exam dates are real days in order, and each guide names an official site', () => {
   for (const [id, g] of Object.entries(GUIDES)) {
-    assert.match(g.site, /^https:\/\/[\w.]+\.(nic\.in|ac\.in|gov\.in|comedk\.org|mahacet\.org)\//, id); assert.match(g.source[0], /^https:/);
+    assert.match(g.site, /^https:\/\/[\w.]+\.(nic\.in|ac\.in|gov\.in|comedk\.org|mahacet\.org|tneaonline\.org)\//, id); assert.match(g.source[0], /^https:/);
     for (const [start, end] of g.dates) { for (const d of [start, end || start]) assert.equal(new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10), d); assert.ok((end || start) >= start); }
   }
   assert.ok(CHECKED <= today());
@@ -44,7 +44,7 @@ test('every exam has a page of its own, made from the front page, with working l
     for (const m of page.matchAll(/(?:href|src)="\.\.\/([\w./-]+)[#"]/g)) assert.ok(has(m[1].endsWith('/') ? `${m[1]}index.html` : m[1]), m[1]);
     assert.ok(!/(?:href|src)="(?!https?:|#|\.\.\/|data:)/.test(page), `${slug} has a link that only works from the front page`);
   }
-  assert.equal(titles.size, 7);
+  assert.equal(titles.size, 10);
 });
 test('nicknames point at the right college, and only that one', () => {
   const c = JSON.parse(file('data/colleges.json')), all = Object.values(c).flatMap((g) => Object.keys(g)), who = (nick) => all.filter((n) => also(n).split(' ').includes(nick));

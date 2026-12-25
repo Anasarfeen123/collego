@@ -16,7 +16,7 @@ jobs:
           node-version: 22
       - run: npm test
       - name: The data and the exam pages match their sources
-        run: python3 tools/build_data.py && python3 tools/build_csab.py && python3 tools/build_kcet.py && python3 tools/build_comedk.py && python3 tools/build_mhtcet.py && python3 tools/build_marks.py && python3 tools/build_start.py && python3 tools/build_colleges.py && python3 tools/build_neet_state.py && python3 tools/build_pages.py && git diff --exit-code public
+        run: python3 tools/build_data.py && python3 tools/build_csab.py && python3 tools/build_kcet.py && python3 tools/build_comedk.py && python3 tools/build_mhtcet.py && python3 tools/build_tnea.py && python3 tools/build_keam.py && python3 tools/build_wbjee.py && python3 tools/build_marks.py && python3 tools/build_start.py && python3 tools/build_colleges.py && python3 tools/build_neet_state.py && python3 tools/build_pages.py && git diff --exit-code public
   browser:
     runs-on: ubuntu-latest
     steps:

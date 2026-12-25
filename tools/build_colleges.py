@@ -3,15 +3,16 @@
     python3 tools/build_colleges.py
 
 Reads data/college-pages.csv (which article is about which college), data/colleges.csv (from tools/fetch_colleges.py), and
+data/josaa-fees.csv (yearly fees, read from each college's profile on josaa.admissions.nic.in),
 data/college-photos.csv and data/college-intros.csv (from tools/fetch_extras.py), and data/college-logos.csv (from tools/fetch_logos.py). Introductions go to public/data/notes.json.
 """
 import csv, json, pathlib, re
 import packed
 ROOT = pathlib.Path(__file__).parent.parent
 load = lambda n: packed.load(n) if n in ('kcet', 'mht') else json.loads((ROOT / f'public/data/{n}.json').read_text())
-names = {'jee': [i[0] for i in load('josaa')['institutes']], 'neet': load('neet')['colleges'], 'kcet': [c[0] for c in load('kcet')['colleges']], 'comedk': [c[0] for c in load('comedk')['colleges']], 'mht': [c[0] for c in load('mht')['colleges']], 'vit': ['Vellore', 'Chennai', 'Bhopal', 'Amaravati']}
+names = {'jee': [i[0] for i in load('josaa')['institutes']], 'neet': load('neet')['colleges'], 'kcet': [c[0] for c in load('kcet')['colleges']], 'comedk': [c[0] for c in load('comedk')['colleges']], 'mht': [c[0] for c in load('mht')['colleges']], **{e: [c[0] for c in load(e)['colleges']] for e in ('tnea', 'keam', 'wbjee')}, 'vit': ['Vellore', 'Chennai', 'Bhopal', 'Amaravati']}
 facts = {r['article']: r for r in csv.DictReader(open(ROOT / 'data/colleges.csv'))}
-# KCET and COMEDK are all in Karnataka, so their colleges are grouped by city instead. MHT CET's are grouped by region.
+# KCET and COMEDK are all in Karnataka, so their colleges are grouped by city instead. MHT CET's are grouped by region, and TNEA's by district.
 CITIES = {'Bengaluru': 'bengaluru|bangalore|bidadi|yelahank|anekal|nelamangala|devanahalli|doddaballap', 'Mysuru': 'mysore|mysuru', 'Mangaluru and Udupi': 'mangalore|mangaluru|udupi|manipal|moodabidre|moodbidri|karkala|nitte|puttur|sullia|bantakal|kundapur|ujire|bantwal|d\\.k|adyar',
           'Belagavi': 'belgaum|belagavi|nipani|chikodi|gokak|angol', 'Hubballi and Dharwad': 'hubli|hubballi|dharwad', 'Tumakuru': 'tumkur|tumakuru|tiptur', 'Kalaburagi and Bidar': 'gulbarga|kalaburagi|bidar|bhalki|basavakalyan',
           'Davangere and Chitradurga': 'davang|davan|chitradurga|harihar', 'Shivamogga and Chikkamagaluru': 'shimoga|shivamogga|sagar\\b|chi[ck]+a?magal|bhadravathi', 'Hassan': 'hassan|shravanabelagola|arsikere', 'Mandya and Ramanagara': 'mandya|ramanagar|maddur|srirangapatna|kanakapura|channapatna|b\\.?g\\.? ?nagar',
@@ -51,7 +52,14 @@ for n, _, code in load('comedk')['colleges']:
         if kea.get('place') == 'Rest of Karnataka': kea['place'] = mine['place']
         for k, v in kea.items(): mine.setdefault(k, v)
         if mine['place'] == 'Rest of Karnataka': mine['place'] = kea['place']
+for c in load('tnea')['colleges']: out['tnea'].setdefault(c[0], {})['place'] = c[3] or 'Rest of Tamil Nadu'
+for e, state in (('keam', 'Kerala'), ('wbjee', 'West Bengal')):
+    for c in load(e)['colleges']: out[e].setdefault(c[0], {})['place'] = c[3] or f'Rest of {state}'
 for c in load('mht')['colleges']: out['mht'].setdefault(c[0], {})['place'] = c[4]
+# What a year costs at the IIITs and other colleges JoSAA fills, from the profile each one gave JoSAA. `source` is its code there.
+for r in csv.DictReader(open(ROOT / 'data/josaa-fees.csv')):
+    assert r['college'] in names['jee'], r['college']
+    out['jee'].setdefault(r['college'], {}).update(fee=[int(r['fee']), int(r['low'] or 0), int(r['year']), int(r['what'] == 'tuition'), int(r['source'])])
 # Ranks come only from NIRF's own 2025 lists (tools/read_nirf.py), so no two years are mixed.
 new = {r['code']: r for r in csv.DictReader(open(ROOT / 'data/nirf-2025.csv'))}
 for r in csv.DictReader(open(ROOT / 'data/nirf-colleges.csv')): out[r['exam']][r['college']].update(nirf=int(new[r['code']]['rank']), year=int(new[r['code']]['year']), paper=r['code'], **({'dental': 1} if new[r['code']]['list'] == 'dental' else {}))

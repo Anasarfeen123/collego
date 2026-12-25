@@ -247,6 +247,14 @@ test('MHT CET: seats follow category, home university, women-only and fee waiver
   for (const p of seats({ home: pune })) if (p.quota !== 'SL') assert.equal(p.quota === 'HU', area.get(p.o.institute) === pune);
   assert.equal(mhtRank(marks.mhtLadder, 99), 4347); assert.equal(mhtRank(marks.mhtLadder, 100), marks.mhtLadder[0][1]); assert.equal(mhtRank(marks.mhtLadder, 0), null); assert.ok(marks.mhtLadder.every(([p, r], i, l) => !i || (p < l[i - 1][0] && r > l[i - 1][1])));
 });
+test('TNEA shows open seats to everyone, and reserved ones only to who can take them', async () => {
+  const { tneaOptions, mhtRank, seatsAt } = await import('../public/engine.js'), data = read('tnea'), kinds = (category) => [...new Set(tneaOptions(data, { rank: 30000, category }).flatMap((o) => o.pools.map((p) => p.seat)))].sort();
+  for (const [c, want] of [['OC', ['OPEN']], ['BC', ['BC', 'OPEN']], ['BCM', ['BCM', 'OPEN']], ['MBC', ['MBC', 'OPEN']], ['SC', ['OPEN', 'SC']], ['SCA', ['OPEN', 'SC', 'SCA']], ['ST', ['OPEN', 'ST']]]) assert.deepEqual(kinds(c), want, c);
+  assert.deepEqual(tneaOptions(data, { rank: 0, category: 'OC' }), []);
+  for (const o of tneaOptions(data, { rank: 30000, category: 'BC' })) for (const p of o.pools) assert.ok(p.closing[0] === 0 && p.closing[2] > 0 && p.p >= 0 && p.p <= 1);
+  const ceg = data.colleges.find((c) => c[2] === '1')[0], cse = seatsAt('tnea', data, ceg, 'OC').find((s) => s.course === 'Computer Science and Engineering'); assert.ok(cse.closing[2] < 1500);
+  const l = marks.tneaLadder; assert.ok(l.length > 200 && l.every(([m, r], i) => !i || (m < l[i - 1][0] && r >= l[i - 1][1]))); assert.ok(mhtRank(l, 190) < mhtRank(l, 189.5)); assert.equal(mhtRank(l, 10), null);
+});
 test('the split data files fit together, show gaps as 0, and refuse a part from another build', () => {
   for (const f of ['mht', 'kcet']) {
     const now = read(`${f}-now`), past = read(`${f}-past`), data = unpack(now), cells = data.rows.flatMap((r) => r.at(-1)); assert.equal(cells.length, past.first.length); assert.equal(past.first.length, past.before.length);
@@ -296,7 +304,7 @@ test('a budget keeps only courses with a known fee inside it, and distances are 
 test('what to do with a seat follows each counselling\'s own rules', () => {
   assert.equal(advise('main', 0, 1, 0)[0], 'Freeze'); assert.equal(advise('main', 0, 5, 2)[0], 'Float'); assert.equal(advise('main', 1, 5, 2, true)[0], 'Slide or float'); assert.equal(advise('main', 4, 5, 2)[0], 'Accept it');
   assert.match(advise('mht', 0, 1, 0)[0], /by itself/); assert.equal(advise('mht', 0, 2, 1)[0], 'Accept and stay in'); assert.match(advise('mht', 1, 3, 2)[0], /by itself/); assert.match(advise('mht', 2, 6, 2)[0], /by itself/); assert.equal(advise('mht', 2, 7, 2)[0], 'Accept and stay in');
-  assert.equal(advise('kcet', 0, 4, 1)[0], 'Choice 2'); assert.match(advise('kcet', 1, 4, 1)[0], /^Choice 1/); assert.equal(advise('comedk', 2, 4, 1)[0], 'Accept & Freeze'); assert.equal(advise('neet', 2, 4, 1)[0], 'Join it');
+  assert.equal(advise('kcet', 0, 4, 1)[0], 'Choice 2'); assert.match(advise('kcet', 1, 4, 1)[0], /^Choice 1/); assert.equal(advise('comedk', 2, 4, 1)[0], 'Accept & Freeze'); assert.equal(advise('neet', 2, 4, 1)[0], 'Join it'); assert.equal(advise('tnea', 0, 1, 0)[0], 'Accept and Join'); assert.match(advise('tnea', 0, 3, 2)[0], /^Accept and Upward/);
   for (const [id, s] of Object.entries(SEATS)) { assert.ok(PAPERS[id].all.length > 3, id); for (const [name, says, mind] of s.rounds) assert.ok(name && says.length && mind, id); }
 });
 test('scholarships are only hidden when something rules them out', () => {
@@ -305,3 +313,18 @@ test('scholarships are only hidden when something rules them out', () => {
 });
 
 test('a translation keeps the spaces and leaves names alone', () => { const list = { 'My list': 'मेरी सूची' }; assert.equal(say(' My list ', list), ' मेरी सूची '); assert.equal(say('IIT Bombay', list), 'IIT Bombay'); assert.equal(say('  ', list), '  '); });
+
+test('KEAM and WBJEE seats follow who can take them', async () => {
+  const { keamOptions, wbjeeOptions } = await import('../public/engine.js'), read = (id) => JSON.parse(readFileSync(new URL(`../public/data/${id}.json`, import.meta.url))), k = read('keam'), w = read('wbjee'), seats = (l) => new Set(l.flatMap((o) => o.pools.map((p) => p.seat)));
+  const sm = keamOptions(k, { rank: 12000, category: 'SM', from: 'K' }); assert.ok(sm.length > 500); assert.equal(seats(sm).size, 1); assert.ok(seats(keamOptions(k, { rank: 12000, category: 'EZ', from: 'K' })).size > 1);
+  const home = wbjeeOptions(w, { rank: 8000, category: 'AI', home: true }), out = wbjeeOptions(w, { rank: 8000, category: 'AI', home: false }); assert.ok(home.length > out.length); assert.ok(out.every((o) => o.pools.every((p) => p.quota !== 'HS')));
+});
+test('spelling mistakes are put right, and real words left alone', async () => {
+  const { respell } = await import('../public/engine.js'), texts = ['college of engineering trivandrum', 'psg tech coimbatore', 'nit karnataka surathkal', 'computer science'];
+  assert.match(JSON.stringify(respell(['trivandram', 'surathkl'], texts)), /trivandrum.*surathkal/i); assert.doesNotMatch(JSON.stringify(respell(['zzzzqq'], texts)), /trivandrum|coimbatore/i);
+});
+test('a list built for you is short, spread out and in a sensible order', async () => {
+  const { keamOptions, pickList, shortCode } = await import('../public/engine.js'), k = JSON.parse(readFileSync(new URL('../public/data/keam.json', import.meta.url))), all = keamOptions(k, { rank: 12000, category: 'SM', from: 'K' }), list = pickList(all, { aim: 'even', size: 16, most: 3 });
+  assert.ok(list.length > 8 && list.length <= 16); assert.equal(new Set(list.map((o) => o.key)).size, list.length); const per = {}; for (const o of list) per[o.institute] = (per[o.institute] || 0) + 1; assert.ok(Math.max(...Object.values(per)) <= 3); assert.ok(list.some((o) => o.band === 'safe'));
+  assert.equal(new Set(all.map((o) => shortCode(o.key))).size, all.length);
+});
