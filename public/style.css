@@ -462,3 +462,22 @@ form:not([data-step]) .stepper { display: none; }
   .results .bands :last-child { gap: 0; } .results .bands.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; margin-top: .6rem; } .results .bands.four button { padding: .45rem .3rem; border-radius: 12px; font-size: .84rem; line-height: 1.1; text-align: center; justify-items: center; } .results .bands.four b { font-size: 1.15rem; }
 }
 @media (max-width: 760px) { .acts .sharer .wide { display: none; } .results [id$=rows]:not(#vitrows) .row > .name:not([aria-expanded=true]) .what { display: block; white-space: nowrap; text-overflow: ellipsis; } .results .tools > select { padding-left: .8rem; } .toast { width: max-content; } }
+
+/* The form, folded into one line once there are results */
+.yourrank { display: none; } .folded > .yourrank { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.2rem; padding: .8rem .9rem .8rem 1.3rem; background: var(--lime-soft); border-radius: 18px; } .folded > form { display: none; } .yourrank p { margin: 0; min-width: 0; line-height: 1.3; } .yourrank b { display: block; font-size: 1.3rem; font-variant-numeric: tabular-nums; } .yourrank .second { flex: none; } .folded > .results { margin-top: 1.6rem; }
+@media print { .folded > .yourrank .second { display: none; } }
+/* My list: the choices on the left, and what to try with them on the right */
+.board.two { max-width: none; } @media (min-width: 1000px) { .board.two { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: 3rem; align-items: start; } .board.two > aside { padding-top: 3.2rem; } } .board aside > :first-child { margin-top: 0; } @media (max-width: 999px) { .board aside { margin-top: 2rem; } }
+.board aside .answers3 { grid-template-columns: 1fr; } .board aside .steps5 li { font-size: .82rem; } .board aside .offered { grid-template-columns: 1fr; } .gets { margin: .5rem 0 0; padding: .6rem .9rem; border-radius: 12px; background: var(--lime-soft); font-weight: 600; line-height: 1.3; }
+.others > summary { min-height: 56px; display: flex; align-items: center; gap: .6rem; font-size: 1.15rem; font-weight: 700; cursor: pointer; border-top: 1px solid var(--rule); } .others > summary::before { content: "+"; font-size: 1.5rem; } .others[open] > summary::before { content: "−"; }
+@media (max-width: 760px) {
+  .top nav a:not([aria-current]), .top nav a:not([aria-current]):hover { background: none; }
+  .choices li { grid-template-columns: 3.1rem minmax(0, 1fr) auto; gap: .05rem .5rem; padding: .7rem 0; } .choices li > :nth-child(2) { display: contents; } .choices li > :nth-child(2) > * { grid-column: 2 / -1; } .choices li > :nth-child(2) > a { grid-area: 1 / 2; } .choices li > .tag { grid-area: 1 / 3; align-self: start; } .choices li > .n { grid-area: 1 / 1 / 4; } .choices li > .moves { grid-area: auto / 3; margin-top: .3rem; } .choices li > :nth-child(2) > .jot { grid-column: 2; align-self: center; }
+  .choices .moves button:last-child { width: 44px; padding: 0; font-size: 0; } .choices .moves button:last-child::before { content: "×"; font-size: 1.5rem; line-height: 1; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem .8rem; } .facts dt { font-size: .92rem; gap: .25rem; } .facts dt .ico { width: 1.05rem; height: 1.05rem; } .facts dd { font-size: 1.12rem; }
+  #college .links { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; } #college .links .second { justify-content: flex-start; padding: .3rem .9rem; line-height: 1.2; text-align: left; border-radius: 14px; }
+}
+#across h2, #carry h2 { margin: 2.6rem 0 .6rem; } #carry p { max-width: 64ch; margin: 0 0 .8rem; } #carry .links { margin: 0 0 1rem; }
+.cards4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; } .cards4 a { display: block; color: inherit; text-decoration: none; transition: border-color .15s; } .cards4 a:hover { border-color: var(--ink); } .cards4 h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .3rem; } .cards4 p { margin: .7rem 0 0; line-height: 1.3; } .cards4 p > * { display: block; } .cards4 .tally { margin: 0; } .cards4 .tally b { display: inline; font-size: 1.5rem; } .cards4 small { color: var(--ink-2); }
+@media (max-width: 760px) { .choices li > .tag { justify-self: end; } }
+@media (max-width: 760px) { #college .links { grid-template-columns: repeat(2, minmax(0, 1fr)); } #college .links .second { min-width: 0; overflow-wrap: anywhere; } .facts dd { overflow-wrap: anywhere; } }

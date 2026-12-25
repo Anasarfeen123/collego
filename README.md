@@ -52,7 +52,7 @@ Choose Engineering or Medical, then your exam. Each exam has a page of its own t
 - **Support us:** other ways to help, and a UPI button once `UPI_ID` and `UPI_NAME` are filled in in `public/config.js`.
 - **Search:** forgives spelling mistakes, and says which spelling it used.
 - **Share your results:** send a link that shows your results without changing what the other person has saved.
-- **My ranks:** keep your rank for every exam in one place.
+- **My ranks:** keep your rank for every exam in one place, see what each could get you, and move everything to another device in a file, with no account.
 - **College search:** find any college by name or city from the front page.
 
 Your ranks and lists stay on your device. Once sign-in is set up, you can choose to keep them in a Google account and see them on your other devices.
