@@ -1,7 +1,7 @@
 /* Runs before the page is drawn, so a dark screen never flashes white. The choice is Auto (the device's own), Light or Dark. */
 (function () {
   var wide = matchMedia('(prefers-color-scheme: dark)'), read = function () { try { return localStorage.getItem('collego-look') || 'auto'; } catch (e) { return 'auto'; } };
-  var set = function () { var look = read(); document.documentElement.dataset.theme = look === 'auto' ? (wide.matches ? 'dark' : 'light') : look; };
+  var set = function () { var look = read(); look = look === 'auto' ? (wide.matches ? 'dark' : 'light') : look; document.documentElement.dataset.theme = look; var bar = document.querySelector('meta[name=theme-color]'); if (bar) bar.content = look === 'dark' ? '#141414' : '#aeea00'; };
   set(); wide.addEventListener('change', set); addEventListener('storage', set);
   addEventListener('DOMContentLoaded', function () {
     var pick = document.getElementById('look'); if (!pick) return; pick.value = read();

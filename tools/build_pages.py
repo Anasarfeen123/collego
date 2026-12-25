@@ -35,12 +35,24 @@ PAGES = {
         ('Percentile or merit number: which is better?', 'Your state merit number, once the CET Cell publishes it. Until then your percentile gives a close estimate, from the pairs printed in the 2026 lists.'), SAFE,
         ('What is my home university?', 'It\'s the university whose area you passed Class 12 in. Many colleges keep most of their seats for their own area, so choosing yours changes your results.'),
         ('Can students from other states apply?', 'Yes, but for a separate share of seats with its own merit list, which isn\'t here yet. These results are for Maharashtra candidates.')]),
+    'tnea': ('tnea', 'TNEA college predictor: engineering in Tamil Nadu', 'Enter your TNEA rank, or your cutoff mark out of 200, and see which of 419 Tamil Nadu engineering colleges it could get you, from the state\'s own allotment lists.', [
+        ('How do I work out my cutoff mark?', 'Take your Class 12 maths mark out of 100. Add half your physics mark and half your chemistry mark, each out of 100. That gives a mark out of 200.'), SAFE,
+        ('Can I get an OC seat if I\'m BC, MBC or SC?', 'Yes. OC seats are open to everyone, so we always show them along with your own community\'s seats. SC Arunthathiyar students can also take SC seats.'),
+        ('Why are so many 2025 ranks missing?', 'Tamil Nadu doesn\'t have its round 2 list for 2025 online. We only show a 2025 rank when the seat was still being filled in round 3, because that\'s the only time we know it was the last one.')]),
+    'keam': ('keam', 'KEAM college predictor: engineering in Kerala', 'Enter your KEAM engineering rank and see which of 141 Kerala engineering colleges it could get you, with yearly fees, from the state\'s own last ranks.', [
+        ('Can I use my KEAM score instead of a rank?', 'Not yet. Your rank depends on your Class 12 marks as well as the exam, and Kerala doesn\'t publish which totals got which rank. Use the rank on the CEE\'s rank list.'), SAFE,
+        ('What if I\'m not from Kerala?', 'If you studied or lived in Kerala, you can take state merit seats at every college. If not, you can only take them at private colleges at first. Reserved seats are only for people of Kerala origin.'),
+        ('What do the fees cover?', 'They\'re what a merit student pays in the first year, from the 2026-27 orders and college lists. Where there are two figures, the lower one is for families with lower incomes. Hostel costs and deposits are extra.')]),
+    'wbjee': ('wbjee', 'WBJEE college predictor: engineering in West Bengal', 'Enter your WBJEE general rank and see which of 87 West Bengal engineering colleges it could get you, from four years of the board\'s own closing ranks.', [
+        ('Should I use my GMR or my category rank?', 'Your general merit rank, GMR. The board prints closing ranks for every seat by GMR, even for SC, ST and OBC seats.'), FAIR,
+        ('Can students from other states apply?', 'Yes, for the all India seats. Home state, reserved and fee waiver seats need West Bengal domicile: ten years living there, or a parent with a permanent address there.'),
+        ('Where are the fees?', 'We couldn\'t find an official list for West Bengal, so we left them out. Ask each college before you choose, because private ones cost far more than government ones.')]),
     'vit': ('viteee', 'VITEEE college predictor: branches at every VIT campus', 'Enter your VITEEE rank or marks and see which branches, campuses and fee categories you could get at VIT, from ranks students reported.', [
         ('Where do these ranks come from?', 'VIT doesn\'t publish cutoffs. We use 202 ranks that students reported in 2025, and a table of how full each category was after every counselling phase. Nobody has checked them, so use this as a rough guide.'),
         ('What are the fee categories?', 'VIT sells the same branch at five fees. Category 1 costs the least and fills first, and category 5 costs the most.'),
         ('Can I change my branch later?', 'No. Once VIT gives you a branch, campus and category, you can\'t move up, so put your choices in the right order.')]),
 }
-HOME = ('Collego: see which colleges your rank can get you', 'Enter your JEE Main, JEE Advanced, NEET, KCET, COMEDK, MHT CET or VITEEE rank and see the engineering and medical colleges it could reach, from real closing ranks.')
+HOME = ('Collego: see which colleges your rank can get you', 'Enter your JEE Main, JEE Advanced, NEET, KCET, COMEDK, MHT CET, TNEA, KEAM, WBJEE or VITEEE rank and see the engineering and medical colleges it could reach, from real closing ranks.')
 def head(page, title, about, address, image, words):
     for pattern, value in ((r'(<title>).*?(</title>)', title), (r'(<meta name="description" content=").*?(">)', about), (r'(<link rel="canonical" href=").*?(">)', address), (r'(<meta property="og:url" content=").*?(">)', address),
                            (r'(<meta property="og:title" content=").*?(">)', title), (r'(<meta property="og:description" content=").*?(">)', about), (r'(<meta property="og:image" content=").*?(">)', SITE + image), (r'(<meta property="og:image:alt" content=").*?(">)', words)):

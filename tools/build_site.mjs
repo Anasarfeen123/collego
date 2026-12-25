@@ -22,9 +22,9 @@ const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 
 /* ---------- a page for every college ---------- */
 const places = data('colleges'), notes = data('notes'), josaa = data('josaa'), whole = (n) => addPast(unpack(data(`${n}-now`)), data(`${n}-past`));
-const files = { main: josaa, advanced: josaa, neet: data('neet'), kcet: whole('kcet'), comedk: data('comedk'), mht: whole('mht') };
-const OPEN = { main: 'OPEN', advanced: 'OPEN', neet: 'Open', kcet: 'GMG', comedk: 'GM', mht: 'OPEN' };
-const QUOTAS = { HS: 'home state', OS: 'other states', GO: 'Goa', JK: 'Jammu and Kashmir', LA: 'Ladakh', HU: 'home area', OHU: 'other areas', SL: 'whole state' };
+const files = { main: josaa, advanced: josaa, neet: data('neet'), kcet: whole('kcet'), comedk: data('comedk'), mht: whole('mht'), tnea: data('tnea'), keam: data('keam'), wbjee: data('wbjee') };
+const OPEN = { main: 'OPEN', advanced: 'OPEN', neet: 'Open', kcet: 'GMG', comedk: 'GM', mht: 'OPEN', tnea: 'OC', keam: 'SM', wbjee: 'AI' };
+const QUOTAS = { HS: 'home state', OS: 'other states', GO: 'Goa', JK: 'Jammu and Kashmir', LA: 'Ladakh', HU: 'home area', OHU: 'other areas', SL: 'whole state', IN: 'all India seats' };
 const front = read('index.html'), csp = front.match(/<meta http-equiv="Content-Security-Policy"[^>]*>/)[0];
 const menus = [/<nav aria-label="Pages">[\s\S]*?<\/nav>/, /<nav class="exams"[\s\S]*?<\/nav>/].map((r) => front.match(r)[0]);
 const shell = ({ title, about, path, up, image, body, extra = '' }) => `<!doctype html>
@@ -70,9 +70,10 @@ for (const [exam, page] of Object.entries(EXAM_PAGES)) {
   for (const name of names) {
     const info = places[group][name] || {}, note = notes[info.article] || {}, up = '../../../', path = `college/${page.slug}/${slugs.get(name)}/`, app = `${up}${page.slug}/#college/${exam}/${encodeURIComponent(name)}`;
     const seats = seatsAt(exam, files[exam], name, OPEN[exam]), courses = byName.get(name).length, wiki = info.article ? `https://en.wikipedia.org/wiki/${encodeURIComponent(info.article.replace(/ /g, '_'))}` : '';
-    const shown = proper(name), title = `${shown}: ${page.name} cutoffs 2024 to 2026 | Collego`, hardest = seats.find((s) => s.closing[2]);
-    const about = `${shown}${info.place && !shown.includes(info.place) ? `, ${info.place}` : ''}: ${page.name} closing ranks for ${courses} ${courses === 1 ? 'course' : 'courses'} in 2024, 2025 and 2026${hardest ? `. ${hardest.course} closed at ${num(hardest.closing[2])} in 2026` : ''}.`;
-    const facts = [['NIRF rank', info.nirf ? `${info.nirf} in ${info.year}` : ''], ['Founded', info.founded], [exam === 'kcet' || exam === 'comedk' ? 'City' : exam === 'mht' ? 'Region' : 'State', info.place], ['Courses here', courses]].filter(([, v]) => v);
+    const two = exam === 'tnea' || exam === 'keam', years = two ? [2, 1] : [2, 1, 0], span = two ? '2025 and 2026' : '2024 to 2026', gap = exam === 'tnea' ? 'Not known' : 'none';
+    const shown = proper(name), title = `${shown}: ${page.name} cutoffs ${span} | Collego`, hardest = seats.find((s) => s.closing[2]);
+    const about = `${shown}${info.place && !shown.includes(info.place) ? `, ${info.place}` : ''}: ${page.name} closing ranks for ${courses} ${courses === 1 ? 'course' : 'courses'} in ${two ? '2025 and 2026' : '2024, 2025 and 2026'}${hardest ? `. ${hardest.course} closed at ${num(hardest.closing[2])} in 2026` : ''}.`;
+    const facts = [['NIRF rank', info.nirf ? `${info.nirf} in ${info.year}` : ''], ['Founded', info.founded], [exam === 'kcet' || exam === 'comedk' ? 'City' : exam === 'mht' ? 'Region' : two ? 'District' : exam === 'wbjee' ? 'Area' : 'State', info.place], ['Courses here', courses]].filter(([, v]) => v);
     const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Collego', ''], [page.name, `${page.slug}/`], [shown, path]].map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + p })) };
     const body = `    <nav class="crumbs" aria-label="You are here"><a href="${up}">Collego</a>,<a href="${up}${page.slug}/">${page.name}</a>,<a href="${up}college/#${page.slug}">colleges</a></nav>
     <h1>${esc(shown)}</h1>
@@ -80,10 +81,10 @@ for (const [exam, page] of Object.entries(EXAM_PAGES)) {
 ${info.photo ? `    <img class="cover" src="${up}photos/${info.photo}.webp" alt="${esc(shown)} campus" width="800" height="500">\n    <p class="credit">Photo by ${esc(info.by)}, <a href="${esc(info.page)}">${esc(info.license)}</a></p>\n` : ''}    <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 ${note.text ? `    <div class="intro"><p>${esc(note.text)}</p><small>From <a href="${esc(wiki)}">Wikipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></small></div>\n` : ''}    <h2>${page.name} closing ranks</h2>
     <p class="note">${page.seats} The number is the last ${page.rank} to get a seat, so you want it to be higher than yours. For other categories and your own chance, <a href="${esc(app)}">open this college in Collego</a>.</p>
-${seats.length ? `    <div class="scroll" tabindex="0"><table class="grid"><thead><tr><th scope="col">Course</th><th scope="col">2026</th><th scope="col">2025</th><th scope="col">2024</th></tr></thead><tbody>
-${seats.map((s) => `      <tr><th scope="row">${esc(s.course)}<small>${esc([s.degree, QUOTAS[s.quota], s.fee ? `₹${num(s.fee)} a year` : ''].filter(Boolean).join(', '))}</small></th>${[2, 1, 0].map((i) => `<td>${num(s.closing[i])}</td>`).join('')}</tr>`).join('\n')}
+${seats.length ? `    <div class="scroll" tabindex="0"><table class="grid"><thead><tr><th scope="col">Course</th>${years.map((i) => `<th scope="col">${2024 + i}</th>`).join('')}</tr></thead><tbody>
+${seats.map((s) => `      <tr><th scope="row">${esc(s.course)}<small>${esc([s.degree, QUOTAS[s.quota], s.fee ? `₹${num(s.fee)} a year` : ''].filter(Boolean).join(', '))}</small></th>${years.map((i) => `<td>${s.closing[i] ? num(s.closing[i]) : gap}</td>`).join('')}</tr>`).join('\n')}
     </tbody></table></div>` : '    <p class="nothing">No open seats are listed here. Other categories may have some.</p>'}
-    <p class="fineprint">Source: ${page.source}. "None" can also mean the course was new, or had another name.</p>`;
+    <p class="fineprint">Source: ${page.source}.${exam === 'tnea' ? ' "Not known" means the round 2 list for 2025 isn\'t online.' : ' "None" can also mean the course was new, or had another name.'}</p>`;
     put(path, shell({ title, about, path, up, image: info.photo ? `photos/${info.photo}.webp` : `share/${page.slug}.png`, body, extra: `\n  <script type="application/ld+json">${JSON.stringify(crumbs).replace(/</g, '\\u003c')}</script>` }));
     urls.push(path); lists[exam].push([shown, `${page.slug}/${slugs.get(name)}/`]);
   }

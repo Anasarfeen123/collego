@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en" data-exam="tnea">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TNEA college predictor: engineering in Tamil Nadu</title>
+  <meta name="description" content="Enter your TNEA rank, or your cutoff mark out of 200, and see which of 419 Tamil Nadu engineering colleges it could get you, from the state&#x27;s own allotment lists.">
+  <meta name="theme-color" content="#aeea00">
+  <link rel="canonical" href="https://anasarfeen123.github.io/collego/tnea/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Collego">
+  <meta property="og:url" content="https://anasarfeen123.github.io/collego/tnea/">
+  <meta property="og:title" content="TNEA college predictor: engineering in Tamil Nadu">
+  <meta property="og:description" content="Enter your TNEA rank, or your cutoff mark out of 200, and see which of 419 Tamil Nadu engineering colleges it could get you, from the state&#x27;s own allotment lists.">
+  <meta property="og:image" content="https://anasarfeen123.github.io/collego/share/tnea.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TNEA college predictor: engineering in Tamil Nadu">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://*.supabase.co https://eu.i.posthog.com https://us.i.posthog.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icon-180.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preload" href="../fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../data/start.json" as="fetch" crossorigin>
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../style.css">
+  <script type="module" src="../app.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out my cutoff mark?", "acceptedAnswer": {"@type": "Answer", "text": "Take your Class 12 maths mark out of 100. Add half your physics mark and half your chemistry mark, each out of 100. That gives a mark out of 200."}}, {"@type": "Question", "name": "What do Safe, Good chance and Reach mean?", "acceptedAnswer": {"@type": "Answer", "text": "They say how often seats like that one stayed open to a rank like yours a year later. Safe means it nearly always did, and Reach means it seldom did. How each exam tested is on the About page."}}, {"@type": "Question", "name": "Can I get an OC seat if I'm BC, MBC or SC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. OC seats are open to everyone, so we always show them along with your own community's seats. SC Arunthathiyar students can also take SC seats."}}, {"@type": "Question", "name": "Why are so many 2025 ranks missing?", "acceptedAnswer": {"@type": "Answer", "text": "Tamil Nadu doesn't have its round 2 list for 2025 online. We only show a 2025 rank when the seat was still being filled in round 3, because that's the only time we know it was the last one."}}]}</script>
+</head>
+<body>
+  <a class="skip" href="#page">Skip to the page</a>
+  <header>
+    <div class="top">
+      <a class="brand" href="../"><img src="../icon.svg" alt="" width="36" height="36">Collego</a>
+      <nav aria-label="Pages">
+        <a href="#colleges"><svg class="ico" aria-hidden="true"><use href="../icons.svg#college"/></svg>Colleges</a><a href="#dates" aria-label="Exam dates"><svg class="ico" aria-hidden="true"><use href="../icons.svg#calendar"/></svg><span class="wide">Exam dates</span><span class="slim">Dates</span></a><a href="#list"><svg class="ico" aria-hidden="true"><use href="../icons.svg#list"/></svg>My list <b id="count"></b></a><a href="#ranks" aria-label="My ranks"><svg class="ico" aria-hidden="true"><use href="../icons.svg#person"/></svg><span class="wide">My ranks</span><span class="slim">Ranks</span></a>
+      </nav>
+      <button type="button" class="me" id="me" hidden></button>
+    </div>
+    <nav class="exams" id="switch" aria-label="Exams"><div><span id="engbar">Engineering</span><div role="group" aria-labelledby="engbar"><a data-exam="main" href="../jee-main/">JEE Main</a><a data-exam="advanced" href="../jee-advanced/">JEE Advanced</a><a data-exam="vit" href="../viteee/">VITEEE</a><a data-exam="kcet" href="../kcet/">KCET</a><a data-exam="comedk" href="../comedk/">COMEDK</a><a data-exam="mht" href="../mht-cet/">MHT CET</a><a data-exam="tnea" href="../tnea/">TNEA</a><a data-exam="keam" href="../keam/">KEAM</a><a data-exam="wbjee" href="../wbjee/">WBJEE</a></div><span id="medbar">Medical</span><div role="group" aria-labelledby="medbar"><a data-exam="neet" href="../neet/">NEET</a></div></div></nav>
+  </header>
+  <p id="status" class="unseen" role="status"></p>
+
+  <main id="page">
+    <section class="home" id="home" hidden>
+      <div class="welcome">
+        <div class="hello">
+          <div class="pitch"><h1 tabindex="-1">See the colleges your rank can get you</h1><p>We compare your rank with where students really got in, so you know what's safe, what's close and what's a long shot.</p></div>
+          <form class="quick" id="quick" autocomplete="off" aria-labelledby="quickfor">
+            <h2 id="quickfor">Start here</h2>
+            <label>Your exam <select id="quickexam"></select></label>
+            <label><span id="quickask">Your rank</span> <input id="quickrank" class="big" inputmode="numeric" maxlength="9" aria-describedby="quickoops"></label>
+            <p class="oops" id="quickoops" role="alert"></p>
+            <button class="main">See my colleges</button>
+            <a id="quickmarks" href="../jee-main/">I don't have a rank yet</a>
+          </form>
+          <ul class="promises"><li><b>Real closing ranks</b> from 2024, 2025 and 2026</li><li><b>Free,</b> with no ads and no sign-up</li><li><b>Private.</b> Your exact rank stays in your browser</li></ul>
+      <section class="seek" aria-labelledby="seekfor">
+        <h2 id="seekfor">Have a college in mind?</h2>
+        <div class="seekbox"><input type="search" id="seek" maxlength="80" placeholder="Find a college by name or city" aria-labelledby="seekfor" autocomplete="off"><ul id="found" aria-live="polite"></ul></div>
+      </section>
+        </div>
+        <h2 class="pickfor">Or go straight to your exam</h2>
+        <nav class="sides" id="doors" aria-label="Choose your exam">
+          <section class="side" aria-labelledby="engfor"><h2 id="engfor">Engineering</h2><div class="doors5">
+            <a class="door" data-exam="main" href="../jee-main/"><img src="../photos/national-institute-of-technology-tiruchirappalli-clock-tower-nitt.webp" srcset="../photos/small/national-institute-of-technology-tiruchirappalli-clock-tower-nitt.webp 480w, ../photos/national-institute-of-technology-tiruchirappalli-clock-tower-nitt.webp 800w" sizes="(max-width: 760px) 46vw, 24rem" alt="" width="800" height="500"><span class="tag2"><svg class="ico" aria-hidden="true"><use href="../icons.svg#target"/></svg></span><span class="say"><b>JEE Main</b><span>NITs, IIITs and more</span><small></small></span></a>
+            <a class="door" data-exam="advanced" href="../jee-advanced/"><img src="../photos/iit-bombay.webp" srcset="../photos/small/iit-bombay.webp 480w, ../photos/iit-bombay.webp 800w" sizes="(max-width: 760px) 46vw, 24rem" alt="" width="800" height="500"><span class="tag2"><svg class="ico" aria-hidden="true"><use href="../icons.svg#peak"/></svg></span><span class="say"><b>JEE Advanced</b><span>All 23 IITs</span><small></small></span></a>
+            <a class="door" data-exam="vit" href="../viteee/"><img src="../photos/vellore-institute-of-technology.webp" srcset="../photos/small/vellore-institute-of-technology.webp 480w, ../photos/vellore-institute-of-technology.webp 800w" sizes="(max-width: 760px) 46vw, 24rem" alt="" width="800" height="500"><span class="tag2"><svg class="ico" aria-hidden="true"><use href="../icons.svg#cap"/></svg></span><span class="say"><b>VITEEE</b><span>Four VIT campuses</span><small></small></span></a>
+            <a class="door" data-exam="kcet" href="../kcet/"><img src="../photos/university-of-visvesvaraya-college-of-engineering.webp" srcset="../photos/small/university-of-visvesvaraya-college-of-engineering.webp 480w, ../photos/university-of-visvesvaraya-college-of-engineering.webp 800w" sizes="(max-width: 760px) 46vw, 24rem" alt="" width="800" height="500"><span class="tag2"><svg class="ico" aria-hidden="true"><use href="../icons.svg#pin"/></svg></span><span class="say"><b>KCET</b><span>Karnataka, through KEA</span><small></small></span></a>
+            <a class="door" data-exam="comedk" href="../comedk/"><img src="../photos/r-v-college-of-engineering-rv-college-admin-block.webp" srcset="../photos/small/r-v-college-of-engineering-rv-college-admin-block.webp 480w, ../photos/r-v-college-of-engineering-rv-college-admin-block.webp 800w" sizes="(max-width: 760px) 46vw, 24rem" alt="" width="800" height="500"><span class="tag2"><svg class="ico" aria-hidden="true"><use href="../icons.svg#gear"/></svg></span><span class="say"><b>COMEDK</b><span>Private colleges in Karnataka</span><small></small></span></a>
+            <a class="door" data-exam="mht" href="../mht-cet/"><img src="../photos/veermata-jijabai-technological-institute.webp" srcset="../photos/small/veermata-jijabai-technological-institute.webp 480w, ../photos/veermata-jijabai-technological-institute.webp 800w" sizes="(max-width: 760px) 46vw, 24rem" alt="" width="800" height="500"><span class="tag2"><svg class="ico" aria-hidden="true"><use href="../icons.svg#bridge"/></svg></span><span class="say"><b>MHT CET</b><span>Every college in Maharashtra</span><small></small></span></a>
+            <a class="door" data-exam="tnea" href="../tnea/"><img src="../photos/psg-college-of-technology.webp" srcset="../photos/small/psg-college-of-technology.webp 480w, ../photos/psg-college-of-technology.webp 800w" sizes="(max-width: 760px) 46vw, 24rem" alt="" width="800" height="500"><span class="tag2"><svg class="ico" aria-hidden="true"><use href="../icons.svg#book"/></svg></span><span class="say"><b>TNEA</b><span>Tamil Nadu, on Class 12 marks</span><small></small></span></a>
+            <a class="door" data-exam="keam" href="../keam/"><img src="../photos/government-engineering-college-thrissur.webp" srcset="../photos/small/government-engineering-college-thrissur.webp 480w, ../photos/government-engineering-college-thrissur.webp 800w" sizes="(max-width: 760px) 46vw, 24rem" alt="" width="800" height="500"><span class="tag2"><svg class="ico" aria-hidden="true"><use href="../icons.svg#wave"/></svg></span><span class="say"><b>KEAM</b><span>Kerala</span><small></small></span></a>
+            <a class="door" data-exam="wbjee" href="../wbjee/"><img src="../photos/haldia-institute-of-technology.webp" srcset="../photos/small/haldia-institute-of-technology.webp 480w, ../photos/haldia-institute-of-technology.webp 800w" sizes="(max-width: 760px) 46vw, 24rem" alt="" width="800" height="500"><span class="tag2"><svg class="ico" aria-hidden="true"><use href="../icons.svg#bolt"/></svg></span><span class="say"><b>WBJEE</b><span>West Bengal</span><small></small></span></a>
+          </div></section>
+          <section class="side med" aria-labelledby="medfor"><h2 id="medfor">Medical</h2><div class="doors5">
+            <a class="door" data-exam="neet" href="../neet/"><img src="../photos/all-india-institute-of-medical-sciences-delhi-aiims-central-lawn.webp" srcset="../photos/small/all-india-institute-of-medical-sciences-delhi-aiims-central-lawn.webp 480w, ../photos/all-india-institute-of-medical-sciences-delhi-aiims-central-lawn.webp 800w" sizes="(max-width: 760px) 46vw, 24rem" alt="" width="800" height="500"><span class="tag2"><svg class="ico" aria-hidden="true"><use href="../icons.svg#pulse"/></svg></span><span class="say"><b>NEET</b><span>MBBS and BDS seats at over 600 colleges</span><small></small></span></a>
+          </div></section>
+        </nav>
+      </div>
+      <section class="lit steps" aria-labelledby="stepsfor">
+        <h2 id="stepsfor">How it works</h2>
+        <ol>
+          <li><b>Add your rank</b><span>Marks or a percentile work too. We turn them into a likely rank.</span></li>
+          <li><b>See your chances</b><span>Every course is marked safe, a good chance or a reach, with its last three closing ranks.</span></li>
+          <li><b>Build your list</b><span>Save the ones you like and put them in order. We check the list before you fill in your choices.</span></li>
+        </ol>
+      </section>
+      <form id="start" autocomplete="off" aria-labelledby="tryfor">
+        <h2 id="tryfor">Drag the line to see what opens up</h2>
+        <fieldset class="pick" id="pick"><legend class="unseen">Your exam</legend></fieldset>
+        <fieldset class="modes how" id="how"><legend>I have my</legend></fieldset>
+        <label class="ask" for="startrank">What can <span id="askbefore">rank </span><input id="startrank" inputmode="numeric" maxlength="9" aria-describedby="asknote"><span id="askafter"></span> get you?</label>
+        <div class="asked"><select id="shift3" aria-label="Your shift" hidden></select><p id="asknote" aria-live="polite"></p></div>
+        <div class="stage" id="stage">
+          <div class="climb" id="climb" aria-hidden="true"></div>
+          <input type="range" id="drag" min="0" max="1000" aria-label="Drag to change your rank">
+        </div>
+        <div class="go">
+          <button class="main" id="startgo">See all JEE Main colleges</button>
+          <button class="second" type="button" id="startpick">Choose courses and filters</button>
+        </div>
+      </form>
+      <section class="lit" aria-labelledby="openfor">
+        <div class="headline"><h2 id="openfor"></h2><a class="second" href="#colleges">Browse every college</a></div>
+        <div class="shots" id="shots"></div>
+      </section>
+      <section class="lit soon" id="soon" aria-labelledby="soonfor">
+        <div class="headline"><h2 id="soonfor">Coming up</h2><a class="second" href="#dates">All exam dates</a></div>
+        <ol class="days" id="soondays"></ol>
+      </section>
+      <section class="doors" aria-label="Tools">
+        <a href="../jee-main/#percentile"><svg class="ico" aria-hidden="true"><use href="../icons.svg#chart"/></svg><b>Marks to percentile</b><span>Any JEE Main shift of 2025 or 2026.</span><i class="mini bars" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></i></a>
+        <a href="#colleges"><svg class="ico" aria-hidden="true"><use href="../icons.svg#college"/></svg><b>Browse colleges</b><span>Photos, NIRF ranks, courses and cutoffs.</span><i class="mini tiles" aria-hidden="true"><u></u><u></u><u></u><u></u></i></a>
+        <a href="#list"><svg class="ico" aria-hidden="true"><use href="../icons.svg#list"/></svg><b>Order your choices</b><span>See which seat your list would have won, and compare them side by side.</span><i class="mini rows" aria-hidden="true"><u></u><u></u><u></u></i></a>
+        <a href="#after"><svg class="ico" aria-hidden="true"><use href="../icons.svg#cap"/></svg><b>After your result</b><span>What to do with a seat, papers to carry, and scholarships.</span><i class="mini rows" aria-hidden="true"><u></u><u></u><u></u></i></a>
+      </section>
+      <section class="lit faq" aria-labelledby="faqfor">
+        <h2 id="faqfor">Common questions</h2>
+        <details><summary>Which exam should I look at?</summary><p>For engineering, JEE Main leads to NITs and IIITs, and JEE Advanced to the IITs. KCET and COMEDK are for Karnataka, MHT CET is for Maharashtra, TNEA is for Tamil Nadu and goes by your Class 12 marks, KEAM is for Kerala, WBJEE is for West Bengal, and VITEEE is only for VIT. NEET is the one exam for MBBS and BDS.</p></details>
+        <details><summary>How close is the rank from my marks?</summary><p>For JEE Main, pick your shift and you'll get a range, because the same marks are worth more in a hard shift. A percentile gives a much closer rank. NTA doesn't publish marks for each shift, so nobody can tell you exactly before your result.</p></details>
+        <details><summary>What do Safe, Good chance and Reach mean?</summary><p>They say how often seats like that one stayed open to a rank like yours a year later. When we checked our JEE method against 2026, seats it called safe stayed open 96% of the time.</p></details>
+        <details><summary>Should I use my common rank or my category rank?</summary><p>Both, if you have them. Open seats go by common rank and reserved seats go by category rank. Your scorecard shows both. We don't guess a category rank from your marks, because NTA doesn't publish enough to do it well.</p></details>
+        <details><summary>Can a JEE Main rank get me into an IIT?</summary><p>No. IITs only use JEE Advanced ranks. JEE Main decides whether you can sit JEE Advanced, and it's the rank used by NITs, IIITs and many other colleges.</p></details>
+        <details><summary>Why does my home state matter?</summary><p>NITs keep half their seats for students who passed Class 12 in that state, and those seats have their own closing ranks. Choose your state on the JEE Main page to see the right ones.</p></details>
+        <details><summary>Do you keep my rank?</summary><p id="keepfaq">No. Your ranks and your list stay in this browser.</p></details>
+      </section>
+    </section>
+
+    <section class="exam own" id="main" hidden>
+      <div class="hero"><h1 tabindex="-1">What can your JEE Main rank get you?</h1><p>111 NITs, IIITs and other colleges, from the last three years of JoSAA closing ranks.</p><button type="button" class="second share"><svg class="ico" aria-hidden="true"><use href="../icons.svg#share"/></svg>Share this page</button></div>
+      <form class="card" id="mainform" autocomplete="off">
+        <fieldset class="modes" id="mainmodes"><legend>I have my</legend><label><input type="radio" name="mainmode" value="rank" checked><span>Rank</span></label><label><input type="radio" name="mainmode" value="percentile"><span>Percentile</span></label><label><input type="radio" name="mainmode" value="marks"><span>Marks</span></label></fieldset>
+        <div class="fields" data-mode="rank" id="mainranks"></div>
+        <div class="fields" data-mode="percentile" hidden><label>JEE Main percentile <input id="mainscore" class="big" inputmode="decimal" placeholder="like 98.5" maxlength="11"></label></div>
+        <div class="fields" data-mode="marks" hidden><label>JEE Main marks <input id="mainmarks2" class="big" inputmode="numeric" placeholder="out of 300" maxlength="3"></label><label>Your shift <select id="shift2"></select></label><details class="subjects3"><summary>Add up my subjects</summary><div class="fields three" data-for="mainmarks2" data-parts="Physics -25 100,Chemistry -25 100,Maths -25 100"></div></details></div>
+        <div class="guesses" id="mainguess" aria-live="polite"></div>
+        <div class="fields"><label>Category <select id="maincategory"><option value="GEN">General</option><option value="EWS">EWS</option><option value="OBC-NCL">OBC-NCL</option><option>SC</option><option>ST</option></select></label><label>State where you passed Class 12 <select id="mainstate"><option value="">Choose a state</option></select></label></div>
+        <div class="ticks">
+          <label><input type="checkbox" id="mainfemale"> Include women-only seats</label>
+          <label><input type="checkbox" id="mainpwd"> Include PwD seats</label>
+        </div>
+        <p class="oops" id="mainoops" role="alert"></p>
+        <div class="send"><button class="main">See my colleges</button><a href="#percentile">Compare every shift</a></div>
+      </form>
+      <div class="results" id="mainout" hidden>
+        <h2 class="for" id="mainfor" tabindex="-1"></h2>
+        <p class="nudge" id="mainnudge"></p>
+        <div class="report" id="mainreport"></div>
+        <h3 class="every">Every course you could get</h3>
+        <div class="bands" id="mainbands" role="group" aria-label="How likely"></div>
+        <p class="note" id="mainnote"></p>
+        <div class="tools" id="maintools"></div>
+        <div id="mainrows"></div>
+      </div>
+    </section>
+
+    <section class="exam own" id="advanced" hidden>
+      <div class="hero"><h1 tabindex="-1">What can your JEE Advanced rank get you?</h1><p>Every course at the 23 IITs, from the last three years of JoSAA closing ranks.</p><button type="button" class="second share"><svg class="ico" aria-hidden="true"><use href="../icons.svg#share"/></svg>Share this page</button></div>
+      <form class="card" id="advancedform" autocomplete="off">
+        <fieldset class="modes" id="advancedmodes"><legend>I have my</legend><label><input type="radio" name="advancedmode" value="rank" checked><span>Rank</span></label><label><input type="radio" name="advancedmode" value="marks"><span>Marks</span></label></fieldset>
+        <div class="fields" data-mode="rank" id="advancedranks"></div>
+        <div class="fields" data-mode="marks" hidden><label>JEE Advanced marks <input id="advancedscore" class="big" inputmode="numeric" placeholder="out of 360" maxlength="3"></label><details class="subjects3"><summary>Add up my subjects</summary><div class="fields three" data-for="advancedscore" data-parts="Physics -60 120,Chemistry -60 120,Maths -60 120"></div></details></div>
+        <div class="guesses" id="advancedguess" aria-live="polite"></div>
+        <div class="fields"><label>Category <select id="advancedcategory"><option value="GEN">General</option><option value="EWS">EWS</option><option value="OBC-NCL">OBC-NCL</option><option>SC</option><option>ST</option></select></label></div>
+        <div class="ticks">
+          <label><input type="checkbox" id="advancedfemale"> Include women-only seats</label>
+          <label><input type="checkbox" id="advancedpwd"> Include PwD seats</label>
+        </div>
+        <p class="oops" id="advancedoops" role="alert"></p>
+        <div class="send"><button class="main">See my colleges</button></div>
+      </form>
+      <div class="results" id="advancedout" hidden>
+        <h2 class="for" id="advancedfor" tabindex="-1"></h2>
+        <p class="nudge" id="advancednudge"></p>
+        <div class="report" id="advancedreport"></div>
+        <h3 class="every">Every course you could get</h3>
+        <div class="bands" id="advancedbands" role="group" aria-label="How likely"></div>
+        <p class="note" id="advancednote"></p>
+        <div class="tools" id="advancedtools"></div>
+        <div id="advancedrows"></div>
+      </div>
+    </section>
+
+    <section class="exam own" id="neet" hidden>
+      <div class="hero"><h1 tabindex="-1">What can your NEET rank get you?</h1><p>MBBS and BDS seats at over 600 colleges, from three years of MCC's all India results.</p><button type="button" class="second share"><svg class="ico" aria-hidden="true"><use href="../icons.svg#share"/></svg>Share this page</button></div>
+      <form class="card" id="neetform" autocomplete="off">
+        <fieldset class="modes" id="neetmodes"><legend>I have my</legend><label><input type="radio" name="neetmode" value="rank" checked><span>Rank</span></label><label><input type="radio" name="neetmode" value="marks"><span>Marks</span></label></fieldset>
+        <div class="fields">
+          <label data-mode="rank">All India rank <input id="neetrank" class="big" inputmode="numeric" placeholder="20,000" maxlength="9"></label>
+          <label data-mode="marks" hidden>NEET marks <input id="neetscore" class="big" inputmode="numeric" placeholder="out of 720" maxlength="3"></label>
+          <label>Category <select id="neetcategory"><option value="GEN">General</option><option value="EWS">EWS</option><option value="OBC-NCL">OBC-NCL</option><option>SC</option><option>ST</option></select></label>
+        </div>
+        <div data-mode="marks" hidden><details class="subjects3"><summary>Add up my subjects</summary><div class="fields three" data-for="neetscore" data-parts="Physics -45 180,Chemistry -45 180,Biology -90 360"></div></details></div>
+        <div class="guesses" id="neetguess" aria-live="polite"></div>
+        <div class="ticks"><label><input type="checkbox" id="neetpwd"> Include PwD seats</label></div>
+        <p class="oops" id="neetoops" role="alert"></p>
+        <button class="main">See my colleges</button>
+      </form>
+      <div class="results" id="neetout" hidden>
+        <h2 class="for" id="neetfor" tabindex="-1"></h2>
+        <p class="nudge" id="neetnudge"></p>
+        <div class="report" id="neetreport"></div>
+        <h3 class="every">Every course you could get</h3>
+        <div class="bands" id="neetbands" role="group" aria-label="How likely"></div>
+        <p class="note" id="neetnote"></p>
+        <div class="tools" id="neettools"></div>
+        <div id="neetrows"></div>
+      </div>
+    </section>
+
+    <section class="exam own" id="kcet" hidden>
+      <div class="hero"><h1 tabindex="-1">What can your KCET rank get you?</h1><p>Engineering at 238 Karnataka colleges, from three years of KEA cutoffs.</p><button type="button" class="second share"><svg class="ico" aria-hidden="true"><use href="../icons.svg#share"/></svg>Share this page</button></div>
+      <form class="card" id="kcetform" autocomplete="off">
+        <fieldset class="modes" id="kcetmodes"><legend>I have my</legend><label><input type="radio" name="kcetmode" value="rank" checked><span>Rank</span></label><label><input type="radio" name="kcetmode" value="marks"><span>Marks</span></label></fieldset>
+        <div class="fields" data-mode="marks" hidden><label>KCET marks <input id="kcetscore" class="big" inputmode="numeric" placeholder="out of 180" maxlength="3"></label><label>Class 12 marks in physics, chemistry and maths <input id="boardscore" class="big" inputmode="numeric" placeholder="out of 300" maxlength="3"></label><details class="subjects3"><summary>Add up my subjects</summary><div class="fields three" data-for="kcetscore" data-parts="Physics 0 60,Chemistry 0 60,Maths 0 60"></div></details></div>
+        <div class="guesses" id="kcetguess" aria-live="polite"></div>
+        <div class="fields">
+          <label data-mode="rank">Engineering rank <input id="kcetrank" class="big" inputmode="numeric" placeholder="15,000" maxlength="9"></label>
+          <label>Category <select id="kcetcategory"><option value="GM">General merit</option><option value="1">Category 1</option><option>2A</option><option>2B</option><option>3A</option><option>3B</option><option value="S1">SC (A)</option><option value="S2">SC (B)</option><option value="S3">SC (C, 80% part)</option><option value="S4">SC (C, 20% part)</option><option>ST</option></select></label>
+        </div>
+        <div class="ticks">
+          <label><input type="checkbox" id="kcetrural"> Rural quota</label>
+          <label><input type="checkbox" id="kcetkannada"> Kannada medium quota</label>
+        </div>
+        <p class="oops" id="kcetoops" role="alert"></p>
+        <button class="main">See my colleges</button>
+      </form>
+      <div class="results" id="kcetout" hidden>
+        <h2 class="for" id="kcetfor" tabindex="-1"></h2>
+        <p class="nudge" id="kcetnudge"></p>
+        <div class="report" id="kcetreport"></div>
+        <h3 class="every">Every course you could get</h3>
+        <div class="bands" id="kcetbands" role="group" aria-label="How likely"></div>
+        <p class="note" id="kcetnote"></p>
+        <div class="tools" id="kcettools"></div>
+        <div id="kcetrows"></div>
+      </div>
+    </section>
+
+    <section class="exam own" id="comedk" hidden>
+      <div class="hero"><h1 tabindex="-1">What can your COMEDK rank get you?</h1><p>Engineering at 147 private colleges in Karnataka, from COMEDK's own closing ranks.</p><button type="button" class="second share"><svg class="ico" aria-hidden="true"><use href="../icons.svg#share"/></svg>Share this page</button></div>
+      <form class="card" id="comedkform" autocomplete="off">
+        <fieldset class="modes" id="comedkmodes"><legend>I have my</legend><label><input type="radio" name="comedkmode" value="rank" checked><span>Rank</span></label><label><input type="radio" name="comedkmode" value="marks"><span>Marks</span></label></fieldset>
+        <div class="fields" data-mode="marks" hidden><label>COMEDK marks <input id="comedkscore" class="big" inputmode="numeric" placeholder="out of 180" maxlength="3"></label><details class="subjects3"><summary>Add up my subjects</summary><div class="fields three" data-for="comedkscore" data-parts="Physics 0 60,Chemistry 0 60,Maths 0 60"></div></details></div>
+        <div class="guesses" id="comedkguess" aria-live="polite"></div>
+        <div class="fields">
+          <label data-mode="rank">COMEDK rank <input id="comedkrank" class="big" inputmode="numeric" placeholder="12,000" maxlength="9"></label>
+          <label>Seats <select id="comedkcategory"><option value="GM">General merit</option><option value="KKR">Include Kalyana Karnataka seats</option></select></label>
+        </div>
+        <p class="oops" id="comedkoops" role="alert"></p>
+        <button class="main">See my colleges</button>
+      </form>
+      <div class="results" id="comedkout" hidden>
+        <h2 class="for" id="comedkfor" tabindex="-1"></h2>
+        <p class="nudge" id="comedknudge"></p>
+        <div class="report" id="comedkreport"></div>
+        <h3 class="every">Every course you could get</h3>
+        <div class="bands" id="comedkbands" role="group" aria-label="How likely"></div>
+        <p class="note" id="comedknote"></p>
+        <div class="tools" id="comedktools"></div>
+        <div id="comedkrows"></div>
+      </div>
+    </section>
+
+    <section class="exam own" id="tnea">
+      <div class="hero"><h1 tabindex="-1">What can your TNEA cutoff get you?</h1><p>Engineering at 419 Tamil Nadu colleges, from the state's own 2026 allotment lists.</p><button type="button" class="second share"><svg class="ico" aria-hidden="true"><use href="../icons.svg#share"/></svg>Share this page</button></div>
+      <form class="card" id="tneaform" autocomplete="off">
+        <fieldset class="modes" id="tneamodes"><legend>I have my</legend><label><input type="radio" name="tneamode" value="marks"><span>Cutoff mark</span></label><label><input type="radio" name="tneamode" value="rank" checked><span>Rank</span></label></fieldset>
+        <div class="fields" data-mode="marks" hidden><label>Cutoff mark out of 200 <input id="tneascore" class="big" inputmode="decimal" placeholder="like 185.5" maxlength="7"><small>Maths out of 100, plus physics and chemistry out of 50 each</small></label></div>
+        <div class="guesses" id="tneaguess" aria-live="polite"></div>
+        <div class="fields">
+          <label data-mode="rank">TNEA rank <input id="tnearank" class="big" inputmode="numeric" placeholder="20,000" maxlength="9"></label>
+          <label>Community <select id="tneacategory"><option value="OC">OC</option><option value="BC">BC</option><option value="BCM">BC Muslim (BCM)</option><option value="MBC">MBC and DNC</option><option value="SC">SC</option><option value="SCA">SC Arunthathiyar (SCA)</option><option value="ST">ST</option></select></label>
+        </div>
+        <p class="oops" id="tneaoops" role="alert"></p>
+        <button class="main">See my colleges</button>
+      </form>
+      <div class="results" id="tneaout" hidden>
+        <h2 class="for" id="tneafor" tabindex="-1"></h2>
+        <p class="nudge" id="tneanudge"></p>
+        <div class="report" id="tneareport"></div>
+        <h3 class="every">Every course you could get</h3>
+        <div class="bands" id="tneabands" role="group" aria-label="How likely"></div>
+        <p class="note" id="tneanote"></p>
+        <div class="tools" id="tneatools"></div>
+        <div id="tnearows"></div>
+      </div>
+    </section>
+
+    <section class="exam own" id="keam" hidden>
+      <div class="hero"><h1 tabindex="-1">What can your KEAM rank get you?</h1><p>Engineering at 141 Kerala colleges, from the state's own last ranks.</p><button type="button" class="second share"><svg class="ico" aria-hidden="true"><use href="../icons.svg#share"/></svg>Share this page</button></div>
+      <form class="card" id="keamform" autocomplete="off">
+        <div class="fields">
+          <label>Engineering rank <input id="keamrank" class="big" inputmode="numeric" placeholder="8,000" maxlength="9"></label>
+          <label>Category <select id="keamcategory"><option value="SM">General (state merit)</option><option value="EZ">Ezhava</option><option value="MU">Muslim</option><option value="BH">Other backward Hindu</option><option value="LA">Latin Catholic and Anglo Indian</option><option value="DV">Dheevara</option><option value="VK">Viswakarma</option><option value="KN">Kusavan</option><option value="BX">Other backward Christian</option><option value="KU">Kudumbi</option><option value="SC">SC</option><option value="ST">ST</option><option value="EW">EWS</option></select></label>
+          <label>Where you're from <select id="keamfrom"><option value="K">Kerala</option><option value="N1">Outside, but studied or lived there</option><option value="N2">Another state</option></select></label>
+        </div>
+        <div class="ticks"><label class="tick"><input type="checkbox" id="keamtfw"> Include fee waiver seats (family income under ₹8 lakh)</label></div>
+        <p class="oops" id="keamoops" role="alert"></p>
+        <button class="main">See my colleges</button>
+      </form>
+      <div class="results" id="keamout" hidden>
+        <h2 class="for" id="keamfor" tabindex="-1"></h2>
+        <p class="nudge" id="keamnudge"></p>
+        <div class="report" id="keamreport"></div>
+        <h3 class="every">Every course you could get</h3>
+        <div class="bands" id="keambands" role="group" aria-label="How likely"></div>
+        <p class="note" id="keamnote"></p>
+        <div class="tools" id="keamtools"></div>
+        <div id="keamrows"></div>
+      </div>
+    </section>
+
+    <section class="exam own" id="wbjee" hidden>
+      <div class="hero"><h1 tabindex="-1">What can your WBJEE rank get you?</h1><p>Engineering at 87 West Bengal colleges, from the board's own closing ranks.</p><button type="button" class="second share"><svg class="ico" aria-hidden="true"><use href="../icons.svg#share"/></svg>Share this page</button></div>
+      <form class="card" id="wbjeeform" autocomplete="off">
+        <div class="fields">
+          <label>General rank (GMR) <input id="wbjeerank" class="big" inputmode="numeric" placeholder="10,000" maxlength="9"></label>
+          <label>Category <select id="wbjeecategory"><option value="AI">General</option><option value="OBC">OBC</option><option value="SC">SC</option><option value="ST">ST</option><option value="EWS">EWS</option></select></label>
+          <label>Where you're from <select id="wbjeefrom"><option value="W">West Bengal</option><option value="O">Another state</option></select></label>
+        </div>
+        <div class="ticks"><label class="tick"><input type="checkbox" id="wbjeetfw"> Include fee waiver seats, TFW (family income under ₹2.5 lakh)</label></div>
+        <p class="oops" id="wbjeeoops" role="alert"></p>
+        <button class="main">See my colleges</button>
+      </form>
+      <div class="results" id="wbjeeout" hidden>
+        <h2 class="for" id="wbjeefor" tabindex="-1"></h2>
+        <p class="nudge" id="wbjeenudge"></p>
+        <div class="report" id="wbjeereport"></div>
+        <h3 class="every">Every course you could get</h3>
+        <div class="bands" id="wbjeebands" role="group" aria-label="How likely"></div>
+        <p class="note" id="wbjeenote"></p>
+        <div class="tools" id="wbjeetools"></div>
+        <div id="wbjeerows"></div>
+      </div>
+    </section>
+
+    <section class="exam own" id="mht" hidden>
+      <div class="hero"><h1 tabindex="-1">What can your MHT CET percentile get you?</h1><p>Engineering at 387 Maharashtra colleges, from every CAP round of the last three years.</p><button type="button" class="second share"><svg class="ico" aria-hidden="true"><use href="../icons.svg#share"/></svg>Share this page</button></div>
+      <form class="card" id="mhtform" autocomplete="off">
+        <fieldset class="modes" id="mhtmodes"><legend>I have my</legend><label><input type="radio" name="mhtmode" value="percentile"><span>Percentile</span></label><label><input type="radio" name="mhtmode" value="rank" checked><span>Merit number</span></label><label><input type="radio" name="mhtmode" value="marks"><span>Marks</span></label></fieldset>
+        <div class="fields" data-mode="percentile" hidden><label>MHT CET percentile <input id="mhtscore" class="big" inputmode="decimal" placeholder="like 92.5" maxlength="11"></label></div>
+        <div class="fields" data-mode="marks" hidden><label>MHT CET marks <input id="mhtmarks" class="big" inputmode="numeric" placeholder="out of 200" maxlength="3"></label><details class="subjects3"><summary>Add up my subjects</summary><div class="fields three" data-for="mhtmarks" data-parts="Physics 0 50,Chemistry 0 50,Maths 0 100"></div></details></div>
+        <div class="fields" data-mode="rank"><label>State merit number <input id="mhtrank" class="big" inputmode="numeric" placeholder="12,000" maxlength="9"></label></div>
+        <div class="guesses" id="mhtguess" aria-live="polite"></div>
+        <div class="fields">
+          <label>Category <select id="mhtcategory"></select></label>
+          <label>Home university <select id="mhtarea"><option value="">Choose your area</option><option>Dr. Babasaheb Ambedkar Marathwada University</option><option>Dr. Babasaheb Ambedkar Technological University,Lonere</option><option>Gondwana University</option><option>Kavayitri Bahinabai Chaudhari North Maharashtra University, Jalgaon</option><option>Mumbai University</option><option>Punyashlok Ahilyadevi Holkar Solapur University</option><option>Rashtrasant Tukadoji Maharaj Nagpur University</option><option>SNDT Women's University</option><option>Sant Gadge Baba Amravati University</option><option>Savitribai Phule Pune University</option><option>Shivaji University</option><option>Swami Ramanand Teerth Marathwada University, Nanded</option></select></label>
+        </div>
+        <div class="ticks">
+          <label><input type="checkbox" id="mhtfemale"> Include women-only seats</label>
+          <label><input type="checkbox" id="mhttfws"> Include tuition fee waiver seats</label>
+        </div>
+        <p class="oops" id="mhtoops" role="alert"></p>
+        <button class="main">See my colleges</button>
+      </form>
+      <div class="results" id="mhtout" hidden>
+        <h2 class="for" id="mhtfor" tabindex="-1"></h2>
+        <p class="nudge" id="mhtnudge"></p>
+        <div class="report" id="mhtreport"></div>
+        <h3 class="every">Every course you could get</h3>
+        <div class="bands" id="mhtbands" role="group" aria-label="How likely"></div>
+        <p class="note" id="mhtnote"></p>
+        <div class="tools" id="mhttools"></div>
+        <div id="mhtrows"></div>
+      </div>
+    </section>
+
+    <section class="exam own" id="vit" hidden>
+      <div class="hero"><h1 tabindex="-1">What can your VITEEE rank get you?</h1><p>Every branch, campus and fee category at VIT, from ranks students reported.</p><button type="button" class="second share"><svg class="ico" aria-hidden="true"><use href="../icons.svg#share"/></svg>Share this page</button></div>
+      <form class="card" id="vitform" autocomplete="off">
+        <fieldset class="modes" id="vitmodes"><legend>I have my</legend><label><input type="radio" name="vitmode" value="rank" checked><span>Rank</span></label><label><input type="radio" name="vitmode" value="marks"><span>Marks</span></label></fieldset>
+        <div class="fields" data-mode="marks" hidden><label>Marks you expect <input id="vitscore" class="big" inputmode="numeric" placeholder="out of 400" maxlength="3"></label></div>
+        <div class="guesses" id="vitguess" aria-live="polite"></div>
+        <div class="fields">
+          <label data-mode="rank">VITEEE rank <input id="vitrank" class="big" inputmode="numeric" placeholder="8,000" maxlength="9"></label>
+          <label>Most you'd pay <select id="vitfee"></select></label>
+        </div>
+        <p class="oops" id="vitoops" role="alert"></p>
+        <button class="main">See my branches</button>
+      </form>
+      <div class="results" id="vitout" hidden>
+        <h2 class="for" id="vitfor" tabindex="-1"></h2>
+        <p class="nudge" id="vitphase"></p>
+        <div class="report" id="vitreport"></div>
+        <h3 class="every">Every branch and fee category</h3>
+        <div class="bands four" id="vitbands"></div>
+        <p class="note" id="vitnote"></p>
+        <div class="tools" id="vittools">
+          <input type="search" id="vitfind" maxlength="80" placeholder="Search branch" aria-label="Search branch">
+          <select id="campus" aria-label="Campus"><option value="">All campuses</option><option>Vellore</option><option>Chennai</option><option>Amaravati</option><option>Bhopal</option></select>
+          <select id="vitsort" aria-label="Sort by"></select>
+        </div>
+        <p class="key" aria-hidden="true"><span><i class="likely"></i>Likely</span><span><i class="possible"></i>Possible</span><span><i class="reach"></i>Reach</span><span><i class="unlikely"></i>Unlikely</span><span><i></i>Not known</span></p>
+        <div id="vitrows"></div>
+        <p class="advice">VIT doesn't let you move up later. Once you're given a branch, campus and fee category, <a href="https://viteee.vit.ac.in/">you can't change it</a>, so put your choices in the right order.</p>
+      </div>
+    </section>
+
+    <div class="extra" id="extra">
+      <section class="lit" id="marks" aria-labelledby="marksfor">
+        <div class="headline"><h2 id="marksfor" tabindex="-1"></h2><p id="marksnote"></p></div>
+        <div class="scroll" id="markstable" tabindex="0"></div>
+        <p class="fineprint" id="marksmore"></p>
+      </section>
+      <section class="lit subjects" id="subjects" aria-labelledby="subjectsfor">
+        <div class="headline"><h2 id="subjectsfor">What could you study?</h2><p id="subjectsnote"></p></div>
+        <div class="tracks" id="tracks"></div>
+      </section>
+      <section class="lit" aria-labelledby="topfor">
+        <div class="headline"><h2 id="topfor"></h2><a class="second" id="topall" href="#colleges">Browse every college</a></div>
+        <div class="shots" id="topshots"></div>
+      </section>
+      <section class="lit" id="stateseats" aria-labelledby="homefor" hidden>
+        <h2 class="big2" id="homefor">State counselling in Karnataka and Maharashtra</h2>
+        <p class="note" id="homesays"></p>
+        <div class="tools"><select id="homestate" aria-label="State"><option>Karnataka</option><option>Maharashtra</option></select><select id="homecourse" aria-label="Course"><option value="0">MBBS</option><option value="1">BDS</option></select><select id="homeseat" aria-label="Kind of seat"></select></div>
+        <p id="homeline" aria-live="polite"></p>
+        <div id="homerows"></div>
+      </section>
+      <section class="lit" id="fees" aria-labelledby="feesfor" hidden>
+        <h2 class="big2" id="feesfor"></h2>
+        <div id="feesbox"></div>
+      </section>
+      <section class="lit" aria-labelledby="planfor">
+        <h2 class="big2" id="planfor">Dates and paper pattern</h2>
+        <div class="plan" id="plan"></div>
+      </section>
+      <section class="lit faq" aria-labelledby="askfor">
+        <h2 id="askfor">Common questions</h2>
+        <details><summary>How do I work out my cutoff mark?</summary><p>Take your Class 12 maths mark out of 100. Add half your physics mark and half your chemistry mark, each out of 100. That gives a mark out of 200.</p></details>
+        <details><summary>What do Safe, Good chance and Reach mean?</summary><p>They say how often seats like that one stayed open to a rank like yours a year later. Safe means it nearly always did, and Reach means it seldom did. How each exam tested is on the <a href="#about">About page</a>.</p></details>
+        <details><summary>Can I get an OC seat if I'm BC, MBC or SC?</summary><p>Yes. OC seats are open to everyone, so we always show them along with your own community's seats. SC Arunthathiyar students can also take SC seats.</p></details>
+        <details><summary>Why are so many 2025 ranks missing?</summary><p>Tamil Nadu doesn't have its round 2 list for 2025 online. We only show a 2025 rank when the seat was still being filled in round 3, because that's the only time we know it was the last one.</p></details>
+      </section>
+    </div>
+
+    <section class="exam" id="ranks" hidden>
+      <h1 tabindex="-1">My ranks</h1>
+      <div id="account"></div>
+      <form id="ranksform" autocomplete="off"></form>
+      <p id="homecity"></p>
+    </section>
+
+    <section class="exam" id="colleges" hidden>
+      <h1 tabindex="-1">Colleges</h1>
+      <div id="lately" hidden></div>
+      <div class="pills" id="browseside" role="group" aria-label="Engineering or medical"></div>
+      <div class="pills sub" id="browseexam" role="group" aria-label="Exam"></div>
+      <div class="tools" id="browsetools"></div>
+      <p class="note"><a href="#compare">Compare colleges side by side</a></p>
+      <p class="note" id="browsecount" aria-live="polite"></p>
+      <div class="cards" id="browserows"></div>
+    </section>
+
+    <section class="exam" id="college" hidden></section>
+
+    <section class="exam" id="percentile" hidden>
+      <h1 tabindex="-1">Marks to percentile</h1>
+      <form class="card" id="percentileform" autocomplete="off">
+        <fieldset class="modes" id="years"><legend>JEE Main</legend><label><input type="radio" name="year" value="2026" checked><span>2026</span></label><label><input type="radio" name="year" value="2025"><span>2025</span></label></fieldset>
+        <div class="fields">
+          <label>Your marks <input id="mainmarks" class="big" inputmode="numeric" placeholder="out of 300" maxlength="3"></label>
+          <label>Your shift <select id="shift"></select></label>
+          <details class="subjects3"><summary>Add up my subjects</summary><div class="fields three" data-for="mainmarks" data-parts="Physics -25 100,Chemistry -25 100,Maths -25 100"></div></details>
+        </div>
+      </form>
+      <div id="percentileout" aria-live="polite"></div>
+      <div id="shifts"></div>
+    </section>
+
+    <section class="exam" id="list" hidden>
+      <h1 tabindex="-1">My list</h1>
+      <div id="lists"></div>
+    </section>
+
+    <section class="exam" id="dates" hidden>
+      <h1 tabindex="-1">Exam dates</h1>
+      <div class="pills" id="datesexam" role="group" aria-label="Exam"></div>
+      <div id="calendar"></div>
+      <div class="guides" id="guides"></div>
+    </section>
+
+    <section class="exam about" id="about" hidden>
+      <h1 tabindex="-1">About the numbers</h1>
+      <nav aria-label="On this page"><ul id="contents"></ul></nav>
+      <section><h2>JEE</h2><p>The official closing ranks from the last JoSAA round of 2024, 2025 and 2026. A chance is how often seats like that one stayed open to a rank like yours a year later. When we tested this on 2026, seats it called safe stayed open 96% of the time. We also show how CSAB's special rounds closed, from CSAB's official figures for the last round of each year. Those seats are few and unpredictable, so they never count towards a chance.</p></section>
+      <section><h2>NEET</h2><p>The official allotment lists for rounds 1 to 3 of MCC's all India counselling in 2024, 2025 and 2026. NEET cutoffs swing more than JEE's. When we predicted 2026 from the year before, only 91% of "safe" seats stayed open, and just 41% of "good chance" ones. So we now judge every seat by the worse of the last two years, but a year could still be worse than both.</p><p>Last ranks for state seats come from <a href="https://cetonline.karnataka.gov.in/kea/ugneet2026" target="_blank" rel="noopener">KEA's</a> final list for round 1 and the <a href="https://medical2026.mahacet.org/" target="_blank" rel="noopener">CET Cell's</a> provisional list for round 2, both from 2026. That's one year and one round each, so we show them as they are and don't work out a chance.</p></section>
+      <section><h2>KCET</h2><p>KEA's engineering cutoffs for rounds 1 to 3. 2025 and 2026 come straight from KEA's files, and 2021 to 2024 from the <a href="https://github.com/r-kcet/kcet-cutoff-data">r/kcet community</a>. The 2026 round 3 figures are the provisional ones. We tested the groups on 2024, 2025 and 2026 using only earlier years. Between 95 and 99 in 100 "safe" seats stayed open, but "good chance" ranged from 60 to 94, because whole years run easy or hard. SC seats were split into groups for the first time in 2026, so they have no earlier years to show.</p></section>
+      <section><h2>COMEDK</h2><p>COMEDK's own closing ranks: the last round of 2024 and 2025, and rounds 1 to 4 of 2026. When we predicted 2026 from the year before, 94 in 100 "safe" seats stayed open, but only about half of the "good chance" ones did. So we now judge every seat by the worse of the last two years. About half the courses have a 2026 rank but no 2025 one. The older lists only cover the last round, so anything that filled before it is missing. Since about half of the "good" group stayed open, we call that group "Fair chance" here and for NEET.</p></section>
+      <section><h2>TNEA</h2><p>Tamil Nadu's public allotment lists for all three rounds of 2026, and rounds 1 and 3 of 2025. We keep only the last rank for each seat, never anyone's row. The state doesn't have round 2 of 2025 online, so many 2025 ranks are missing. The chances go by how far seats moved in that one year, so trust them less than the other exams'. Round lists come out before students accept or move up, so the final last ranks can differ a little.</p></section>
+      <section><h2>KEAM</h2><p>Kerala's official last ranks for every phase of 2025 and 2026, for state merit, reserved and fee waiver seats. We couldn't find 2024's. When we predicted 2026 from 2025, on colleges we hadn't used to set the chances, 98 in 100 "safe" seats stayed open, 67 in 100 "good chance" ones, 29 in 100 "either way" ones and 12 in 100 reaches. That's only one year's change, so another year could be harder. Architecture, and seats for sports, disability and management quotas, are left out.</p></section>
+      <section><h2>WBJEE</h2><p>The WBJEE Board's official closing ranks for every round of 2023 to 2026. West Bengal's ranks swing a lot: a typical seat closed 6% later in 2024, 11% later in 2025 and 29% earlier in 2026. When we predicted 2026 without knowing that, 92 in 100 "safe" seats stayed open, but only 34 in 100 "good chance" ones. The chances now count all three changes, so they're more careful. By that count, 96 in 100 "safe" seats stay open, 59 in 100 "good chance" ones, 14 in 100 "either way" ones and 5 in 100 reaches. OBC seats have no earlier years, because the groups changed in 2026. Seats filled by JEE Main, architecture, pharmacy and disability seats are left out.</p></section>
+      <section><h2>MHT CET</h2><p>The CET Cell's cutoffs for every CAP round of 2024, 2025 and 2026, for seats open to Maharashtra candidates. When we predicted 2026 from the year before, 98 in 100 "safe" seats stayed open, and 71 in 100 "good chance" ones. A percentile becomes a merit number using the pairs printed in the 2026 lists. We leave out seats kept for minorities, defence families, disabled candidates and orphans, and colleges' own quotas.</p></section>
+      <section><h2>VITEEE</h2><p>VIT doesn't publish cutoffs. We use 202 ranks that students reported in 2025, and a table of how full each fee category was after every counselling phase. Both came from students, nobody has checked them, and many branches have only one or two reports. We compare your rank with the one nine in ten reports are within, and mark you down where reports are few or far apart. Likely, Possible and Reach are our own judgement, not tested chances. Fees are from <a href="https://vit.ac.in/admission/ug/fee-structure">VIT's fee page</a>, checked on 23 December 2026, for Vellore and Chennai only.</p></section>
+      <section><h2>JEE Main marks to percentile</h2><p>NTA doesn't publish this. These are estimates that coaching sites and students made after each result, for all 38 shifts of 2025 and 2026. NTA did say the 99th percentile needed 165 to 196 marks across April 2026's shifts, and the estimates we use say 160 to 195. So we allow 5 marks either way, and show the full range where two estimates disagree. We left 2024 out because its sources are up to 50 marks apart. Your real percentile is always better.</p></section>
+      <section><h2>Ranks from marks</h2><p>JEE Advanced uses the marks at every 100th rank in the <a href="https://jeeadv.ac.in/reports/2026.pdf">IITs' official reports</a>, and NEET uses the marks NTA published for certain ranks. JEE Main uses your percentile and how many people sat the exam. On the 2025 and 2026 General cutoffs, that came within 0.5% of the real rank. The same marks get a different rank every year, so these show what yours would have got, not what they will get. KEA, VIT, COMEDK and the CET Cell don't publish anything like this, so for their exams we show the range between other sites' estimates (<a href="https://ilovemarks.com/kcet-rank-predictor/">iLoveMarks</a>, <a href="https://engineering.careers360.com/articles/kcet-rank-predictor-2026-with-board-marks-kea-rank">Careers360</a> and <a href="https://github.com/TejasMS1356/Kcet-Rank-Predictor">one student's predictor</a> for KCET, <a href="https://www.collegedekho.com/articles/viteee-marks-vs-rank/">CollegeDekho</a> and <a href="https://www.freejobalert.com/articles/viteee-marks-vs-rank-10188">FreeJobAlert</a> for VITEEE, <a href="https://www.collegedekho.com/articles/comedk-uget-marks-vs-rank-analysis/">CollegeDekho</a> and <a href="https://admission.aglasem.com/comedk-uget-rank-predictor/">AglaSem</a> for COMEDK, <a href="https://mhtcet.mindzspark.in/blog/mht-cet-2026-marks-vs-percentile-what-score-gets-you-which-college">MindzSpark</a> and <a href="https://dekhocampus.com/news/mht-cet-2026-marks-vs-percentile-vs-rank-pcm-and-pcb-analysi">DekhoCampus</a> for MHT CET), widened by 15%. We haven't been able to check any of them.</p></section>
+      <section><h2>Fees</h2><p>We only show fees we could trace to an official paper, and they leave out the hostel. COMEDK's are for each course, from its <a href="https://comedk.org/uploads/Engineering-Revised-Provisional-Seat-Availability&amp;Fee-before-start-of-Round-1.Notified-on-07.07.2026.pdf">own notice</a> for 2026-27. Kerala's are for each course too, from the state's fee orders and seat lists. KCET's are the most a student pays at that type of college, from KEA's provisional list, and many pay less. Aided courses at private colleges also cost less than we show. NIT tuition is ₹1,25,000 a year, which about 18 NITs state in their own <a href="https://josaa.admissions.nic.in/applicant/seatmatrix/instituteview.aspx">JoSAA profiles</a>. We also use those profiles for 39 IIITs and other colleges. IIT tuition is ₹2,00,000. Families with lower incomes, and SC, ST and PwD students, often pay less or nothing at NITs and IITs. A fee from an older year says so.</p><p>We couldn't find an official list for each college in Maharashtra, Tamil Nadu or West Bengal, or for medical colleges, so those show no fee. All of them can change for 2027, so check with the college before you pay.</p></section>
+      <section><h2>College photos and facts</h2><p>Engineering NIRF ranks are from <a href="https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html" target="_blank" rel="noopener">NIRF's 2025 top 100</a>, medical ones from <a href="https://www.nirfindia.org/Rankings/2025/MedicalRanking.html" target="_blank" rel="noopener">its 2025 top 50</a>, and dental ones from <a href="https://www.nirfindia.org/Rankings/2025/DentalRanking.html" target="_blank" rel="noopener">its 2025 top 40</a>. The photos, introductions, founding years and websites come from each college's Wikipedia article, and every photo is credited on the college's page. Where there's no free photo, we show the college's logo, which belongs to the college. A NIRF rank shows the year it's from. Ranked colleges also link to the placement figures they gave NIRF. Where a counselling site shortens a college's name, we show the full one and the official one beneath it. Where we couldn't be sure an article or photo was about the right college, we left it out. Check anything important on the college's own site.</p></section>
+      <section><h2>Left out</h2><p>For JEE, architecture and planning, which use separate ranks. For KCET, Kalyana Karnataka seats, architecture, design, planning, and quotas such as sports, NCC, defence, disability and the fee waiver. For NEET, state counselling outside Karnataka and Maharashtra, nursing, stray rounds, and seats kept for NRIs, minorities, Delhi residents, ESI families and similar groups.</p></section>
+      <section><h2>Before you decide</h2><p>Collego isn't run by JoSAA, MCC, KEA, COMEDK, the CET Cell, Tamil Nadu's TNEA, Kerala's CEE, the WBJEE Board or VIT. Cutoffs move every year, so check <a href="https://josaa.nic.in/">josaa.nic.in</a>, <a href="https://mcc.nic.in/">mcc.nic.in</a>, <a href="https://cetonline.karnataka.gov.in/kea/">KEA</a>, <a href="https://www.comedk.org/">comedk.org</a>, the <a href="https://cetcell.mahacet.org/">CET Cell</a>, <a href="https://www.tneaonline.org/">tneaonline.org</a>, <a href="https://cee.kerala.gov.in/">cee.kerala.gov.in</a>, <a href="https://wbjeeb.nic.in/">wbjeeb.nic.in</a> and <a href="https://viteee.vit.ac.in/">viteee.vit.ac.in</a> before you decide. The next year's figures are added once its results and counselling are out. Your ranks and list stay on this device.</p></section>
+      <section id="added" hidden><h2>Results students add</h2><p>You can add your own marks, percentile and rank. It needs a Google sign-in, so each person counts once. We keep your result and the email on your Google account, which nobody else can see. For a week we also keep a scrambled code for your network, to spot one person using many accounts. Student figures are always labelled, never change the official ones, and only show once at least 5 people have results close together. You can remove your result or delete everything whenever you like.</p></section>
+    </section>
+
+    <section class="exam" id="after" hidden>
+      <h1 tabindex="-1">After your result</h1>
+      <div class="pills" id="aftertabs" role="group" aria-label="What do you need?"></div>
+      <div id="afterbody"></div>
+    </section>
+
+    <section class="exam about" id="branches" hidden>
+      <h1 tabindex="-1">Branch guide</h1>
+      <p>What each subject is like, in plain words. Colleges differ, so read the subject list of any course you're serious about.</p>
+      <div id="branchlist"></div>
+    </section>
+
+    <section class="exam" id="summary" hidden>
+      <h1 tabindex="-1">College options</h1>
+      <div id="summarybody"></div>
+    </section>
+
+    <section class="exam" id="compare" hidden>
+      <h1 tabindex="-1">Compare colleges</h1>
+      <div id="versus"></div>
+    </section>
+
+    <section class="exam" id="support" hidden>
+      <h1 tabindex="-1">Support us</h1>
+      <p>Collego is free, with no ads. These are the things that help keep it that way.</p>
+      <div id="ways"></div>
+    </section>
+
+    <section class="exam about" id="sources" hidden>
+      <h1 tabindex="-1">Where our data comes from</h1>
+      <p>Provisional means the authority could still change it. JEE's special rounds and the Karnataka and Maharashtra NEET seats are only there to look at, and never count towards your chances. <a href="#about">About the numbers</a> explains how we work those out.</p>
+      <div id="sourcelist"></div>
+    </section>
+
+    <section class="exam about" id="privacy" hidden>
+      <h1 tabindex="-1">Privacy</h1>
+      <section><h2>What stays with you</h2><p>Your exact ranks, marks, lists and notes are saved in your own browser. We don't receive them. The family income you choose for scholarships, the papers you tick, the hostel cost you type the colleges you looked at lately and your choice of look stay there too, even if you sign in. Clearing your browser's data for this site deletes them.</p></section>
+      <section id="notcounted"><h2>What we don't do</h2><p>There are no ads, no analytics and no tracking cookies here. We don't sell or share anything about you.</p></section>
+      <section id="ifcounted" hidden><h2>What we count</h2><p>We count how the site is used so we can fix and improve it: which pages, colleges, courses and filters people open, whether a search finds nothing, which mistakes people report on a college's page, errors, and roughly how long a visit lasts. We send a wide band for your rank, like 10,000 to 20,000, and never the exact one. Your category and state are counted on their own, so they can't be linked to the rest of your visit. Your marks, list, notes and email are never sent.</p><p>There are no ads and no tracking cookies. Your visit gets a random number that's forgotten when you close the tab, and your browser remembers which week you last came. PostHog stores the counts for us. It sees your internet address when they arrive, like any website does, and we've set it not to keep it.</p><p><label><input type="checkbox" id="uncount"> Don't count my visits</label></p></section>
+      <section><h2>Who runs the site's servers</h2><p>GitHub hosts Collego, and like any web host it can see your internet address when you open a page. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> explains what it keeps.</p></section>
+      <section><h2>Links you share</h2><p>If you share your results, the link holds the rank and details it lists, so anyone who has the link can read them. We don't keep a copy.</p></section>
+      <section id="ifaccounts" hidden><h2>If you sign in</h2><p>Signing in is optional. We then keep your Google email, ranks, lists and notes, so they can follow you to another device. If you add a real result, we keep that too, and a scrambled code for your network for up to a week to spot fakes. Supabase stores this for us, and Cloudflare checks that you're a person. Nobody else can see your entries. You can delete one result, or everything, from your account at any time. If you're under 18, ask a parent before you sign in.</p></section>
+      <section><h2>Ask us something</h2><p>Open an issue on <a href="https://github.com/Anasarfeen123/collego/issues">our GitHub page</a>. It's public, so leave out your rank, email and anything else private.</p></section>
+    </section>
+  </main>
+
+  <div id="picked" role="region" aria-label="Colleges to compare" hidden></div>
+  <button type="button" id="totop" aria-label="Back to the top" hidden>↑</button>
+  <dialog class="drawer" id="drawer" aria-labelledby="drawertitle"></dialog>
+  <dialog class="drawer" id="adder" aria-labelledby="addertitle"></dialog>
+  <dialog class="modal" id="signin" aria-labelledby="signintitle"></dialog>
+  <dialog class="modal" id="cardbox" aria-labelledby="cardtitle"></dialog>
+  <div class="toast" id="toast" role="status"></div>
+
+  <footer><p>Real closing ranks from 2024 to 2026. <a href="#about">About the numbers</a> <a href="#after">After your result</a> <a href="#branches">Branch guide</a> <a href="#sources">Our data</a> <a href="#privacy">Privacy</a> <a href="#support">Support us</a><!-- all colleges --> <a href="https://github.com/Anasarfeen123/collego/issues/new">Report a mistake</a></p><button type="button" class="second" id="install" hidden>Install the app</button><label class="look" hidden>Language <select id="language" translate="no"><option value="">English</option></select></label><label class="look">Look <select id="look"><option value="auto">Same as my device</option><option value="light">Light</option><option value="dark">Dark</option></select></label><p>Made by Anas Arfeen and Daksh Sablok. <a href="https://github.com/Anasarfeen123/collego">Source code</a></p></footer>
+  <noscript><p>Collego needs JavaScript to work out your colleges. Turn it on and reload the page.</p></noscript>
+</body>
+</html>

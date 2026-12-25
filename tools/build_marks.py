@@ -73,5 +73,5 @@ for exam, sources in estimates.items():
     estimates[exam] = list(sources.values())
 
 out = ROOT / 'public/data/marks.json'
-out.write_text(json.dumps({'main': main, 'advanced': advanced, 'neet': neet, **estimates, 'mhtLadder': json.loads((ROOT / 'public/data/mht-now.json').read_text())['ladder'], 'shifts': shifts}, separators=(',', ':')) + '\n')
+out.write_text(json.dumps({'main': main, 'advanced': advanced, 'neet': neet, **estimates, 'tneaLadder': [[float(r['mark']), int(r['rank'])] for r in csv.DictReader(open(ROOT / 'data/tnea-marks-2026.csv'))], 'mhtLadder': json.loads((ROOT / 'public/data/mht-now.json').read_text())['ladder'], 'shifts': shifts}, separators=(',', ':')) + '\n')
 print(f'{out.stat().st_size:,} bytes')

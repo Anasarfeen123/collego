@@ -8,3 +8,6 @@ jalpaiguri-government-medical-college-and-hospital
 rns-institute-of-technology
 st-francis-institute-of-technology
 tamralipto-government-medical-college-and-hospital
+alipurduar-government-engineering-and-management-college
+guru-nanak-institute-of-technology
+narula-institute-of-technology

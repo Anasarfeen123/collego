@@ -158,6 +158,45 @@ export function mhtRank(ladder, percentile) {
   const [[p1, r1], [p2, r2]] = [ladder[i - 1], ladder[i]]; return Math.round(r1 + (r2 - r1) * (p1 - percentile) / (p1 - p2));
 }
 
+const TNEA_SEATS = { OC: ['OC'], BC: ['OC', 'BC'], BCM: ['OC', 'BCM'], MBC: ['OC', 'MBC'], SC: ['OC', 'SC'], SCA: ['OC', 'SC', 'SCA'], ST: ['OC', 'ST'] };
+const tneaSize = (closing) => (closing < 8000 ? 0 : closing < 40000 ? 1 : 2);
+/** Tamil Nadu engineering (TNEA). One rank for everyone, and open (OC) seats are for every community. you: { rank, category } */
+export function tneaOptions(data, you) {
+  if (!you.rank) return [];
+  const list = [], mine = TNEA_SEATS[you.category] || TNEA_SEATS.OC;
+  for (const [i, c, cells] of data.rows) {
+    const pools = cells.filter(([s]) => mine.includes(data.categories[s])).map(([s, now, last]) => ({ seat: s ? data.categories[s] : 'OPEN', quota: 'AI', female: false, rank: you.rank, closing: [0, last, now], first: 0, p: stayed(data.moves[`${s ? 'res' : 'open'}${tneaSize(now)}`], you.rank / now), ratio: now / you.rank }));
+    if (!pools.length) continue;
+    const [institute, type, code] = data.colleges[i], [course, field] = data.courses[c];
+    list.push({ key: `${institute}|${course}|TNEA code ${code}`, institute, kind: type, course, degree: `TNEA code ${code}`, field, pools });
+  }
+  return rate(list);
+}
+
+const mostly = (closing, a, b) => (closing < a ? 0 : closing < b ? 1 : 2);
+export const KEAM_SEATS = { SM: 'OPEN', EW: 'EWS', EZ: 'Ezhava', MU: 'Muslim', BH: 'Other backward Hindu', LA: 'Latin Catholic and Anglo Indian', DV: 'Dheevara', VK: 'Viswakarma', KN: 'Kusavan', BX: 'Other backward Christian', KU: 'Kudumbi', SC: 'SC', ST: 'ST', FW: 'Tuition fee waiver' };
+export const WBJEE_SEATS = { AI: 'OPEN', HS: 'OPEN', OBC: 'OBC', SC: 'SC', ST: 'ST', EWS: 'EWS', TFW: 'Tuition fee waiver' };
+/** Kerala engineering (KEAM). `from` is 'K' for Kerala origin, 'N1' for others who studied or lived there, 'N2' for everyone else. Only the first can use reserved seats, and the last only private colleges. you: { rank, category, from, tfw } */
+export function keamOptions(data, you) {
+  const home = you.from === 'K', out = you.from === 'N2'; if (!you.rank) return [];
+  return stateSeats(data, you, (code) => code === 'SM' || (home && (code === 'FW' ? you.tfw : code === you.category)), (kind) => !out || kind === 'iiit', 'KEAM code ', KEAM_SEATS, (s, now) => `${s === 'SM' ? 'open' : 'res'}${mostly(now, 6000, 20000)}`);
+}
+/** West Bengal engineering (WBJEE). Everyone can take all India seats, and the rest are for people from West Bengal. you: { rank, category, home, tfw } */
+export function wbjeeOptions(data, you) {
+  if (!you.rank) return [];
+  return stateSeats(data, you, (code) => code === 'AI' || (you.home && (code === 'HS' || (code === 'TFW' ? you.tfw : code === you.category))), () => true, 'WBJEE seat', WBJEE_SEATS, (s, now) => `${s === 'AI' || s === 'HS' ? 'open' : 'res'}${mostly(now, 8000, 30000)}`);
+}
+/** Kerala and West Bengal share a file layout: a row for each course, with [seat, 2026, 2025, 2024, round 1] for each seat, then the most it costs a year and the lower fee some pay. */
+function stateSeats(data, you, mine, allowed, label, names, size) {
+  const list = [];
+  for (const [i, c, cells, fee, low] of data.rows) {
+    const [institute, type, code] = data.colleges[i], [course, field] = data.courses[c]; if (!allowed(type)) continue;
+    const pools = cells.filter(([s]) => mine(data.categories[s])).map(([s, now, last, before, first]) => ({ seat: names[data.categories[s]], quota: { HS: 'HS', AI: 'IN' }[data.categories[s]] || 'AI', female: false, rank: you.rank, closing: [before, last, now], first, p: stayed(data.moves[size(data.categories[s], now)], you.rank / now), ratio: now / you.rank }));
+    if (pools.length) list.push({ key: `${institute}|${course}|${label}${code}`, institute, kind: type, course, degree: `${label}${code}`, field, fee, low, pools });
+  }
+  return rate(list);
+}
+
 /** The first choice on a list that a rank would have won, going by the last round's closing ranks. */
 export const wouldGet = (list) => list.findIndex((o) => o && o.pools.some((p) => p.closing[2] >= p.rank));
 
@@ -290,6 +329,8 @@ export function catalog(exam, data) {
   if (exam === 'neet') for (const [i, c, q, s, now, last, before] of data.rows) { const n = data.colleges[i], k = data.courses[c]; add(n, NEET_KINDS[q], k, q === 2 ? 'private seat' : 'government seat', k, `${n}|${k}|${q === 2 ? 'Private' : ''}`, [before, last, now], s === 0); }
   else if (exam === 'comedk') for (const [i, c, cells, fee] of data.rows) { const [n, type, code] = data.colleges[i], [k, field] = data.courses[c]; for (const [s, now, last, before] of cells) add(n, type, k, `COMEDK code ${code}`, field, `${n}|${k}|COMEDK code ${code}`, [before, last, now], s === 0); if (fee) found.get(`${n}|${k}|COMEDK code ${code}`).fee = fee; }
   else if (exam === 'mht') for (const [i, c, extra, cells] of data.rows) { const [n, type, code] = data.colleges[i], [k, field] = data.courses[c], degree = `CET code ${code}${extra ? `, choice ${extra}` : ''}`; for (const [s, now, last, before] of cells) add(n, type, k, degree, field, `${n}|${k}|${degree}`, [before, last, now], data.types[s & 31] === 'GOPEN'); }
+  else if (exam === 'tnea') for (const [i, c, cells] of data.rows) { const [n, type, code] = data.colleges[i], [k, field] = data.courses[c]; for (const [s, now, last] of cells) add(n, type, k, `TNEA code ${code}`, field, `${n}|${k}|TNEA code ${code}`, [0, last, now], s === 0); }
+  else if (exam === 'keam' || exam === 'wbjee') { const label = exam === 'keam' ? 'KEAM code ' : 'WBJEE seat'; for (const [i, c, cells, fee, low] of data.rows) { const [n, type, code] = data.colleges[i], [k, field] = data.courses[c], key = `${n}|${k}|${label}${code}`; for (const [s, now, last, before] of cells) add(n, type, k, label + code, field, key, [before, last, now], ['SM', 'AI', 'HS'].includes(data.categories[s])); Object.assign(found.get(key), { fee, low }); } }
   else if (exam === 'kcet') for (const [i, c, cells] of data.rows) { const [n, type, code] = data.colleges[i], [k, field] = data.courses[c]; for (const [s, now, last, before] of cells) add(n, type, k, `KEA code ${code}`, field, `${n}|${k}|KEA code ${code}`, [before, last, now], data.categories[s] === 'GMG'); }
   else for (const row of data.rows) {
     const [n, kind] = data.institutes[row[0]], [k, degree, field] = data.courses[row[1]];
@@ -303,6 +344,8 @@ export function seatsAt(exam, data, name, group, female = false) {
   const list = [];
   if (exam === 'neet') { for (const [i, c, q, s, now, last, before, first] of data.rows) if (data.colleges[i] === name && data.categories[s] === group) list.push({ key: `${name}|${data.courses[c]}|${q === 2 ? 'Private' : ''}`, course: data.courses[c], field: data.courses[c], degree: q === 2 ? 'private seat' : 'government seat', quota: '', closing: [before, last, now], first }); }
   else if (exam === 'kcet') { for (const [i, c, cells] of data.rows) if (data.colleges[i][0] === name) for (const [s, now, last, before, first] of cells) if (data.categories[s] === group) list.push({ key: `${name}|${data.courses[c][0]}|KEA code ${data.colleges[i][2]}`, course: data.courses[c][0], field: data.courses[c][1], degree: `KEA code ${data.colleges[i][2]}`, quota: '', closing: [before, last, now], first }); }
+  else if (exam === 'tnea') { for (const [i, c, cells] of data.rows) if (data.colleges[i][0] === name) for (const [s, now, last] of cells) if (data.categories[s] === group) list.push({ key: `${name}|${data.courses[c][0]}|TNEA code ${data.colleges[i][2]}`, course: data.courses[c][0], field: data.courses[c][1], degree: `TNEA code ${data.colleges[i][2]}`, quota: '', closing: [0, last, now], first: 0 }); }
+  else if (exam === 'keam' || exam === 'wbjee') { const label = exam === 'keam' ? 'KEAM code ' : 'WBJEE seat'; for (const [i, c, cells, fee, low] of data.rows) if (data.colleges[i][0] === name) for (const [s, now, last, before, first] of cells) { const code = data.categories[s]; if (code === group || (group === 'AI' && code === 'HS')) list.push({ key: `${name}|${data.courses[c][0]}|${label}${data.colleges[i][2]}`, course: data.courses[c][0], field: data.courses[c][1], degree: label + data.colleges[i][2], quota: exam === 'wbjee' && group === 'AI' ? (code === 'HS' ? 'HS' : 'IN') : '', fee, low, closing: [before, last, now], first }); } }
   else if (exam === 'comedk') { for (const [i, c, cells, fee] of data.rows) if (data.colleges[i][0] === name) for (const [s, now, last, before, first] of cells) if (data.categories[s] === group) list.push({ key: `${name}|${data.courses[c][0]}|COMEDK code ${data.colleges[i][2]}`, course: data.courses[c][0], field: data.courses[c][1], degree: `COMEDK code ${data.colleges[i][2]}`, fee, quota: '', closing: [before, last, now], first }); }
   else if (exam === 'mht') { for (const [i, c, extra, cells] of data.rows) if (data.colleges[i][0] === name) for (const [s, now, last, before, first] of cells) { const type = data.types[s & 31], women = type[0] === 'L', degree = `CET code ${data.colleges[i][2]}${extra ? `, choice ${extra}` : ''}`; if ((type === group || type.slice(1) === group) && (!women || female)) list.push({ key: `${name}|${data.courses[c][0]}|${degree}`, course: data.courses[c][0], field: data.courses[c][1], degree, quota: ['HU', 'OHU', 'SL'][s >> 5], female: women, closing: [before, last, now], first }); } }
   else data.rows.forEach((row, at) => {
@@ -316,24 +359,50 @@ export function seatsAt(exam, data, name, group, female = false) {
 
 /** The highest rank anyone could have, a little above how many people sit each exam. */
 /** The most marks each box can take. */
-export const FULL = { main: 300, advanced: 360, neet: 720, kcet: 180, board: 300, vit: 400, comedk: 180, mht: 200 };
-export const MOST = { main: 2000000, advanced: 250000, neet: 3000000, kcet: 500000, vit: 500000, comedk: 200000, mht: 500000 };
+export const FULL = { main: 300, advanced: 360, neet: 720, kcet: 180, board: 300, vit: 400, comedk: 180, mht: 200, tnea: 200 };
+export const MOST = { main: 2000000, advanced: 250000, neet: 3000000, kcet: 500000, vit: 500000, comedk: 200000, mht: 500000, tnea: 400000, keam: 150000, wbjee: 250000 };
 /** What's in a rank box: a whole number, 0 if it's empty, NaN if it can't be right. */
 export function readRank(text, most) { const t = String(text).replace(/[,\s]/g, ''); if (!t) return 0; const n = /^\d+$/.test(t) ? +t : NaN; return n >= 1 && n <= most ? n : NaN; }
 /** What's in a marks or percentile box: a number, null if it's empty, NaN if it can't be right. */
 export function readScore(text, most, decimals = 0) { const t = String(text ?? '').trim(); if (!t) return null; return (decimals ? new RegExp(`^\\d{1,3}(\\.\\d{0,${decimals}})?$`) : /^\d{1,3}$/).test(t) && +t <= most ? +t : NaN; }
 
 export const NO_FILTERS = { words: '', kinds: [], fields: [], courses: [], places: [], degrees: [], nirf: 0, fee: 0 };
-/** Keeps what matches every filter. `about(name)` gives a college's { place, nirf }. Ticking several things in one group means any of them. */
+/** How many letters you'd have to add, drop, change or swap to turn one word into another. Stops counting past `most`. */
+function apart(a, b, most) {
+  if (Math.abs(a.length - b.length) > most) return most + 1;
+  let two = [], one = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const now = [i];
+    for (let j = 1; j <= b.length; j++) { now[j] = Math.min(one[j] + 1, now[j - 1] + 1, one[j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) now[j] = Math.min(now[j], two[j - 2] + 1); }
+    if (Math.min(...now) > most) return most + 1; two = one; one = now;
+  }
+  return one[b.length];
+}
+/** Fixes words that aren't in any of these texts by finding the closest one that is. Short words are left alone, and the first letter has to be right, or two words could easily be mixed up. */
+export function respell(words, texts) {
+  const lost = words.filter((w) => w.length > 3 && !/\d/.test(w) && !texts.some((t) => t.includes(w))); if (!lost.length) return words;
+  const seen = new Map(); for (const t of texts) for (const w of new Set(t.split(/[^a-z]+/))) if (w.length > 3) seen.set(w, (seen.get(w) || 0) + 1);
+  return words.map((w) => {
+    if (!lost.includes(w)) return w; const most = w.length > 7 ? 2 : 1; let best = '', by = most + .9;
+    // Someone still typing has only part of the word, so the start of a longer word counts too.
+    for (const [v, n] of seen) { if (v[0] !== w[0]) continue; const d = Math.min(apart(w, v, most), v.length > w.length && w.length > 4 ? apart(w, v.slice(0, w.length), most) + .5 : 9) - Math.min(n, 99) / 1000; if (d < by) { by = d; best = v; } }
+    return best || w;
+  });
+}
+/** Keeps what matches every filter. `about(name)` gives a college's { place, nirf }. Ticking several things in one group means any of them. If a word had to be corrected, the list says so in `meant`. */
 export function narrow(list, filters, about = () => ({})) {
-  const f = { ...NO_FILTERS, ...filters }, words = f.words.toLowerCase().split(/\s+/).filter(Boolean), any = (v, x) => !v.length || v.includes(x);
-  return list.filter((o) => {
+  const f = { ...NO_FILTERS, ...filters }, asked = f.words.toLowerCase().split(/\s+/).filter(Boolean), any = (v, x) => !v.length || v.includes(x);
+  const said = (o) => { const info = about(o.institute) || {}; return `${o.institute} ${o.course} ${o.kind} ${o.degree} ${info.place || ''} ${info.also || ''}`.toLowerCase(); };
+  const texts = asked.length ? list.map(said) : [], words = respell(asked, texts);
+  const out = list.filter((o, i) => {
     const info = about(o.institute) || {};
     return any(f.kinds, o.kind) && any(f.places, info.place) && any(f.degrees, o.degree)
       && ((!f.fields.length && !f.courses.length) || f.fields.includes(o.field) || f.courses.includes(o.course))
       && (!f.nirf || (info.nirf && info.nirf <= f.nirf)) && (!f.fee || (o.fee && o.fee <= f.fee))
-      && (!words.length || words.every((w) => `${o.institute} ${o.course} ${o.kind} ${o.degree} ${info.place || ''} ${info.also || ''}`.toLowerCase().includes(w)));
+      && words.every((w) => texts[i].includes(w));
   });
+  if (words.join() !== asked.join()) out.meant = words.join(' ');
+  return out;
 }
 
 const closingOf = (o) => (o.best || o).closing || [0, 0, 0];
@@ -345,10 +414,29 @@ export const SORTS = {
   nirf: ['Best NIRF rank first', (a, b, about) => (about(a.institute)?.nirf || 1e9) - (about(b.institute)?.nirf || 1e9)],
   near: ['Nearest home first', (a, b, about) => (about(a.institute)?.km ?? 1e9) - (about(b.institute)?.km ?? 1e9)],
   easier: ['Got easier since 2025', (a, b) => shift(b) - shift(a)],
+  fee: ['Lowest fee first', (a, b) => (a.fee || 1e9) - (b.fee || 1e9)],
   name: ['College name, A to Z', (a, b) => a.institute.localeCompare(b.institute)],
 };
 /** A sorted copy. Ties fall back to the hardest first. */
 export const order = (list, by, about = () => ({})) => [...list].sort((a, b) => (SORTS[by] || SORTS.hard)[1](a, b, about) || SORTS.hard[1](a, b));
+
+/* ---------- building a list ---------- */
+/** How much of a list each kind of chance gets, for someone who'd rather play safe, keep a balance or aim high. */
+export const AIMS = { safe: ['Play it safe', { reach: .1, close: .2, good: .25, safe: .45 }], even: ['Keep a balance', { reach: .2, close: .25, good: .25, safe: .3 }], high: ['Aim high', { reach: .3, close: .3, good: .2, safe: .2 }] };
+/** Picks a first list from what's open to someone. `by` is one of SORTS, `most` is how many from one college, and `had` is what's on their list already. The hardest come first, ready to be put in the order they'd like. */
+export function pickList(list, { aim = 'even', size = 16, most = 2, by = 'hard', had = [], about } = {}) {
+  const left = new Map(), picks = new Set(), pool = order(list.filter((o) => o.band && !had.includes(o.key)), by, about);
+  const take = (band, n) => { const all = pool.filter((o) => o.band === band); for (const o of band === 'reach' && by === 'hard' ? all.reverse() : all) { if (n <= 0) break; if (picks.has(o) || (left.get(o.institute) || 0) >= most) continue; picks.add(o); left.set(o.institute, (left.get(o.institute) || 0) + 1); n--; } };
+  const share = AIMS[aim][1]; for (const band of ['safe', 'good', 'close', 'reach']) take(band, Math.round(share[band] * size));
+  for (const band of ['safe', 'good', 'close', 'reach']) take(band, size - picks.size); // if one kind ran out, the safer ones fill in first
+  return [...picks].slice(0, size).sort((a, b) => a.ratio - b.ratio);
+}
+/** A short code for a choice, so a whole list fits in a link. */
+export function shortCode(key) {
+  let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < key.length; i++) { const c = key.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return ((b >>> 0) % 2048 * 4294967296 + (a >>> 0)).toString(36).padStart(9, '0');
+}
 
 /* ---------- checking a list ---------- */
 /** What's worth changing in a list of choices, in the order you'd fill them in. Each choice is an option from the finders above, or null if that seat isn't open to you. */

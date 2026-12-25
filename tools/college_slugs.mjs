@@ -6,6 +6,9 @@ export const EXAM_PAGES = {
   kcet: { slug: 'kcet', name: 'KCET', rank: 'rank', seats: 'These are general merit seats, outside Kalyana Karnataka.', source: 'KEA\'s cutoffs, rounds 1 to 3 of each year. 2024 is from the r/kcet community\'s database' },
   comedk: { slug: 'comedk', name: 'COMEDK', rank: 'rank', seats: 'These are general merit seats.', source: 'COMEDK\'s closing ranks: the last round of 2024 and 2025, and rounds 1 to 4 of 2026' },
   mht: { slug: 'mht-cet', name: 'MHT CET', rank: 'state merit number', seats: 'These are open seats for Maharashtra candidates.', source: 'the CET Cell\'s CAP cutoffs, every round of each year' },
+  tnea: { slug: 'tnea', name: 'TNEA', rank: 'rank', seats: 'These are OC seats, which are open to every community.', source: 'Tamil Nadu\'s allotment lists: all rounds of 2026, and round 3 of 2025' },
+  keam: { slug: 'keam', name: 'KEAM', rank: 'rank', seats: 'These are state merit seats.', source: 'the last ranks from Kerala\'s CEE, every phase of 2025 and 2026' },
+  wbjee: { slug: 'wbjee', name: 'WBJEE', rank: 'general rank (GMR)', seats: 'These are all India and West Bengal seats, open to every category.', source: 'the WBJEE Board\'s closing ranks, every round of each year' },
 };
 /** A short, readable address for every name. Two that come out the same get a number, in the order given. */
 export function collegeSlugs(names) {
