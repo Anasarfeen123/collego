@@ -3,3 +3,6 @@
 export const SUPABASE_URL = '';
 export const SUPABASE_KEY = '';
 export const TURNSTILE_KEY = '';
+// Counting how the site gets used, with no way to tell who anyone is (see usage.js). A PostHog project of Collego's own: its public "phc_" key, and https://eu.i.posthog.com or https://us.i.posthog.com. Empty means off.
+export const USAGE_HOST = '';
+export const USAGE_KEY = '';

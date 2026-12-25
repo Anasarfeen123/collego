@@ -348,3 +348,17 @@ export const SORTS = {
 };
 /** A sorted copy. Ties fall back to the hardest first. */
 export const order = (list, by, about = () => ({})) => [...list].sort((a, b) => (SORTS[by] || SORTS.hard)[1](a, b, about) || SORTS.hard[1](a, b));
+
+/* ---------- checking a list ---------- */
+/** What's worth changing in a list of choices, in the order you'd fill them in. Each choice is an option from the finders above, or null if that seat isn't open to you. */
+export function checkList(list) {
+  const found = [], odds = list.filter((o) => o?.band), closed = list.map((o, i) => (o?.band ? 0 : i + 1)).filter(Boolean);
+  if (!list.length) return found;
+  if (!odds.some((o) => o.band === 'safe')) found.push({ kind: 'nosafe' });
+  if (closed.length) found.push({ kind: 'closed', at: closed });
+  // Once a safe choice is on the list, a harder one below it almost never gets its turn.
+  const stop = list.findIndex((o) => o?.band === 'safe'), hidden = stop < 0 ? [] : list.map((o, i) => (i > stop && o?.band && o.band !== 'safe' ? i + 1 : 0)).filter(Boolean);
+  if (hidden.length) found.push({ kind: 'hidden', after: stop + 1, at: hidden });
+  if (list.length < 6) found.push({ kind: 'short', n: list.length });
+  return found;
+}

@@ -56,7 +56,7 @@ const shell = ({ title, about, path, up, image, body, extra = '' }) => `<!doctyp
   <main id="page" tabindex="-1"><article class="exam still">
 ${body}
   </article></main>
-  <footer><p>Real closing ranks from 2024 to 2026. <a href="${up}#about">About the numbers</a> <a href="${up}#privacy">Privacy</a> <a href="${up}college/">All colleges</a></p><p>Collego isn't run by any exam or counselling body. Check the official site before you decide.</p></footer>
+  <footer><p>Real closing ranks from 2024 to 2026. <a href="${up}#about">About the numbers</a> <a href="${up}#sources">Our data</a> <a href="${up}#privacy">Privacy</a> <a href="${up}college/">All colleges</a></p><p>Collego isn't run by any exam or counselling body. Check the official site before you decide.</p></footer>
 </body>
 </html>
 `;
