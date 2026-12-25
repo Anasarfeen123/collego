@@ -7,7 +7,9 @@ import { USAGE_HOST, USAGE_KEY } from './config.js';
 
 const OFF = 'collego-uncounted', LAST = 'collego-last-week';
 const read = (box, k) => { try { return box.getItem(k); } catch { return null; } }, write = (box, k, v) => { try { if (v === null) box.removeItem(k); else box.setItem(k, v); } catch { /* private windows can refuse */ } };
-export const counted = !!(USAGE_HOST && USAGE_KEY);
+/** Only the real site counts. Our own machines and tests don't, unless a test says so with its own key. */
+const ours = typeof location === 'undefined' || ['localhost', '127.0.0.1'].includes(location.hostname);
+export const counted = !!(USAGE_HOST && USAGE_KEY) && (!ours || USAGE_KEY === 'phc_test');
 /** People can say no, here or in their browser's own settings. */
 export const refused = () => !!read(localStorage, OFF) || navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
 export const refuse = (no) => { write(localStorage, OFF, no ? '1' : null); if (no) waiting.length = apart.length = 0; };
