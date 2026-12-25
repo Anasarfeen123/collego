@@ -35,7 +35,7 @@ Choose Engineering or Medical, then your exam. Each exam has a page of its own t
 - **Budget and distance:** COMEDK courses can be filtered by yearly fee, and JEE colleges sorted by how far they are from a city you pick (`public/home.js`). Distances are straight lines, for colleges whose place on the map we know.
 - **To share:** a picture of your best options, and a one-page summary for your family to print. Both are made in the browser.
 - **Branch guide and sources:** `public/branches.js` holds the introductions we wrote, and `public/sources.js` lists where every figure comes from. Change its row whenever a data file changes.
-- **Counting:** `public/usage.js` counts how the site is used without anything that identifies someone. It's off until `public/config.js` has a PostHog key.
+- **Counting:** `public/usage.js` counts how the site is used without anything that identifies someone. The PostHog key is in `public/config.js`; empty it to turn counting off. It never runs on localhost.
 - **Starter list:** begin with up to 16 choices, from reaches to safe ones, then drag them into order, add notes and download them.
 - **Share your results:** send a link that shows your results without changing what the other person has saved.
 - **My ranks:** keep your rank for every exam in one place.
