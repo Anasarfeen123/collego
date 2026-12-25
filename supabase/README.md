@@ -1,6 +1,8 @@
 # Sign-in and results students add
 
-Off until you do this once. It takes a Supabase project, a Google sign-in key and a Cloudflare Turnstile key, and all three have free plans.
+Lets students keep their ranks and lists in an account, and add their own marks, percentile and rank to help others. It's off until you set it up once, and until then everything stays in the browser. On your own computer the form shows without any setup.
+
+It takes a Supabase project, a Google sign-in key and a Cloudflare Turnstile key, and all three have free plans.
 
 ## Set it up
 
@@ -21,6 +23,10 @@ Off until you do this once. It takes a Supabase project, a Google sign-in key an
 6. Put the project URL, the **anon / publishable** key and the Turnstile **site** key in `public/config.js`. Those three are meant to be public. Never put the service role key or either secret there.
 7. Before you announce it, add one result from the live site and check that `attempts` has one row. Add another from your phone's mobile data and check that `network` is different. If it isn't, the function is seeing Supabase's address and not the visitor's, so fix that first.
 
+## Updating it later
+
+After pulling changes to `supabase/`, run `npx supabase db push` for the database, then `npm run sync && npx supabase functions deploy results` for the function.
+
 ## How it stops fakes
 
 | Problem | What happens |
@@ -31,7 +37,7 @@ Off until you do this once. It takes a Supabase project, a Google sign-in key an
 | Adding twice | One result per person for each exam sitting. Adding again replaces it. |
 | Many accounts from one place | From the fourth account on a network in a week, results are held. They aren't blocked, because hostels, coaching centres and mobile networks share one address. |
 | Hammering it | 10 tries a day per person, 40 an hour per network |
-| One lie changing the figures | Students see the middle half of the answers, and only with 5 or more people |
+| One lie changing the figures | Students see the middle half of the answers, rounded, and only with 5 or more people. The number of people is rounded down to a multiple of 5, so nobody's exact rank can be picked out. |
 
 None of this stops a patient group with lots of real Google accounts on different networks. That's why these figures stay separate from the official ones.
 
