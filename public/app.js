@@ -337,7 +337,7 @@ function drawDue() {
 /** One tap to say if the results helped. Only there when we can hear the answer. */
 function helped(id) {
   if (!usage.counted || usage.refused() || $(`${id}out`).querySelector('.helped')) return;
-  const box = el('div', { className: 'helped' }, el('span', { textContent: 'Did this help?' }), ...['Yes', 'Not really'].map((t) => el('button', { type: 'button', className: 'second', textContent: t, onclick: () => { usage.saw('helped', { exam: id, answer: t }); box.replaceChildren(el('span', { textContent: t === 'Yes' ? 'Good to hear. Thanks for telling us.' : 'Thanks for telling us.' }), ...(t === 'Yes' ? [] : [' ', mistake(`${EXAMS[id].name} results`, 'Tell us what was missing')])); } }))); $(`${id}out`).append(box);
+  const box = el('div', { className: 'helped' }, el('span', { textContent: 'Did this help?' }), ...['Yes', 'Not really'].map((t) => el('button', { type: 'button', className: 'second', textContent: t, onclick: () => { usage.saw('helped', { exam: id, answer: t }); box.replaceChildren(el('span', { textContent: t === 'Yes' ? 'Good to hear. Thanks for telling us.' : 'Thanks for telling us.' }), ...(t === 'Yes' ? [] : [' ', mistake(`${EXAMS[id].name} results`, 'Tell us what was missing')])); } }))); $(`${id}report`).after(box); // under the best options, where people have their answer
 }
 /** Where the data comes from, one table for each kind. */
 function drawSources() {
