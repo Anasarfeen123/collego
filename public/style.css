@@ -492,3 +492,5 @@ form:not([data-step]) .stepper { display: none; }
 @media (max-width: 760px) { .seats .line .row { grid-template-columns: minmax(0, 1fr) repeat(3, max-content); } #colleges #lately { margin: .2rem 0 .3rem; } #lately .strip a { flex: none; max-width: 15rem; padding: .55rem .9rem; border-radius: 99px; } #lately .strip b { display: block; white-space: nowrap; text-overflow: ellipsis; font-size: .95rem; } #lately .strip small { display: none; } #colleges .pills { margin-top: .6rem; } #colleges .tools { margin-top: .7rem; } }
 @media (max-width: 760px) { .under { flex-wrap: nowrap; gap: .8rem; } .under .note { font-size: .9rem; } }
 :root[data-theme=dark] .go { border-color: #161616; }
+/* A computer has no UPI app to open, so it only offers the ID to copy */
+@media (hover: hover) and (pointer: fine) { #ways a[href^="upi:"] { display: none; } }
