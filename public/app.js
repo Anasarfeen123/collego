@@ -3,6 +3,7 @@ import { addPast, AIMS, band as bandAt, checkList, unpack, CHANCES, FULL, MHT_GR
 import * as community from './results.js';
 import * as usage from './usage.js';
 import { UPI_ID, UPI_NAME } from './config.js';
+import { upiLink } from './upi.js';
 import { draw as drawCard } from './card.js';
 import { STANDING, SOURCES } from './sources.js';
 import { CITIES, km } from './home.js';
@@ -996,7 +997,9 @@ function drawLately() {
 function drawSupport() {
   const say = 'Collego shows which colleges your rank can get you, from real closing ranks. It\'s free.', card = (title, text, ...more) => el('section', { className: 'panel' }, el('h2', { textContent: title }), el('p', { textContent: text }), el('p', { className: 'links' }, ...more)), out = (href, textContent) => el('a', { className: 'second', href, target: '_blank', rel: 'noopener', textContent });
   const copy = el('button', { type: 'button', className: 'second', textContent: 'Copy the UPI ID', onclick: async () => { try { await navigator.clipboard.writeText(UPI_ID); copy.textContent = 'Copied'; } catch { copy.textContent = 'Couldn\'t copy. Select it above.'; } } });
-  $('ways').replaceChildren(...(UPI_ID ? [card('Send a little by UPI', `Any amount helps pay for a web address and running costs. Paying changes nothing you see here. ${UPI_NAME ? `Check the name before you pay: ${UPI_NAME}, ${UPI_ID}.` : `Check the UPI ID before you pay: ${UPI_ID}.`}`, el('a', { className: 'main', href: `upi://pay?${new URLSearchParams({ pa: UPI_ID, pn: UPI_NAME || 'Collego', cu: 'INR', tn: 'Collego' })}`.replace(/\+/g, '%20'), textContent: 'Open my UPI app' }), copy)] : []),
+  const code = el('details', { className: 'scan', open: matchMedia('(hover: hover) and (pointer: fine)').matches }, el('summary', { textContent: 'QR code' }), el('img', { src: new URL('upi.svg', import.meta.url).href, width: 200, height: 200, alt: `QR code to pay ${UPI_ID}` }), el('small', { textContent: 'Scan it with any UPI app.' }));
+  const pay = () => { const c = card('Send a little by UPI', `Any amount helps pay for a web address and running costs. Paying changes nothing you see here. ${UPI_NAME ? `Check the name before you pay: ${UPI_NAME}, ${UPI_ID}.` : `Check the UPI ID before you pay: ${UPI_ID}.`}`, el('a', { className: 'main', href: upiLink, textContent: 'Open my UPI app' }), copy); c.append(code); return c; };
+  $('ways').replaceChildren(...(UPI_ID ? [pay()] : []),
     card('Tell a friend', 'Most students hear about a site like this from someone in their class.', el('a', { className: 'second', href: `https://wa.me/?text=${encodeURIComponent(`${say} ${at('')}`)}`, target: '_blank', rel: 'noopener', textContent: 'Send on WhatsApp' }), el('button', { type: 'button', className: 'second', textContent: 'Share the link', onclick: () => shareThis('Collego', at('')) })),
     card('Fix a mistake', 'If a rank, fee or photo is wrong, tell us. A link to the right figure helps most.', out('https://github.com/Anasarfeen123/collego/issues/new', 'Report a mistake')),
     card('Star it on GitHub', 'The code is open to everyone. A star helps other people find it.', out('https://github.com/Anasarfeen123/collego', 'Open GitHub')));
