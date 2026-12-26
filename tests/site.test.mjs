@@ -56,3 +56,7 @@ test('every photo has a small copy for phones', () => { for (const m of file('da
 test('no id is used twice on a page', () => {
   const ids = [...readFileSync(new URL('../public/index.html', import.meta.url), 'utf8').matchAll(/ id="([^"]+)"/g)].map((m) => m[1]); assert.deepEqual(ids.filter((x, i) => ids.indexOf(x) !== i), []);
 });
+test('the QR code pays the same UPI ID as the button', async () => {
+  const { upiLink } = await import('../public/upi.js'); if (!upiLink) return;
+  assert.equal(file('upi.svg').match(/<desc>(.*?)<\/desc>/)[1].replaceAll('&amp;', '&'), upiLink, 'run tools/build_upi.py');
+});

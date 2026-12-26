@@ -494,3 +494,5 @@ form:not([data-step]) .stepper { display: none; }
 :root[data-theme=dark] .go { border-color: #161616; }
 /* A computer has no UPI app to open, so it only offers the ID to copy */
 @media (hover: hover) and (pointer: fine) { #ways a[href^="upi:"] { display: none; } }
+.scan { margin-top: 1rem; } .scan summary { min-height: 44px; display: flex; align-items: center; gap: .5rem; font-weight: 600; cursor: pointer; } .scan summary::before { content: "+"; font-size: 1.3rem; } .scan[open] summary::before { content: "−"; } .scan img { display: block; width: 200px; height: 200px; border-radius: 12px; background: #fff; } .scan small { display: block; margin-top: .5rem; color: var(--ink-2); }
+#ways { align-items: start; }
