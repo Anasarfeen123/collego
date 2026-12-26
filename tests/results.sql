@@ -17,10 +17,30 @@ select public.add_result(pg_temp.person(20), 'solo', pg_temp.main(100 + n, 95), 
 select pg_temp.want('the eleventh try in a day is refused', public.add_result(pg_temp.person(20), 'elsewhere', pg_temp.main(1, 1), '{}') = 'slow');
 
 select pg_temp.want('four people are not enough to show a band', not exists (select 1 from public.student_bands('main', 2026, '2026-04-06-1') where kind = 'marks' and starts = 150 and people < 5));
-select public.add_result(pg_temp.person(30 + n), 'n' || n, pg_temp.main(150 + n, 98 + n / 10.0, 28000), '{}') from generate_series(1, 5) n;
+select public.add_result(pg_temp.person(30 + n), 'n' || n, pg_temp.main(150 + n, 98 + n / 10.0, 28000 + n), '{}') from generate_series(1, 5) n;
 select pg_temp.want('bands leave out held results', (select people = (select count(*) / 5 * 5 from public.results where status = 'ok' and marks between 150 and 159) from public.student_bands('main', 2026, '2026-04-06-1') where kind = 'marks' and starts = 150));
 select pg_temp.want('nobody''s exact figure is shown', not exists (select 1 from public.student_bands('main', 2026, '2026-04-06-1') b where people % 5 <> 0 or (b.kind = 'marks' and b.middle <> round(b.middle, 2)) or (b.kind = 'percentile' and b.middle <> public.roughly(b.middle))));
 select pg_temp.want('ranks are rounded to two figures', public.roughly(24681) = 25000 and public.roughly(7) = 10 and public.roughly(143) = 140);
+
+-- Every other exam, with only what its scorecard shows.
+create function pg_temp.kcet(m integer, b integer, r integer) returns jsonb language sql as $$ select jsonb_build_object('exam','kcet','year',2027,'session','','shift','','marks',m,'board',b,'percentile',null,'rank',r,'campus','','branch','','category',null) $$;
+create function pg_temp.vit(r integer) returns jsonb language sql as $$ select jsonb_build_object('exam','vit','year',2027,'session','','shift','','marks',null,'board',null,'percentile',null,'rank',r,'campus','Vellore','branch','Computer Science (core)','category',2) $$;
+select public.add_result(pg_temp.person(40 + n), 'k' || n, pg_temp.kcet(90 + n, 240, 9000 + n * 111), '{}') from generate_series(1, 5) n;
+select pg_temp.want('KCET bands go by the combined score', (select kind = 'marks' and starts = 65 and width = 5 and people = 5 and middle = 9300 from public.student_bands('kcet', 2027)));
+select public.add_result(pg_temp.person(50 + n), 'v' || n, pg_temp.vit(4000 + n * 137), '{}') from generate_series(1, 4) n;
+select pg_temp.want('four people are not enough to show a VIT branch', not exists (select 1 from public.vit_seats(2027)));
+select public.add_result(pg_temp.person(55), 'v5', pg_temp.vit(4999), '{}');
+select pg_temp.want('five are, and the ranks are rounded', (select people = 5 and middle = 4400 and high = public.roughly(high) from public.vit_seats(2027)));
+select public.add_result(pg_temp.person(56), 'w', jsonb_build_object('exam','wbjee','year',2027,'marks',80.2575,'rank',4000), '{}');
+select pg_temp.want('part marks are kept', (select marks = 80.2575 from public.results where exam = 'wbjee'));
+select public.add_result(pg_temp.person(57), 'm', jsonb_build_object('exam','mht','year',2027,'percentile',95.1,'rank',21000), '{}');
+select pg_temp.want('the same rank from someone else is held', public.add_result(pg_temp.person(59), 'y', jsonb_build_object('exam','wbjee','year',2027,'marks',81,'rank',4000), '{}') = 'held');
+select pg_temp.want('marks can be below 0', public.add_result(pg_temp.person(60), 'z', jsonb_build_object('exam','neet','year',2027,'marks',-20,'rank',2200000), '{}') = 'ok');
+do $$ begin
+  begin perform public.add_result(pg_temp.person(58), 'x', '{"exam":"kcet","year":2027,"marks":90,"rank":5}', '{}'); raise exception 'FAILED: KCET without Class 12 marks'; exception when check_violation then null; end;
+  begin perform public.add_result(pg_temp.person(58), 'x', '{"exam":"vit","year":2027,"rank":5}', '{}'); raise exception 'FAILED: VITEEE without a seat'; exception when check_violation then null; end;
+  begin perform public.add_result(pg_temp.person(58), 'x', '{"exam":"neet","year":2027,"marks":600,"rank":5,"campus":"Vellore"}', '{}'); raise exception 'FAILED: a campus on a NEET result'; exception when check_violation then null; end;
+end $$;
 
 -- Now as a signed-in student, the way the page connects.
 select set_config('request.jwt.claim.sub', pg_temp.person(1)::text, false);

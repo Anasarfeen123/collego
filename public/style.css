@@ -496,3 +496,10 @@ form:not([data-step]) .stepper { display: none; }
 @media (hover: hover) and (pointer: fine) { #ways a[href^="upi:"] { display: none; } }
 .scan { margin-top: 1rem; } .scan summary { min-height: 44px; display: flex; align-items: center; gap: .5rem; font-weight: 600; cursor: pointer; } .scan summary::before { content: "+"; font-size: 1.3rem; } .scan[open] summary::before { content: "−"; } .scan img { display: block; width: 200px; height: 200px; border-radius: 12px; background: #fff; } .scan small { display: block; margin-top: .5rem; color: var(--ink-2); }
 #ways { align-items: start; }
+.tellus { display: grid; gap: .8rem; width: 100%; max-width: 40rem; padding: 1.2rem 1.4rem; border-radius: 18px; background: var(--lime-soft); } .tellus b { font-size: 1.15rem; } .tellus textarea { width: 100%; padding: .7rem .9rem; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 400; resize: vertical; } .tellus small { color: var(--ink-2); font-weight: 400; } .tellus .links { display: flex; align-items: center; gap: 1rem; margin: 0; }
+.askyear, .athome { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.2rem; margin: 1rem 0; padding: 1rem 1.3rem; border: 2px solid var(--lime); border-radius: 18px; } .askyear p, .athome p { flex: 1 1 15rem; margin: 0; } .athome b { display: block; } .athome { max-width: 44rem; margin-top: 2rem; } .athome .ico { flex: none; }
+@media print { .askyear, .athome, .helped { display: none; } }
+/* Until the script runs, a phone already sees the short form it's about to get, so nothing jumps */
+@media (max-width: 620px) { body:not([data-page]) .own form.card::before { content: ""; display: block; height: 44px; } body:not([data-page]) .own form.card :is(.ticks, .fields > label:not([data-mode]):has(select), .fields > .field) { display: none; } }
+#extra:not(.ready) { visibility: hidden; min-height: 60vh; }
+[data-theme=dark] #vitrows .more .tag:is(.likely, .possible) { color: var(--lime); }

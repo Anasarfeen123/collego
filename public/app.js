@@ -1,4 +1,4 @@
-import { addPast, AIMS, band as bandAt, checkList, unpack, CHANCES, FULL, MHT_GROUPS, MOST, NO_FILTERS, SORTS, advancedRank, catalog as everyCourse, comedkOptions, estimated, kcetOptions, kcetScore, keamOptions, mainRank, marksFor, mhtOptions, mhtRank, narrow, neetOptions, pickList, respell, neetRank, options, order, readRank, readScore, roughly, seatsAt as everySeat, shift, shortCode, tneaOptions, shiftPercentile, vitOptions, vitPick, wbjeeOptions, VIT_CHANCES, VIT_FEES, VIT_SORTS, PHASES, phaseOf, wouldGet } from './engine.js';
+import { addPast, AIMS, band as bandAt, checkList, unpack, CHANCES, FULL, MHT_GROUPS, MOST, NO_FILTERS, SORTS, advancedRank, catalog as everyCourse, comedkOptions, estimated, kcetOptions, kcetScore, keamOptions, mainRank, marksFor, mhtOptions, mhtRank, narrow, neetOptions, pickList, respell, neetRank, options, order, readRank, readScore, roughly, seatsAt as everySeat, shift, shortCode, tneaOptions, shiftPercentile, vitOptions, vitPick, wbjeeOptions, VIT_CHANCES, VIT_FEES, vitFee, VIT_SORTS, PHASES, phaseOf, wouldGet } from './engine.js';
 
 import * as community from './results.js';
 import * as usage from './usage.js';
@@ -399,12 +399,30 @@ function drawBranches() {
 /** Something due soon for this exam, right where you'll see it. */
 function drawDue() {
   const now = today(), soon = new Date(Date.parse(now) + 10 * 864e5).toISOString().slice(0, 10), next = coming(now, SITE).find((d) => d.end >= now && d.start <= soon); if (!next) return;
-  $(SITE).querySelector('form').before(el('p', { className: 'due' }, icon('calendar'), el('span', {}, el('b', { textContent: next.what }), ` ${dates(next)}, ${away(next, now)}. `, el('a', { href: '#dates', textContent: 'All dates and reminders' }))));
+  $(SITE).querySelector('form').after(el('p', { className: 'due' }, icon('calendar'), el('span', {}, el('b', { textContent: next.what }), ` ${dates(next)}, ${away(next, now)}. `, el('a', { href: '#dates', textContent: 'All dates and reminders' }))));
 }
-/** One tap to say if the results helped. Only there when we can hear the answer. */
+/** One tap to say if the results helped, then what was missing. Only there when we can hear the answer. The words go on their own, so they can't be matched to a visit. */
+const MISSING = ['My exam or state', 'A college or course', 'Fees', 'Some numbers look wrong', 'It was hard to follow', 'It was slow'];
 function helped(id) {
   if (!usage.counted || usage.refused() || $(`${id}out`).querySelector('.helped')) return;
-  const box = el('div', { className: 'helped' }, el('span', { textContent: 'Did this help?' }), ...['Yes', 'Not really'].map((t) => el('button', { type: 'button', className: 'second', textContent: t, onclick: () => { usage.saw('helped', { exam: id, answer: t }); box.replaceChildren(el('span', { textContent: t === 'Yes' ? 'Good to hear. Thanks for telling us.' : 'Thanks for telling us.' }), ...(t === 'Yes' ? [el('a', { href: '#support', textContent: 'Support us' })] : [' ', mistake(`${EXAMS[id].name} results`, 'Tell us what was missing')])); } }))); $(`${id}rows`).after(box);
+  const box = el('div', { className: 'helped', role: 'group', ariaLabel: 'Did this help?' }, el('span', { textContent: 'Did this help?' }), ...['Yes', 'Not really'].map((t) => el('button', { type: 'button', className: 'second', textContent: t, onclick: () => { usage.saw('helped', { exam: id, answer: t }); more(t); } }))); $(`${id}rows`).after(box);
+  function more(answer) {
+    const words = el('textarea', { rows: 3, maxLength: 300, placeholder: answer === 'Yes' ? 'Anything you\'d add or change?' : 'What were you looking for?' }), picks = el('div', { className: 'picks' }, ...MISSING.map((t) => el('label', {}, el('input', { type: 'checkbox', value: t }), el('span', { textContent: t })))); words.setAttribute('aria-label', 'In your own words');
+    const form = el('form', { className: 'tellus' }, el('b', { textContent: answer === 'Yes' ? 'Good to hear. What would make it better?' : 'Sorry about that. What was missing?' }), picks, words, el('small', { textContent: 'We can\'t tell who you are, so please leave out your name and number.' }), el('p', { className: 'links' }, el('button', { className: 'second', textContent: 'Send' }), el('button', { type: 'button', className: 'link', textContent: 'No thanks', onclick: () => done('Thanks for telling us.') })));
+    const done = (t) => { box.replaceChildren(el('span', { textContent: t, tabIndex: -1 }), ...(answer === 'Yes' ? [el('a', { href: '#support', textContent: 'Support us' })] : [])); box.firstChild.focus({ preventScroll: true }); };
+    form.onsubmit = (e) => { e.preventDefault(); const ticked = [...picks.querySelectorAll(':checked')].map((i) => i.value), said = usage.plainWords(words.value); if (!ticked.length && !said) { words.focus(); return; } usage.alone('feedback', { exam: id, answer, missing: ticked, words: said }); done('Sent. Thank you.'); };
+    box.replaceChildren(form); picks.querySelector('input').focus({ preventScroll: true });
+  }
+}
+/* ---------- on the home screen ---------- */
+/** Phones that can install the site say so with an event, which we keep. iPhones have no way to ask, so they get told how. */
+const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, apple = /iPhone|iPad/.test(navigator.userAgent), hushed = kept2('collego-noinstall'); let asker = null;
+function kept2(name) { return { get: () => { try { return localStorage.getItem(name); } catch { return '1'; } }, set: (v) => { try { localStorage.setItem(name, v); } catch { /* private browsing */ } } }; }
+async function install() { if (!asker) return; const e = asker; asker = null; usage.saw('install asked'); e.prompt(); const { outcome } = await e.userChoice; if (outcome === 'accepted') usage.saw('installed'); document.querySelectorAll('.athome').forEach((n) => n.remove()); $('install').hidden = true; }
+/** Offered once there's something worth coming back to: a saved choice. Saying no is remembered. */
+function athome() {
+  if (installed || innerWidth > 760 || hushed.get() || !(asker || apple) || !LISTS.some((l) => you[l.list].length)) return null;
+  const box = el('div', { className: 'athome' }, icon('save'), el('p', {}, el('b', { textContent: 'Keep Collego on your home screen' }), el('span', { textContent: apple ? 'Tap the Share button in your browser, then Add to Home Screen.' : 'It opens like an app, and your list works with no signal.' })), ...(apple ? [] : [el('button', { type: 'button', className: 'second', textContent: 'Add it', onclick: install })]), el('button', { type: 'button', className: 'link', textContent: 'No thanks', onclick: () => { hushed.set('1'); box.remove(); } })); return box;
 }
 /** Where the data comes from, one table for each kind. */
 function drawSources() {
@@ -678,14 +696,23 @@ function score(id) {
 }
 const span = ([a, b]) => (a === b ? num(a) : `${num(a)} to ${num(b)}`), middle = ([a, b]) => roughly((a + b) / 2);
 const card = (label, big, small) => el('div', { className: 'guess' }, label, el('b', { textContent: big }), el('small', { textContent: small }));
-/** What other students said about a score like this, and a way to add yours. */
+/** What other students said about a score like this, this year's first, and a way to add yours. */
 async function extras(exam, prefill, kind, value) {
   if (!community.on) return [];
-  const list = await community.bands(exam, prefill.year, prefill.shift || ''), b = community.bandAt(list, kind, value), out = [];
+  const now = community.live(exam, today()) ? community.LIVE.year : 0, out = [], shift = (y) => (exam === 'main' && kind === 'marks' && (prefill.shift || '').startsWith(`${y}-`) ? prefill.shift : '');
   const shown = (v) => (exam === 'main' && kind === 'marks' ? fine(+v) : num(roughly(+v)));
-  if (b) out.push(el('div', { className: 'guess said' }, 'Students reported', el('b', { textContent: +b.low === +b.high ? shown(b.middle) : `${shown(b.low)} to ${shown(b.high)}` }), el('small', { textContent: `${exam === 'main' && kind === 'marks' ? 'Percentile' : 'Rank'} for the middle half of ${num(+b.people)} people near this score. Nobody has checked these.` })));
-  out.push(el('div', { className: 'guess give' }, el('span', { textContent: 'Know your real result? Add it and make this better for the next person.' }), el('button', { type: 'button', className: 'second', textContent: 'Add my result', onclick: () => openAdder({ exam, ...prefill }) })));
+  for (const y of [...new Set([now, prefill.year || community.LIVE.year - 1])].filter(Boolean)) {
+    const b = community.bandAt(await community.bands(exam, y, shift(y)), kind, value); if (!b) continue;
+    out.push(el('div', { className: 'guess said' }, y === now ? `${y} students so far` : `Students in ${y} reported`, el('b', { textContent: +b.low === +b.high ? shown(b.middle) : `${shown(b.low)} to ${shown(b.high)}` }), el('small', { textContent: `${exam === 'main' && kind === 'marks' ? 'Percentile' : 'Rank'} for the middle half of ${num(+b.people)} people near this score. Nobody has checked these.` }))); break;
+  }
+  out.push(el('div', { className: 'guess give' }, el('span', { textContent: now ? `Is your ${now} result out? Add it, and the next person gets a better answer.` : 'Know your real result? Add it and make this better for the next person.' }), el('button', { type: 'button', className: 'second', textContent: 'Add my result', onclick: () => openAdder({ exam, ...prefill, ...(now ? { year: now } : {}) }) })));
   return out;
+}
+/** From the day after an exam, its page asks for this year's results, because they're the only new figures until counselling starts. */
+function drawAsk() {
+  if (!community.on || !community.live(SITE, today())) return; const y = community.LIVE.year;
+  if (SITE === 'vit') community.vitSeats(y).then((all) => { if (all.length) $('vitform').after(el('details', { className: 'path' }, el('summary', { textContent: `What ${y} students got` }), el('ul', { className: 'sources' }, ...all.map((v) => el('li', {}, el('b', { textContent: `${v.branch}, ${v.campus}` }), el('p', { textContent: `Category ${v.category}: around rank ${num(+v.middle)}, and up to ${num(+v.high)}. From ${num(+v.people)} or more people, not checked.` })))))); });
+  $(SITE).querySelector('form').after(el('div', { className: 'askyear' }, el('p', {}, el('b', { textContent: `Got your ${EXAMS[SITE].name} ${y} result?` }), el('span', { textContent: ' Add it to help students see how this year compares. It takes a Google sign-in, and nobody sees your name.' })), el('button', { type: 'button', className: 'second', textContent: 'Add my result', onclick: () => openAdder({ exam: SITE, year: y }) })));
 }
 /** JEE Main marks, straight to a rank, for one shift or a whole year. */
 async function guessMarks() {
@@ -712,8 +739,10 @@ async function guessRough(exam) {
   const rank = range.map(roughly), use = roughly(Math.sqrt(range[0] * range[1])); lastGuess[exam] = { use, rank };
   box.replaceChildren(card('Rank, roughly', span(rank), `We'll use ${num(use)}. ${ROUGH[exam]} doesn't publish marks, so this is the range other sites give.`),
     exam === 'kcet' ? card('Your combined score', `${part.toFixed(1)}%`, `${num(n)} of 180 in KCET counts for half, and ${num(board)} of 300 in Class 12 for the other half.`) : el('p', { textContent: { vit: 'These sites disagree a lot, and VIT adjusts marks between sessions. Use your real rank as soon as you have it.', comedk: 'These sites disagree, and some are guesses made before the exam. Use your real rank as soon as you have it.', mht: 'Marks are turned into percentiles shift by shift, so the same marks can end up far apart. Your percentile gives a much closer answer.' }[exam] }));
-  return use;
+  extrasTo(box, exam, exam === 'kcet' ? { marks: n, board } : { marks: n }, 'marks', part); return use;
 }
+/** Adds what students said once it arrives, without holding up our own answer. */
+function extrasTo(box, exam, prefill, kind, value) { const was = box.firstChild; extras(exam, prefill, kind, value).then((more) => { if (box.firstChild === was && !box.querySelector('.give')) box.append(...more); }); }
 /** Shows the rank a score would have got, and returns the rank to use, or nothing if there isn't one. */
 async function guess(exam) {
   if (exam === 'main' && mode('main') === 'marks') return guessMarks();
@@ -723,7 +752,7 @@ async function guess(exam) {
     let marks; try { marks = await load('marks'); } catch { box.replaceChildren(offline()); return null; }
     const r = mhtRank(marks.mhtLadder, n); if (!r) { box.replaceChildren(el('p', { textContent: 'The cutoff lists don\'t go that low, so there\'s no merit number to show.' })); return null; }
     const use = roughly(r); lastGuess.mht = { use, rank: [roughly(r * .97), roughly(r * 1.03)] };
-    box.replaceChildren(card('Your state merit number would be about', num(use), 'From the percentiles and merit numbers printed side by side in the 2026 cutoff lists.')); return use;
+    box.replaceChildren(card('Your state merit number would be about', num(use), 'From the percentiles and merit numbers printed side by side in the 2026 cutoff lists.')); extrasTo(box, 'mht', { percentile: n }, 'percentile', n); return use;
   }
   if (exam === 'tnea') {
     const n = score('tneascore'), box = $('tneaguess'); if (n === null) { box.replaceChildren(); return null; }
@@ -731,7 +760,7 @@ async function guess(exam) {
     let marks; try { marks = await load('marks'); } catch { box.replaceChildren(offline()); return null; }
     const r = mhtRank(marks.tneaLadder, n); if (!r) { box.replaceChildren(el('p', { textContent: `Nobody below ${marks.tneaLadder.at(-1)[0]} got a seat in these rounds, so there's no rank to show.` })); return null; }
     const use = roughly(r); lastGuess.tnea = { use, rank: [roughly(r * .97), roughly(r * 1.03)] };
-    box.replaceChildren(card('In 2026, this mark got about rank', num(use), 'From Tamil Nadu\'s own 2026 allotment lists, which print marks and ranks side by side.')); return use;
+    box.replaceChildren(card('In 2026, this mark got about rank', num(use), 'From Tamil Nadu\'s own 2026 allotment lists, which print marks and ranks side by side.')); extrasTo(box, 'tnea', { marks: n }, 'marks', n); return use;
   }
   if (ROUGH[exam]) return guessRough(exam);
   const box = $(`${exam}guess`), n = score(`${exam}score`), say = (text) => { box.replaceChildren(el('p', { textContent: text })); };
@@ -830,7 +859,10 @@ $('percentileform').onsubmit = (e) => e.preventDefault();
 /* ---------- VIT ---------- */
 const vit = { band: '', open: new Set() };
 const rupees = (n) => `₹${num(n)}`, vitKey = (o, c) => `VIT ${o.campus}|${o.branch}|Category ${c}`;
-const SEATS_LEFT = ['Not known', 'Full', 'Nearly full', 'Some left', 'Open'], ownFees = (campus) => campus === 'Vellore' || campus === 'Chennai';
+/** The ranks a category closed between, in words. */
+const vitClosed = ([open, gone]) => (!open && !gone ? 'Not known' : !gone ? (open >= PHASES[3] ? 'Still open at 1,00,000' : `After ${num(open)}`) : !open ? `Before ${num(gone)}` : open === gone ? `Around ${num(gone)}` : `${num(open)} to ${num(gone)}`);
+let vitNow = {};
+const ownFees = (campus) => campus === 'Vellore' || campus === 'Chennai';
 $('vitfee').append(...VIT_FEES.map((f, i) => el('option', { value: i + 1, textContent: i === 4 ? 'Any fee' : `Category ${i + 1}, ${rupees(f)} a year` })).reverse());
 $('vitsort').append(...Object.entries(VIT_SORTS).map(([k, [t]]) => el('option', { value: k, textContent: t })));
 if (!VIT_SORTS[you.vitsort]) you.vitsort = 'popular';
@@ -839,28 +871,29 @@ function vitRow(o, most) {
   const name = el('button', { type: 'button', className: 'name' }, el('strong', { textContent: o.branch }), el('small', { textContent: `VIT ${o.campus}, ${o.reports ? small : 'no reports'}` }));
   const ladder = el('span', { className: 'ladder' }, ...o.categories.map((c) => el('i', { className: `${c.band}${c.category > most ? ' over' : ''}`, textContent: c.category }))); ladder.setAttribute('role', 'img');
   ladder.setAttribute('aria-label', o.categories.map((c) => `Category ${c.category} ${c.band ? SHORT[c.band].toLowerCase() : 'not known'}`).join(', '));
-  const more = () => el('div', { className: 'more' }, el('div', { className: 'scroll', tabIndex: 0 }, el('table', {}, el('thead', {}, el('tr', {}, ...['Fee category', ...(ownFees(o.campus) ? ['Fees a year'] : []), 'Chance', 'Last rank', 'Reports', `After phase ${phaseOf(you.vit) + 1}`, ''].map((t) => el('th', { scope: 'col', textContent: t })))),
-    el('tbody', {}, ...o.categories.map((c, i) => el('tr', { className: c.category > most ? 'over' : '' }, el('th', { scope: 'row', textContent: `Category ${c.category}` }), ...(ownFees(o.campus) ? [el('td', { textContent: rupees(VIT_FEES[i]) })] : []), el('td', {}, c.band ? el('span', { className: `tag ${c.band}`, textContent: SHORT[c.band] }) : 'Not known'), el('td', { textContent: c.last ? num(c.last) : 'none' }), el('td', { textContent: c.ranks.length }), el('td', { textContent: SEATS_LEFT[c.after] }), el('td', {}, saveButton(vitKey(o, c.category), { list: 'vitlist' }, `VIT ${o.campus}, ${o.branch}, category ${c.category}`))))))),
-    el('p', { textContent: 'The last rank is the one nine in ten reports are within.' }), o.odd ? el('p', { className: 'odd', textContent: 'These reports don\'t fit together: a cheaper category seems to close later than a dearer one. Treat this branch with care.' }) : null);
+  const more = () => el('div', { className: 'more' }, el('div', { className: 'scroll', tabIndex: 0 }, el('table', {}, el('thead', {}, el('tr', {}, ...['Fee category', ...(ownFees(o.campus) ? ['Fees a year'] : []), 'Chance', 'Closed in 2026', 'Closed in 2025', 'Reports', ''].map((t) => el('th', { scope: 'col', textContent: t })))),
+    el('tbody', {}, ...o.categories.map((c, i) => el('tr', { className: c.category > most ? 'over' : '' }, el('th', { scope: 'row', textContent: `Category ${c.category}` }), ...(ownFees(o.campus) ? [el('td', { textContent: rupees(vitFee(o.branch, i + 1)) })] : []), el('td', {}, c.band ? el('span', { className: `tag ${c.band}`, textContent: SHORT[c.band] }) : 'Not known'), el('td', { textContent: vitClosed(c.closed) }), el('td', { textContent: vitClosed(c.before) }), el('td', { textContent: c.reports }), el('td', {}, saveButton(vitKey(o, c.category), { list: 'vitlist' }, `VIT ${o.campus}, ${o.branch}, category ${c.category}`))))))),
+    el('p', { textContent: 'Someone still got in at the first rank. By the second, people had to pay more or the category was full.' }), vitNow[o.campus] && !vitNow[o.campus].includes(o.branch) && !o.branch.includes('not given') ? el('p', { className: 'odd', textContent: 'This isn\'t on VIT\'s 2027 list under this name. Check VIT\'s site before you count on it.' }) : '');
   const toggle = (first) => { const on = vit.open.has(key), was = item.querySelector('.more'); name.setAttribute('aria-expanded', on); if (on) { const d = more(); item.append(d); if (!first) unfold(d); } else if (was) fold(was); };
   name.onclick = () => { if (!vit.open.delete(key)) vit.open.add(key); toggle(); };
   item.dataset.key = key;
-  item.append(el('div', { className: 'row' }, el('span', { className: 'face' }, picture('vit', o.campus)), name, ladder, el('span', { className: 'rank' }, pick ? `Category ${pick.category}` : 'No sign yet', el('small', { textContent: pick ? (ownFees(o.campus) ? `${rupees(VIT_FEES[pick.category - 1])} a year` : SHORT[pick.band]) : 'at your rank' })), pick ? saveButton(vitKey(o, pick.category), { list: 'vitlist' }, `VIT ${o.campus}, ${o.branch}, category ${pick.category}`) : el('span'))); toggle(true);
+  item.append(el('div', { className: 'row' }, el('span', { className: 'face' }, picture('vit', o.campus)), name, ladder, el('span', { className: 'rank' }, pick ? `Category ${pick.category}` : 'No sign yet', el('small', { textContent: pick ? (ownFees(o.campus) ? `${rupees(vitFee(o.branch, pick.category))} a year` : SHORT[pick.band]) : 'at your rank' })), pick ? saveButton(vitKey(o, pick.category), { list: 'vitlist' }, `VIT ${o.campus}, ${o.branch}, category ${pick.category}`) : el('span'))); toggle(true);
   return item;
 }
 async function drawVit(go = false) {
   if (!you.vit) { $('vitout').hidden = true; foldForm('vit', false); return; }
   foldForm('vit', go || $('vitout').hidden || undefined); $('vitout').hidden = false;
-  await loadPlaces(); let data; try { data = await load('vit'); } catch { $('vitrows').replaceChildren(offline()); return; }
+  await loadPlaces(); let data; try { [data, vitNow] = await Promise.all([load('vit'), load('vit-now')]); } catch { $('vitrows').replaceChildren(offline()); return; }
   const campus = $('campus').value, words = $('vitfind').value.trim().toLowerCase(), most = +you.vitfee, bandOf = (o) => vitPick(o, most)?.band || 'unlikely';
   const list = vitOptions(data, you.vit).filter((o) => (!campus || o.campus === campus) && words.split(/\s+/).every((w) => `${o.branch} ${o.campus}`.toLowerCase().includes(w))).sort(VIT_SORTS[you.vitsort][1](most));
   const tally = Object.fromEntries(VIT_CHANCES.map((c) => [c.id, list.filter((o) => bandOf(o) === c.id).length])), k = phaseOf(you.vit), bands = $('vitbands');
   if (vit.band && !tally[vit.band]) vit.band = '';
   $('vitfor').textContent = `${num(tally.likely + tally.possible)} VIT ${tally.likely + tally.possible === 1 ? 'branch' : 'branches'} for rank ${num(you.vit)}`; $('status').textContent = $('vitfor').textContent;
-  $('vitphase').textContent = you.vit > PHASES[3] ? 'The 2025 reports stop at rank 1,00,000, so this is only a rough guide for you.' : `In 2025 your rank would have been in counselling phase ${k + 1}, for ranks ${num(k ? PHASES[k - 1] + 1 : 1)} to ${num(PHASES[k])}.`;
+  $('vitphase').textContent = you.vit > PHASES[3] ? 'Almost all our reports are for ranks up to 1,00,000, so this is only a rough guide for you.' : `In 2025 and 2026, your rank would have been in counselling phase ${k + 1}, for ranks ${num(k ? PHASES[k - 1] + 1 : 1)} to ${num(PHASES[k])}.`;
   if (!bands.childElementCount) bands.append(...['likely', 'possible', 'reach', ''].map((id) => { const b = el('button', { type: 'button', onclick: () => { vit.band = id; drawVit(); } }, el('b', { textContent: '0' }), SHORT[id] || 'All branches'); b.dataset.band = id; return b; }));
   for (const b of bands.children) { const n = b.dataset.band ? tally[b.dataset.band] : list.length; b.disabled = !n; pressed(b, b.dataset.band === vit.band); count(b.firstChild, n); }
-  $('vitnote').textContent = 'Based on 202 ranks students reported in 2025 and how full each category was after every phase. VIT doesn\'t publish cutoffs, so nobody has checked these. Category 1 costs the least and 5 the most.';
+  $('vitnote').textContent = `Based on ${num(data.flatMap((v) => v[2].flat()).length)} seats students reported in 2026 and ${num(data.flatMap((v) => v[3].flat()).length)} in 2025. VIT doesn\'t publish cutoffs, so nobody has checked these, and they can move a lot from year to year. Category 1 costs the least and 5 the most.`;
+  $('vitmore').replaceChildren(...['Vellore', 'Chennai', 'Amaravati', 'Bhopal'].filter((c) => !campus || c === campus).map((c) => el('li', {}, el('b', { textContent: `VIT ${c}` }), el('p', { textContent: `${vitNow[c].filter((b) => !data.some((v) => v[0] === c && v[1] === b)).sort().join(', ')}.` }))));
   drawTabs('vit'); vitReport(data, most); markExtra();
   const items = list.filter((o) => !vit.band || bandOf(o) === vit.band), box = $('vitrows'), change = () => box.replaceChildren(...(items.length ? items.map((o) => vitRow(o, most)) : [el('p', { className: 'nothing', textContent: 'Nothing matches that.' })]));
   if (go) { countResults('vit', you.vit); change(); arrive(box.children); $('vitfor').focus({ preventScroll: true }); $('vitfor').scrollIntoView(); } else slide(box, change);
@@ -881,7 +914,7 @@ function vitReport(data, most) {
   const good = (rank) => vitOptions(data, rank).filter((o) => ['likely', 'possible'].includes(vitPick(o, most)?.band)), mine = good(you.vit), popular = VIT_SORTS.popular[1](most);
   const rows = either('vit', you.vit).map(([rank, text]) => ({ rank, text, n: good(rank).length }));
   $('vitreport').replaceChildren(el('div', { className: 'panel bests' }, el('h3', { textContent: 'Your best options' }), el('table', {}, el('thead', {}, el('tr', {}, ...['Campus', 'Most popular branch you could get', 'Lowest fee it looks open at'].map((t) => el('th', { scope: 'col', textContent: t })))),
-    el('tbody', {}, ...['Vellore', 'Chennai', 'Amaravati', 'Bhopal'].map((campus) => { const o = mine.filter((x) => x.campus === campus).sort(popular)[0], p = o && vitPick(o, most); return el('tr', {}, el('th', { scope: 'row' }, icon('college'), el('span', { textContent: campus })), el('td', {}, o ? el('b', { textContent: o.branch }) : el('span', { className: 'none', textContent: 'Nothing likely' })), el('td', {}, ...(p ? [el('b', { textContent: `Category ${p.category}` }), el('small', { textContent: ownFees(campus) ? `${rupees(VIT_FEES[p.category - 1])} a year, ${SHORT[p.band].toLowerCase()}` : SHORT[p.band] })] : ['']))); })))),
+    el('tbody', {}, ...['Vellore', 'Chennai', 'Amaravati', 'Bhopal'].map((campus) => { const o = mine.filter((x) => x.campus === campus).sort(popular)[0], p = o && vitPick(o, most); return el('tr', {}, el('th', { scope: 'row' }, icon('college'), el('span', { textContent: campus })), el('td', {}, o ? el('b', { textContent: o.branch }) : el('span', { className: 'none', textContent: 'Nothing likely' })), el('td', {}, ...(p ? [el('b', { textContent: `Category ${p.category}` }), el('small', { textContent: ownFees(campus) ? `${rupees(vitFee(o.branch, p.category))} a year, ${SHORT[p.band].toLowerCase()}` : SHORT[p.band] })] : ['']))); })))),
     swings(rows, 'branches'));
 }
 
@@ -896,7 +929,7 @@ async function drawList() {
   const mine = LISTS.filter((l) => you[l.list].length);
   if (!mine.length) { $('lists').replaceChildren(el('div', { className: 'begin' }, el('h2', { textContent: 'Build the list you\'ll fill in at counselling' }), el('p', { textContent: 'Save the courses you like, put the one you want most first, and see which seat that order would have got you in 2026.' }), el('p', { textContent: 'Or let us suggest one. Add your rank, then press “Build my list for me”.' }), el('p', { className: 'ask2', textContent: 'Start with your exam' }), el('div', { className: 'starts' }, ...Object.keys(EXAMS).map((k) => el('a', { className: 'second', href: examHref(k) }, icon(EXAM_ICONS[k]), EXAMS[k].name))))); return; }
   try { await loadPlaces(); for (const l of mine) for (const id of l.from) { const b = lookup[id], d = await loadWhole(b.file); b.whole = d; b.all = b.has() ? b.find(d) : []; } if (you.list.length) turns ??= await load('rounds').catch(() => null); } catch { $('lists').replaceChildren(offline()); return; }
-  slide($('lists'), () => $('lists').replaceChildren(...mine.map(oneList)));
+  slide($('lists'), () => $('lists').replaceChildren(...mine.map(oneList), ...[athome()].filter(Boolean)));
 }
 const keyed = (key, props, ...kids) => { const n = el('li', props, ...kids); n.dataset.key = key; return n; };
 function oneList({ name, list: key, from, coded }) {
@@ -1432,7 +1465,9 @@ async function drawMarks() {
 }
 /** One photo card for each well-known college, with what it closed at. */
 const shotsFor = (id, list) => list.map(([name, course, closing, full]) => { const a = el('a', { className: 'college', href: id === 'vit' ? examHref('vit') : collegeLink(id, full) }); a.append(picture(id, full), el('b', { textContent: name }), el('span', { textContent: course }), el('span', { textContent: `Closed at ${num(closing)}` })); return [a, closing]; });
-async function drawExtra() {
+/** The page keeps this part's space, unseen, until it's drawn, so nothing jumps. */
+async function drawExtra() { try { await fillExtra(); } finally { $('extra').classList.add('ready'); } }
+async function fillExtra() {
   drawMarks(); $('fees').hidden = !FEES[SITE]; if (FEES[SITE]) { $('feesfor').textContent = FEES[SITE].title; $('feesbox').replaceChildren(...feeTable(SITE)); }
   const now = today(), list = coming(now, SITE); $('plan').replaceChildren(el('div', {}, ...(list.length ? [el('ol', { className: 'days one' }, ...list.map((d) => day(d, now))), el('button', { type: 'button', className: 'second', onclick: () => toCalendar(list) }, icon('calendar'), 'Remind me about these')] : [noDates(SITE)]), el('p', { className: 'fineprint' }, `Checked on ${dayMonth(CHECKED, true)}. `, reported(SITE))), guideCard(SITE, false));
   let data; try { [data] = await Promise.all([load('start'), loadPlaces()]); } catch { for (const id of ['subjects', 'topfor']) $(id).closest('section').hidden = true; return; }
@@ -1491,40 +1526,49 @@ function guideCard(k, link = true) {
 
 /* ---------- adding your own result ---------- */
 async function openAdder(fill = {}, back = false) {
-  const box = $('adder'); let marks; try { marks = await load('marks'); } catch { toast('The form didn\'t load. Check your connection.'); return; }
-  const e = { exam: 'main', year: 2026, shift: '', marks: '', percentile: '', rank: '', ...fill }; for (const k of ['marks', 'percentile', 'rank', 'shift']) e[k] ??= '';
-  let token = '', again = () => {}, busy = false;
+  const box = $('adder'), now = today(); let marks, offered = {}; try { [marks, offered] = await Promise.all([load('marks'), load('vit-now')]); } catch { toast('The form didn\'t load. Check your connection.'); return; }
+  const NUMBERS = ['marks', 'board', 'percentile', 'rank'], e = { exam: 'main', year: 0, ...fill }; for (const k of [...NUMBERS, 'shift', 'campus', 'branch', 'category']) e[k] ??= '';
+  let token = '', again = () => {}, busy = false, sure = '';
   const oops = el('p', { className: 'oops' }); oops.setAttribute('role', 'alert');
   const go = el('button', { type: 'submit', className: 'main' }), form = el('form', { className: 'body', autocomplete: 'off', noValidate: true }), foot = el('footer', {}, go), person = el('div', { className: 'human' }); go.setAttribute('form', 'addform'); form.id = 'addform';
   const shut = () => { box.classList.add('going'); const a = move(box, { transform: ['none', innerWidth > 760 ? 'translateX(100%)' : 'translateY(100%)'] }, { duration: 220, easing: 'ease-in', fill: 'forwards' }), end = () => { box.close(); box.classList.remove('going'); a?.cancel(); }; if (a) a.onfinish = end; else end(); };
   const field = (key, text, hint, props) => { const input = el('input', { className: 'big', value: e[key], inputMode: 'numeric', ...props, oninput: () => { e[key] = input.value; oops.textContent = ''; input.removeAttribute('aria-invalid'); } }); input.dataset.k = key; return el('label', {}, `${text} `, input, hint ? el('small', { textContent: hint }) : null); };
-  const options3 = (key, list) => el('fieldset', { className: 'modes' }, el('legend', { textContent: key === 'exam' ? 'Exam' : 'Year' }), ...list.map(([v, t]) => el('label', {}, el('input', { type: 'radio', name: `add${key}`, value: v, checked: String(e[key]) === String(v), onchange: () => { e[key] = key === 'year' ? +v : v; e.shift = ''; paint(); form.querySelector(`[name=add${key}]:checked`).focus(); } }), el('span', { textContent: t }))));
-  const values = () => { const n = (v) => (String(v).replace(/[,\s]/g, '') === '' ? null : Number(String(v).replace(/[,\s]/g, ''))); return { exam: e.exam, year: e.year, shift: e.exam === 'main' ? e.shift : '', marks: n(e.marks), percentile: e.exam === 'main' ? n(e.percentile) : null, rank: n(e.rank) }; };
+  const years3 = (list) => el('fieldset', { className: 'modes' }, el('legend', { textContent: 'Year' }), ...list.map((y) => el('label', {}, el('input', { type: 'radio', name: 'addyear', value: y, checked: e.year === y, onchange: () => { e.year = y; e.shift = ''; paint(); form.querySelector('[name=addyear]:checked').focus(); } }), el('span', { textContent: y }))));
+  const choose = (key, text, first, list, then) => { const s = el('select', { onchange: () => { e[key] = s.value; oops.textContent = ''; s.removeAttribute('aria-invalid'); then?.(); } }, ...(first ? [el('option', { value: '', textContent: first })] : []), ...list.map((x) => (x instanceof Node ? x : el('option', { value: x[0], textContent: x[1] })))); s.dataset.k = key; s.value = e[key]; return el('label', {}, `${text} `, s); };
+  /** Only what this exam's scorecard shows. */
+  const values = () => { const n = (v) => { const t = String(v).replace(/[,\s]/g, ''); return t === '' ? null : /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : NaN; }, x = community.EXAMS[e.exam], out = { exam: e.exam, year: e.year, rank: n(e.rank) }; if (x.most) out.marks = n(e.marks); if (x.board) out.board = n(e.board); if (['main', 'mht'].includes(e.exam)) out.percentile = n(e.percentile); if (e.exam === 'main') out.shift = e.shift; if (x.seat) Object.assign(out, { campus: e.campus, branch: e.branch, category: n(e.category) }); return out; };
   const wrong = (r) => { oops.textContent = r.message; const at = r.field && form.querySelector(`[data-k=${r.field}]`); if (at) { at.setAttribute('aria-invalid', 'true'); at.focus(); move(at, { transform: ['none', 'translateX(-7px)', 'translateX(6px)', 'translateX(-3px)', 'none'] }, { duration: 300 }); } };
   function ready() { const inn = community.who(); go.textContent = busy ? 'Adding' : inn ? 'Add my result' : 'Continue with Google'; go.disabled = busy || (inn && !token); }
   async function drawMine() {
     const list = await community.mine(), old = form.querySelector('.mine'); if (!list.length) { old?.remove(); return; }
-    const fresh = el('section', { className: 'mine' }, el('h3', { textContent: 'Already added' }), ...list.map((r) => el('div', { className: 'one' }, el('span', {}, el('b', { textContent: `${community.EXAMS[r.exam].name} ${r.year}` }), el('small', { textContent: [`${r.marks} marks`, r.percentile !== null ? `${+r.percentile} percentile` : '', r.rank ? `rank ${num(r.rank)}` : '', r.status === 'ok' ? '' : 'waiting for a check'].filter(Boolean).join(', ') })), el('button', { type: 'button', className: 'link', textContent: 'Remove', ariaLabel: `Remove ${community.EXAMS[r.exam].name} ${r.year}`, onclick: async (ev) => { ev.target.disabled = true; if (await community.remove(r.id)) { toast('Removed'); drawMine(); } else { ev.target.disabled = false; oops.textContent = 'That didn\'t work. Try again in a minute.'; } } }))));
+    const fresh = el('section', { className: 'mine' }, el('h3', { textContent: 'Already added' }), ...list.map((r) => el('div', { className: 'one' }, el('span', {}, el('b', { textContent: `${community.EXAMS[r.exam].name} ${r.year}` }), el('small', { textContent: [r.marks !== null ? `${+r.marks} marks` : '', r.branch ? `${r.branch}, ${r.campus}, category ${r.category}` : '', r.percentile !== null ? `${+r.percentile} percentile` : '', r.rank ? `rank ${num(r.rank)}` : '', r.status === 'ok' ? '' : 'waiting for a check'].filter(Boolean).join(', ') })), el('button', { type: 'button', className: 'link', textContent: 'Remove', ariaLabel: `Remove ${community.EXAMS[r.exam].name} ${r.year}`, onclick: async (ev) => { ev.target.disabled = true; if (await community.remove(r.id)) { toast('Removed'); drawMine(); } else { ev.target.disabled = false; oops.textContent = 'That didn\'t work. Try again in a minute.'; } } }))));
     if (old) old.replaceWith(fresh); else form.append(fresh);
   }
   function paint() {
-    const main = e.exam === 'main', x = community.EXAMS[e.exam], years = Object.keys(main ? marks.main : marks[e.exam]).sort().reverse(), who = community.who(); if (!years.includes(String(e.year))) e.year = +years[0];
-    const shift = el('select', { onchange: () => { e.shift = shift.value; oops.textContent = ''; } }, el('option', { value: '', textContent: 'Choose your shift' }), ...Object.entries(MONTHS).map(([m, t]) => el('optgroup', { label: t }, ...Object.keys(marks.shifts).filter((k) => k.startsWith(`${e.year}-${m}`)).map((k) => el('option', { value: k, textContent: shiftName(k) }))))); shift.dataset.k = 'shift'; shift.value = e.shift;
+    const main = e.exam === 'main', x = community.EXAMS[e.exam], years = community.yearsFor(e.exam, marks, now), who = community.who(); if (!years.includes(e.year)) e.year = years[0];
+    const shifts = main ? community.shiftsFor(e.year, marks, now) : [], groups = Object.entries(MONTHS).map(([m, t]) => [t, shifts.filter((k) => k.slice(5, 7) === m)]).filter(([, l]) => l.length).map(([t, l]) => el('optgroup', { label: t }, ...l.map((k) => el('option', { value: k, textContent: shiftName(k) }))));
+    const branches = [...(offered[e.campus] || [])].sort();
     form.replaceChildren(...(community.preview ? [el('p', { className: 'banner2', textContent: 'Preview. Sign-in isn\'t connected yet, so this only saves in your browser.' })] : []),
-      options3('exam', Object.entries(community.EXAMS).map(([k, v]) => [k, v.name])), options3('year', years.map((y) => [y, y])),
-      el('div', { className: 'fields' }, ...(main ? [el('label', {}, 'Your shift ', shift)] : []), field('marks', 'Marks', '', { maxLength: 3, placeholder: `out of ${x.most}` }), ...(main ? [field('percentile', 'Percentile', 'From the scorecard for this session.', { inputMode: 'decimal', maxLength: 11, placeholder: 'like 98.5123456' })] : []),
-        field('rank', main ? 'Rank, if you have it' : e.exam === 'neet' ? 'All India rank' : 'Common rank', main ? 'Your common rank. Leave it empty if your other session went better.' : '', { maxLength: 9 })),
-      oops, person, el('p', { className: 'fineprint' }, 'We keep your result and Google email, which nobody else can see. Other students only see figures from at least 5 people. ', el('a', { href: '#about', textContent: 'How this works', onclick: () => box.close() })),
+      el('div', { className: 'fields' }, choose('exam', 'Exam', '', Object.entries(community.EXAMS).map(([k, v]) => [k, v.name]), () => { e.shift = ''; for (const k of NUMBERS) e[k] = ''; paint(); form.querySelector('[data-k=exam]').focus(); })), years3(years),
+      ...(main && !shifts.length ? [el('p', { textContent: 'You can add this once a session is over.' })] : []),
+      el('div', { className: 'fields' }, ...(main ? [choose('shift', 'Your shift', 'Choose your shift', groups)] : []),
+        ...(x.most ? [field('marks', { keam: 'Index score', tnea: 'Cutoff mark', kcet: 'KCET marks' }[e.exam] || 'Marks', { kcet: 'Physics, chemistry and maths, 60 each.', keam: 'Your entrance score and Class 12 marks together, as the rank list shows it.', tnea: 'Maths out of 100, plus physics and chemistry out of 50 each.', main: 'Your scorecard only has a percentile. Add up your marks from your answer sheet and the final answer key.' }[e.exam] || '', { inputMode: x.parts ? 'decimal' : 'numeric', maxLength: x.parts ? 8 : 3, placeholder: `out of ${x.most}` })] : []),
+        ...(x.board ? [field('board', 'Class 12 marks', 'Physics, chemistry and maths together.', { maxLength: 3, placeholder: `out of ${x.board}` })] : []),
+        ...(main || e.exam === 'mht' ? [field('percentile', 'Percentile', main ? 'From the scorecard for this session.' : 'For physics, chemistry and maths.', { inputMode: 'decimal', maxLength: 11, placeholder: 'like 98.5123456' })] : []),
+        field('rank', { main: 'Rank, if you have it', neet: 'All India rank', advanced: 'Common rank', mht: 'State merit number', wbjee: 'General merit rank (GMR)', keam: 'Engineering rank' }[e.exam] || `${x.name} rank`, main ? 'Your common rank, out after session 2. Leave it empty if your other session went better.' : '', { maxLength: 9 }),
+        ...(x.seat ? [choose('campus', 'Campus you got', 'Choose a campus', community.CAMPUSES.map((c) => [c, c]), () => { e.branch = ''; paint(); form.querySelector('[data-k=branch]').focus(); }), choose('branch', 'Branch you got', e.campus ? 'Choose a branch' : 'Choose a campus first', [...branches.map((b) => [b, b]), ...(e.campus ? [['Another branch', 'Another branch']] : [])]), choose('category', 'Fee category', 'Choose a category', [1, 2, 3, 4, 5].map((c) => [String(c), `Category ${c}`]))] : [])),
+      oops, person, el('p', { className: 'fineprint' }, `We keep your result and Google email, which nobody else can see. Other students only see rounded figures from at least 5 people.${e.exam === 'vit' ? ' VIT publishes no cutoffs, so we may also list your rounded rank beside the branch, with no name.' : ''} `, el('a', { href: '#about', textContent: 'How this works', onclick: () => box.close() })),
       ...(who ? [el('p', { className: 'account' }, `Signed in as ${who}. `, el('button', { type: 'button', className: 'link', textContent: 'Sign out', onclick: async () => { await community.signOut(); token = ''; paint(); } }), el('button', { type: 'button', className: 'link', textContent: 'Delete everything about me', onclick: async (ev) => { if (ev.target.dataset.sure) { if (await community.forget()) { toast('Deleted'); token = ''; paint(); } else oops.textContent = 'That didn\'t work. Try again in a minute.'; } else { ev.target.dataset.sure = 1; ev.target.textContent = 'Press again to delete'; } } }))] : []));
     oops.textContent = ''; token = ''; ready(); if (who) { drawMine(); community.human(person, (t) => { token = t; ready(); }).then((f) => { again = f; }, () => { oops.textContent = 'The person check didn\'t load. An ad blocker may be stopping it.'; }); }
   }
   form.onsubmit = async (ev) => {
     ev.preventDefault(); if (busy) return; oops.textContent = '';
-    const entry = values(), first = community.check(entry, marks); if (!first.ok) { wrong(first); return; }
+    const entry = values(), first = community.check(entry, marks, now); if (!first.ok) { wrong(first); return; }
     if (!community.who()) { community.saveDraft({ ...e, back: location.hash }); if (await community.signIn()) paint(); return; }
+    const odd = JSON.stringify(entry); if (first.hold.length && sure !== odd) { sure = odd; oops.textContent = `Is this right? It's unusual: ${first.hold[0]}. Check your scorecard, then press again to add it.`; return; }
     if (!token) return; busy = true; ready();
     const r = await community.add(entry, token, marks); busy = false; again(); ready();
-    if (r.saved) { community.saveDraft(null); drawMine(); toast(first.hold.length || r.status === 'held' ? 'Added. It needs a quick check first.' : 'Added. Thank you.'); move(go, { scale: [1, .95, 1.04, 1] }, { duration: 320 }); for (const k of ['marks', 'percentile', 'rank']) e[k] = ''; paint(); } else { wrong(r); if (r.status === 401) { await community.signOut(); paint(); oops.textContent = r.message; } }
+    if (r.saved) { community.saveDraft(null); drawMine(); toast(first.hold.length || r.status === 'held' ? 'Added. It needs a quick check first.' : 'Added. Thank you.'); move(go, { scale: [1, .95, 1.04, 1] }, { duration: 320 }); for (const k of NUMBERS) e[k] = ''; paint(); } else { wrong(r); if (r.status === 401) { await community.signOut(); paint(); oops.textContent = r.message; } }
   };
   box.oncancel = (ev) => { ev.preventDefault(); shut(); }; box.onclick = (ev) => { if (ev.target === box) shut(); };
   box.replaceChildren(el('header', {}, el('h2', { id: 'addertitle', textContent: 'Add my result' }), el('button', { type: 'button', className: 'shut', textContent: 'Close', onclick: shut })), form, foot);
@@ -1731,7 +1775,7 @@ document.querySelector('.skip').onclick = (e) => { e.preventDefault(); $('page')
 for (const a of document.querySelectorAll('.exams a')) if (a.dataset.exam === SITE) { a.setAttribute('aria-current', 'page'); a.href = '#'; $('switch').scrollLeft = a.offsetLeft - 80; }
 $('contents').append(...[...document.querySelectorAll('#about section:not([hidden]) h2')].map((h) => el('li', {}, el('button', { type: 'button', className: 'link', textContent: h.textContent, onclick: () => { h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'start' }); } }))));
 for (const b of document.querySelectorAll('.share')) b.onclick = () => shareThis(HOME, at(`${SLUGS[SITE]}/`));
-$('added').hidden = !community.on; $('ifaccounts').hidden = !community.accounts;
+$('added').hidden = !community.on; $('addnow').onclick = () => openAdder(SITE ? { exam: SITE } : {}); $('ifaccounts').hidden = !community.accounts;
 if (viewing) $(SITE).prepend(el('div', { className: 'viewing', role: 'note' }, el('p', {}, el('b', { textContent: 'You\'re looking at results someone shared.' }), ' Your own ranks haven\'t changed.'), el('button', { type: 'button', className: 'second', textContent: 'Use my own', onclick: () => { history.replaceState(null, '', location.pathname); location.reload(); } })));
 if (community.accounts) $('keepfaq').textContent = 'Only if you sign in and save them to your account, where nobody else can see them. Otherwise your ranks and your list stay in this browser.';
 if (SITE === 'mht' && !you.mht) setMode('mht', 'percentile'); if (SITE === 'tnea' && !you.tnea) setMode('tnea', 'marks');
@@ -1739,10 +1783,8 @@ if (family || TITLES[location.hash.slice(1).split('/')[0]]) for (const v of part
 language.start(at);
 usage.start(() => `${SITE || 'front page'} ${document.body.dataset.page || 'home'}`);
 $('ifcounted').hidden = !usage.counted; $('notcounted').hidden = usage.counted; $('uncount').checked = usage.refused(); $('uncount').onchange = (e) => { usage.refuse(e.target.checked); e.target.checked = usage.refused(); toast(usage.refused() ? 'Your visits won\'t be counted' : 'Your visits will be counted'); };
-wanted = later2.get() || ''; onhashchange = () => show(); drawCount(); accountBox(); homeCity(); if (SITE) drawDue();
+wanted = later2.get() || ''; onhashchange = () => show(); drawCount(); accountBox(); homeCity(); if (SITE) { drawDue(); drawAsk(); }
 community.finishSignIn().then((d) => { show(false); if (d === 'failed') openSignin(true); else if (d?.ranks) toast('Signed in'); else if (d) openAdder(d, true); meet(); });
-/** Phones that can install the site get a button for it. iPhones have no way to ask, so they get told how. */
-const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone, apple = /iPhone|iPad/.test(navigator.userAgent);
-addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); const b = $('install'); b.hidden = false; b.onclick = async () => { b.hidden = true; usage.saw('install asked'); e.prompt(); await e.userChoice; }; });
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); asker = e; $('install').hidden = false; $('install').onclick = install; if (document.body.dataset.page === 'list' && !document.querySelector('.athome')) $('lists').append(...[athome()].filter(Boolean)); });
 if (apple && !installed) { $('install').hidden = false; $('install').onclick = () => toast('Tap Share, then Add to Home Screen'); }
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register(at('sw.js')).catch(() => { /* the site works without it */ });

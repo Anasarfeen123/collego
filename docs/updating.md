@@ -20,7 +20,15 @@ They're typed by hand into `public/exams.js` from the official sites. Change `CH
 
 `public/seat.js` holds them all, each with a link to its official paper. Read the new papers every year, and change the last dates in `till`. Check the names of the rounds too, because they change.
 
+### What students reported
+
+With sign-in on, students add this year's results from the day after each exam. [The sign-in guide](../supabase/README.md#results-for-a-new-year) says how to save them and how to open the next year.
+
 ## How each file is made
+
+### VIT's reports
+
+Download the form's answers as an Excel file, keep it out of the repo, and run `tools/read_vit_forms.py`. It keeps only the year, campus, branch, fee category and a rounded rank, and prints what it leaves out. Then run `tools/build_data.py` and `tools/build_start.py`.
 
 ### Kerala and West Bengal
 

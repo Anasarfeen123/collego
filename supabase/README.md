@@ -2,26 +2,22 @@
 
 Lets students keep their ranks and lists in an account, and add their own marks, percentile and rank to help others. It's off until you set it up once, and until then everything stays in the browser. On your own computer the form shows without any setup.
 
-It takes a Supabase project, a Google sign-in key and a Cloudflare Turnstile key, and all three have free plans.
-
 ## Set it up
 
-1. **Supabase:** make a project at [supabase.com](https://supabase.com), then from this folder's parent run:
+It takes three free accounts. Do steps 1 to 3 in your browser, then one command does the rest.
+
+1. **Supabase:** make a project at [supabase.com](https://supabase.com), in the Mumbai region. Under Project Settings, API Keys, copy the **publishable** key. The project ref is the part of the address before `.supabase.co`.
+2. **Google:** in [Google Cloud](https://console.cloud.google.com/auth/clients), make a *Web application* OAuth client. Its redirect address is `https://YOUR_REF.supabase.co/auth/v1/callback`. Publish the consent screen, or only test users can sign in. Then in Supabase:
+   - Under Authentication, Sign In / Providers, turn on Google and paste the client ID and secret. **Turn every other provider off**, email and anonymous included.
+   - Under Authentication, URL Configuration, set the site URL to `https://anasarfeen123.github.io/collego/` and add the redirect URL `https://anasarfeen123.github.io/collego/**`, so people come back to the page they were on.
+3. **Turnstile:** in [Cloudflare](https://dash.cloudflare.com/?to=/:account/turnstile), add a widget for `anasarfeen123.github.io`. Copy its site key and secret key.
+4. **Run the setup** from the project folder. It asks for the keys, makes the database, deploys the function and fills in `public/config.js`:
    ```bash
-   npx supabase login
-   npx supabase link --project-ref YOUR_PROJECT
-   npx supabase db push
+   bash supabase/setup.sh
    ```
-2. **Google:** in [Google Cloud](https://console.cloud.google.com/auth/clients), make a *Web application* OAuth client. Its redirect address is `https://YOUR_PROJECT.supabase.co/auth/v1/callback`. Put the client ID and secret into Supabase under Authentication, Sign In / Providers, Google. **Turn every other provider off**, email and anonymous included.
-3. **Where people come back to:** in Supabase under Authentication, URL Configuration, set the site URL to `https://anasarfeen123.github.io/collego/` and add the redirect URL `https://anasarfeen123.github.io/collego/**`, so people come back to the exam page they were on.
-4. **Turnstile:** only needed for adding results. Without it, signing in still works. In [Cloudflare](https://dash.cloudflare.com/?to=/:account/turnstile), add a widget for `anasarfeen123.github.io`.
-5. **Secrets and function:**
-   ```bash
-   npx supabase secrets set TURNSTILE_SECRET=... NETWORK_SECRET=$(openssl rand -hex 32) ALLOWED_ORIGINS=https://anasarfeen123.github.io
-   npm run sync && npx supabase functions deploy results
-   ```
-6. Put the project URL, the **anon / publishable** key and the Turnstile **site** key in `public/config.js`. Those three are meant to be public. Never put the service role key or either secret there.
-7. Before you announce it, add one result from the live site and check that `attempts` has one row. Add another from your phone's mobile data and check that `network` is different. If it isn't, the function is seeing Supabase's address and not the visitor's, so fix that first.
+5. Before you announce it, publish the site, add one result and check that `attempts` has one row. Add another from your phone's mobile data and check that `network` is different. If it isn't, the function is seeing Supabase's address and not the visitor's, so fix that first.
+
+The publishable key and the Turnstile site key are meant to be public. Never put the secret or service role key, the Google secret or the Turnstile secret in a file or a chat.
 
 ## Updating it later
 
@@ -40,6 +36,21 @@ After pulling changes to `supabase/`, run `npx supabase db push` for the databas
 | One lie changing the figures | Students see the middle half of the answers, rounded, and only with 5 or more people. The number of people is rounded down to a multiple of 5, so nobody's exact rank can be picked out. |
 
 None of this stops a patient group with lots of real Google accounts on different networks. That's why these figures stay separate from the official ones.
+
+## Results for a new year
+
+A new year opens by itself. Each exam takes results from the day after its last paper, going by `LIVE` in `public/check.js`. A test fails if those days stop matching the dates in `public/exams.js`. Once a year, after counselling, move `year`, `opens` and `days` on to the next one, then run `npm run sync` and deploy the function again.
+
+New papers can be very different, so a surprising result is held for you to look at, not refused. If many are held for the same reason, the paper really was different.
+
+`python3 tools/read_student_results.py 2027` saves what students reported into `data/students-2027.csv`, rounded and only where at least 5 people agree.
+
+VITEEE has no official cutoffs, so its reports matter most. For the yearly update, this gives rounded ranks with no names:
+
+```sql
+select public.roughly(rank) as rank, campus, branch, category from public.results
+where exam = 'vit' and year = 2027 and status = 'ok' order by 2, 3, 4, 1;
+```
 
 ## Review what's held
 

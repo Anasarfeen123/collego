@@ -24,6 +24,9 @@ export const collegeLike = (t) => (t.length <= 60 && /^[a-z .,&'()-]+$/i.test(t)
 /** Our own error, with anything typed or in the address taken out. */
 export const plainError = (t) => String(t).replace(/https?:\/\/\S+/g, (u) => u.replace(/[?#].*$/, '').replace(/^.*\//, '')).replace(/"[^"]*"|'[^']*'/g, '"…"').replace(/\d{3,}/g, 'N').slice(0, 200);
 
+/** What someone wrote to us, with anything that could point to them taken out: emails, links, handles, and any number long enough to be a rank or a phone. */
+export const plainWords = (t) => String(t).replace(/\S+@\S*/g, '…').replace(/(https?:\/\/|www\.)\S+/gi, '…').replace(/(^|\s)@\w+/g, '$1…').replace(/[+]?\d[\d\s,.-]{2,}\d/g, '#').replace(/\s+/g, ' ').trim().slice(0, 300);
+
 const random = () => (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));
 let visit = null, timer = 0; const waiting = [], apart = [];
 function visitId() { visit ??= read(sessionStorage, 'collego-visit') || random(); write(sessionStorage, 'collego-visit', visit); return visit; }

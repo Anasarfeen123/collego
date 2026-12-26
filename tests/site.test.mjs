@@ -60,3 +60,13 @@ test('the QR code pays the same UPI ID as the button', async () => {
   const { upiLink } = await import('../public/upi.js'); if (!upiLink) return;
   assert.equal(file('upi.svg').match(/<desc>(.*?)<\/desc>/)[1].replaceAll('&amp;', '&'), upiLink, 'run tools/build_upi.py');
 });
+test('every marks and ranks table runs the right way', () => {
+  const m = JSON.parse(file('data/marks.json')), falls = (name, list, mark, rank, most) => { list.forEach((p, i) => { assert.ok(Number.isInteger(p[rank]) && p[rank] >= 1 && p[rank] <= most, `${name}: ${p}`); if (i) assert.ok(p[mark] <= list[i - 1][mark] && p[rank] >= list[i - 1][rank], `${name}: ${list[i - 1]} then ${p}`); }); };
+  for (const [y, t] of Object.entries(m.neet)) falls(`NEET ${y}`, t, 1, 0, MOST.neet); for (const [y, d] of Object.entries(m.advanced)) for (const [c, t] of Object.entries(d)) falls(`Advanced ${y} ${c}`, t, 1, 0, MOST.advanced);
+  for (const k of ['kcet', 'vit', 'comedk', 'mht']) m[k].forEach((t) => falls(k, t, 0, 1, MOST[k])); falls('TNEA', m.tneaLadder, 0, 1, MOST.tnea); falls('MHT CET', m.mhtLadder, 0, 1, MOST.mht);
+  for (const [s, tables] of Object.entries(m.shifts)) for (const t of tables) t.forEach(([p, x], i) => { assert.ok(p > 0 && p <= 100 && x >= 0 && x <= 300, s); if (i) assert.ok(p < t[i - 1][0] && x <= t[i - 1][1], `${s}: ${t[i - 1]} then ${p},${x}`); });
+});
+test('the VIT reports hold nothing personal, only rounded ranks and real campuses', () => {
+  const t = readFileSync(new URL('../data/vit-reports.csv', import.meta.url), 'utf8').trim().split('\n'); assert.equal(t[0], 'year,campus,branch,category,rank,left_out'); assert.ok(!/@|http|\d{6}/.test(t.join('').replace(/\d{4,6}(?=,)/g, ''))); assert.ok(t.length > 950);
+  for (const l of t.slice(1)) { const m = l.match(/^(2025|2026),(\w+),.*,([1-5]),(\d+),([\w ]*)$/); assert.ok(m, l); assert.ok(+m[4] % (+m[4] >= 10000 ? 100 : 10) === 0, l); if (!m[5]) assert.ok(['Vellore', 'Chennai', 'Amaravati', 'Bhopal'].includes(m[2]), l); }
+});

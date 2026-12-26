@@ -16,7 +16,7 @@ export const SOURCES = [
     ['KEAM', 'Kerala\'s CEE', 'https://www.cee.kerala.gov.in/keam2026/last_rank', 'Last ranks for every phase of 2025 and 2026. 2024 wasn\'t there', 'final'],
     ['WBJEE', 'The WBJEE Board', 'https://wbjeeb.nic.in/ewbjee/', 'Closing ranks for every round of 2023 to 2026', 'final'],
     ['TNEA', 'Tamil Nadu', 'https://www.tneaonline.org/', 'All three rounds of 2026, rounds 1 and 3 of 2025. Lists from before students moved up', 'early'],
-    ['VITEEE', 'Students', '', '202 ranks reported in 2025. Nobody has checked them', 'others'],
+    ['VITEEE', 'Students', '', '506 seats from 2026 and 440 from 2025. Nobody has checked them', 'others'],
   ]],
   ['Marks and ranks', [
     ['JEE Advanced marks to rank', 'The IITs', 'https://jeeadv.ac.in/reports/2026.pdf', 'Every 100th rank in 2025 and 2026', 'final'],

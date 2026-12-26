@@ -1,5 +1,6 @@
 /** Adding your own result: Google sign-in, the form, and what other students said. */
-import { EXAMS, check } from './check.js';
+import { CAMPUSES, EXAMS, LIVE, check, live, shiftsFor, yearsFor } from './check.js';
+import { today } from './exams.js';
 import { SUPABASE_KEY, SUPABASE_URL, TURNSTILE_KEY } from './config.js';
 
 const linked = !!(SUPABASE_URL && SUPABASE_KEY), ready = linked && !!TURNSTILE_KEY;
@@ -54,7 +55,7 @@ async function send(body) {
   return { ...await r.json().catch(() => ({ message: 'That didn\'t work. Try again in a minute.' })), status: r.status, saved: r.ok };
 }
 export async function add(entry, human, data) {
-  const checked = check(entry, data); if (!checked.ok) return checked;
+  const checked = check(entry, data, today()); if (!checked.ok) return checked;
   if (!preview) return send({ entry, human });
   const e = checked.entry, all = (fake.get() || []).filter((x) => x.exam !== e.exam || x.year !== e.year || x.session !== e.session);
   fake.set([...all, { ...e, id: Date.now(), status: checked.hold.length ? 'held' : 'ok' }]); return { saved: true };
@@ -63,7 +64,7 @@ export async function mine() {
   if (!who()) return [];
   if (preview) return fake.get() || [];
   const t = await access(); if (!t) return [];
-  const r = await ask('/rest/v1/results?select=id,exam,year,shift,marks,percentile,rank,status&order=changed_at.desc', { headers: { authorization: `Bearer ${t}` } }).catch(() => null);
+  const r = await ask('/rest/v1/results?select=id,exam,year,shift,marks,board,percentile,rank,campus,branch,category,status&order=changed_at.desc', { headers: { authorization: `Bearer ${t}` } }).catch(() => null);
   return r?.ok ? r.json() : [];
 }
 export async function remove(id) {
@@ -95,6 +96,11 @@ export function bands(exam, year, shift = '') {
   if (!linked) return Promise.resolve([]);
   return asked[`${exam} ${year} ${shift}`] ??= ask('/rest/v1/rpc/student_bands', { method: 'POST', body: JSON.stringify({ p_exam: exam, p_year: +year, p_shift: shift }) }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { delete asked[`${exam} ${year} ${shift}`]; return []; }); // a failure isn't remembered, so it's asked again next time
 }
+/** The ranks students say got each VIT branch, once five agree. */
+export function vitSeats(year) {
+  if (!linked) return Promise.resolve([]);
+  return asked[`vit ${year}`] ??= ask('/rest/v1/rpc/vit_seats', { method: 'POST', body: JSON.stringify({ p_year: +year }) }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { delete asked[`vit ${year}`]; return []; });
+}
 export const bandAt = (list, kind, value) => list.find((b) => b.kind === kind && value >= +b.starts && value < +b.starts + +b.width + 1e-9);
 
 /** Cloudflare's check that you're a person. Only loaded once somebody opens the form. */
@@ -106,4 +112,4 @@ export async function human(box, done) {
   const id = window.turnstile.render(box, { sitekey: TURNSTILE_KEY, action: 'add-result', callback: done, 'expired-callback': () => done(''), 'error-callback': () => done('') });
   return () => { done(''); window.turnstile.reset(id); };
 }
-export { EXAMS, check };
+export { CAMPUSES, EXAMS, LIVE, check, live, shiftsFor, yearsFor };

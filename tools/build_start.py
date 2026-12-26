@@ -43,7 +43,7 @@ PICKS = {
               ('Kalyani Government Engineering College, Kalyani, Nadia', CSE, 'Kalyani Government'), ('Jalpaiguri Government Engineering College, Jalpaiguri', CSE, 'Jalpaiguri Government'), ('Heritage Institute of Technology, Kolkata', CSE, 'Heritage, Kolkata'), ('Netaji Subhas Engineering College, Garia, Kolkata', CSE, 'Netaji Subhash'),
               ('Haldia Institute of Technology, Haldia', CSE, 'Haldia Institute'), ('Techno Main Salt Lake, Kolkata', CSE, 'Techno Main'), ('MCKV Institute of Engineering, Liluah, Howrah', CSE, 'MCKV, Howrah')],
 }
-VIT = [('Vellore', 'CSE (AI and Machine Learning)', 'AI and ML'), ('Vellore', 'CSE (Data Science)', 'Data Science'), ('Vellore', 'Computer Science (core)', 'Computer Science'),
+VIT = [('Vellore', 'CSE (Cyber Security)', 'Cyber Security'), ('Vellore', 'CSE (Data Science)', 'Data Science'), ('Vellore', 'Computer Science (core)', 'Computer Science'),
        ('Vellore', 'Electronics and Communication', 'Electronics'), ('Vellore', 'Information Technology', 'IT'), ('Chennai', 'Computer Science (core)', 'Computer Science'),
        ('Chennai', 'Electronics and Communication', 'Electronics'), ('Chennai', 'Mechanical', 'Mechanical'), ('Bhopal', 'Computer Science (core)', 'Computer Science'),
        ('Amaravati', 'Computer Science (core)', 'Computer Science')]
@@ -85,7 +85,7 @@ start = {}
 for exam, picks in PICKS.items():
     data = 'josaa' if exam in ('main', 'advanced') else exam
     start[exam] = [[label or name, SHORT[course], ranks[data, name, course], name] for name, course, label in picks]
-reports = {(campus, branch): max(r for ranks_ in categories for r in ranks_) for campus, branch, categories, _ in vit if any(categories)}
+reports = {(campus, branch): max(r for ranks_ in categories for r in ranks_) for campus, branch, categories, *_ in vit if any(categories)}
 start['vit'] = [[f'VIT {campus}', label, reports[campus, branch], campus] for campus, branch, label in VIT]
 for exam, items in start.items():
     items.sort(key=lambda item: item[2])
