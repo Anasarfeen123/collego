@@ -58,7 +58,7 @@ async function answer(req, env, marks, fetch) {
   const passed = bot.ok ? await bot.json() : {};
   if (!passed.success || (passed.action && passed.action !== 'add-result') || (passed.hostname && !env.origins.some((o) => new URL(o).hostname === passed.hostname))) return say(403, { message: 'We couldn\'t tell that you\'re a person. Try the check again.' }, cors);
 
-  const checked = check(body.entry, marks);
+  const checked = check(body.entry, marks, new Date(Date.now() + 198e5).toISOString().slice(0, 10)); // the day in India
   if (!checked.ok) return say(422, { field: checked.field, message: checked.message }, cors);
   const saved = await fetch(`${env.url}/rest/v1/rpc/add_result`, { method: 'POST', headers: admin, body: JSON.stringify({ p_user: user.id, p_network: await network(address, env.secret), p_entry: checked.entry, p_hold: checked.hold }) });
   if (!saved.ok) return say(502, { message: 'That didn\'t save. Try again in a minute.' }, cors);

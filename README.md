@@ -25,6 +25,7 @@ It's free, with no ads and no sign-up. Your exact rank stays in your browser.
 - **Practise counselling.** Play the five JoSAA rounds with your own list, and see what Freeze, Float and Slide do.
 - **Look up colleges.** Photos, fees, NIRF ranks and closing ranks, with up to four colleges side by side.
 - **Show your parents.** Send a page with your list, its fees, your chances and the dates. They don't need an account.
+- **Add your result.** Once sign-in is on, students can add this year's marks and ranks, so the next person sees how the new paper compares.
 - **Keep track of dates.** What's coming up for each exam, with reminders for your calendar.
 
 ![Results for a JEE Main rank, with the number of safe courses, filters, and a list of colleges with their closing ranks.](docs/results.png)

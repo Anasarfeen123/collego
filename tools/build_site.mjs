@@ -101,7 +101,7 @@ const V = `?v=${hash.digest('hex').slice(0, 10)}`;
 for (const f of code.filter((p) => p.endsWith('.js') && !p.endsWith('sw.js'))) writeFileSync(f, readFileSync(f, 'utf8').replace(/(from '\.\/[\w-]+\.js)'/g, `$1${V}'`));
 const top = new Set(['index.html', '404.html', ...Object.values(EXAM_PAGES).map((e) => `${e.slug}/index.html`), 'viteee/index.html']);
 for (const f of walk(OUT).filter((p) => p.endsWith('.html'))) {
-  let page = readFileSync(f, 'utf8').replace(/((?:href|src)="(?:\.\.\/)*(?:\/collego\/)?(?:style\.css|theme\.js|app\.js|data\/start\.json))"/g, `$1${V}"`);
+  let page = readFileSync(f, 'utf8').replace(/((?:href|src)="(?:\.\.\/)*(?:\/collego\/)?(?:style\.css|(?!sw)[a-z]+\.js|data\/start\.json))"/g, `$1${V}"`);
   if (top.has(f.slice(OUT.length + 1).replace(/\\/g, '/'))) page = page.replace('<!-- all colleges -->', ` <a href="${f.endsWith(join(OUT, 'index.html')) ? '' : '../'}college/">All colleges</a>`);
   writeFileSync(f, page);
 }

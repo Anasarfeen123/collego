@@ -203,44 +203,58 @@ export const wouldGet = (list) => list.findIndex((o) => o && o.pools.some((p) =>
 /* ---------- VITEEE ---------- */
 // VIT doesn't publish cutoffs, so this is a guide and not a tested chance. It comes from the VIT Counselling Predictor.
 export const PHASES = [20000, 45000, 70000, 100000];
-export const VIT_FEES = [195000, 304000, 402000, 445000, 490000]; // Group B, a year, from vit.ac.in/admission/ug/fee-structure
+export const VIT_FEES = [195000, 304000, 402000, 445000, 490000]; // most branches (Group B), a year, from vit.ac.in/admission/ug/fee-structure
+const CHEAPER = [173000, 232000, 340000, 365000, 395000], WITH_LT = [207000, 266000, 374000, 399000, 429000]; // Groups A and C
+export const vitFee = (branch, category) => (/^(Biotechnology|Chemical|Civil|Bioengineering)$/.test(branch) ? CHEAPER : branch.startsWith('Civil (') ? WITH_LT : VIT_FEES)[category - 1];
 export const VIT_CHANCES = [{ id: 'likely', from: 75, name: 'Likely' }, { id: 'possible', from: 40, name: 'Possible' }, { id: 'reach', from: 15, name: 'Reach' }, { id: 'unlikely', from: 0, name: 'Unlikely' }];
 const vitBand = (p) => VIT_CHANCES.find((c) => p >= c.from).id;
-/** The rank nine in ten reports are within, so one odd report doesn't move it much. */
-export function ninetieth(ranks) { const at = (ranks.length - 1) * .9, i = Math.floor(at); return Math.round(ranks[i] + (at - i) * ((ranks[i + 1] ?? ranks[i]) - ranks[i])); }
-/** How far inside or outside the last rank you are, out of 100. Fewer reports, or ones that are far apart, bring it down. */
-export function vitScore(rank, ranks) {
-  const last = ninetieth(ranks), room = last - rank, part = room / last, n = ranks.length;
-  const base = room < 0 ? (room >= -500 ? 35 : room >= -2000 ? 25 : room >= -5000 ? 15 : 8) : room >= 25000 || part >= .65 ? 94 : room >= 10000 || part >= .45 ? 88 : room >= 5000 || part >= .25 ? 80 : room >= 2000 || part >= .12 ? 70 : room >= 500 || part >= .04 ? 58 : 46;
-  const few = n >= 12 ? 0 : n >= 6 ? 2 : n >= 3 ? 3 : n === 2 ? 5 : 6, mean = ranks.reduce((a, b) => a + b, 0) / n, apart = n > 1 ? Math.sqrt(ranks.reduce((a, r) => a + (r - mean) ** 2, 0) / (n - 1)) / last : 0;
-  return Math.max(1, Math.min(98, base - (apart >= .35 ? 6 : apart >= .2 ? 4 : apart >= .1 ? 2 : 0) - (room >= 5000 || part >= .25 ? Math.min(few, 3) : few)));
-}
 /** Which counselling phase a rank is called in, counting from 0. */
 export const phaseOf = (rank) => { const i = PHASES.findIndex((p) => rank <= p); return i < 0 ? 3 : i; };
-/** One entry per campus and branch, with all five fee categories. `band` is missing where nothing is known. */
-export function vitOptions(vit, rank) {
-  const k = phaseOf(rank), from = k ? PHASES[k - 1] : 0, along = Math.min(1, (rank - from) / (PHASES[k] - from));
-  return vit.map(([campus, branch, reports, phases]) => {
-    let best = 0;
-    const categories = reports.map((ranks, c) => {
-      const after = phases?.[k][c] || 0, before = rank > PHASES[3] ? after : k ? phases?.[k - 1][c] || 0 : phases ? 4 : 0, further = ranks.some((r) => r >= rank);
-      let p = ranks.length ? vitScore(rank, ranks) : null;
-      if (after >= 3) p = Math.max(p, after === 4 ? 85 : 75); else if (after === 2) p = Math.max(p, 50);
-      else if (before === 1) p = further ? Math.min(p, 35) : 5; // full before your phase began
-      else if (after === 1 && p === null) p = before === 4 ? 60 - 45 * along : before === 3 ? 40 - 30 * along : before === 2 ? 25 - 20 * along : null;
+/**
+ * The ranks between which each fee category closed, [open at, gone by]. 0 at the end means nothing says it ever filled.
+ * - Someone got in at a rank, so that category was still open there, and so was every dearer one.
+ * - Someone paid for a dearer category, so the cheaper ones had most likely gone. Nearly every report fits this, and the few that don't are left out.
+ * - A category that was full after a phase closed inside that phase, or before it.
+ * - `floor` is where plain computer science was still open. It's the first branch to go at every campus, so anything else lasted at least as long.
+ */
+export function vitCloses(reports, phases, floor = []) {
+  let open = 0;
+  return reports.map((_, c) => {
+    const got = Math.max(0, ...reports.slice(0, c + 1).flat()), paid = Math.min(...reports.slice(c + 1).flat()), full = phases ? phases.findIndex((p) => p[c] === 1) : -1, left = phases ? phases.findLastIndex((p) => p[c] > 1) : -1;
+    const gone = Math.min(paid, full < 0 ? Infinity : PHASES[full]); open = Math.max(open, got, left < 0 ? 0 : PHASES[left], Math.min(floor[c] || 0, gone));
+    return [Math.min(open, gone), gone === Infinity ? 0 : gone];
+  });
+}
+/** Your chance out of 100, going by where a category closed. Years differ, so being just inside is only fairly good, and being just outside isn't hopeless. */
+export function vitScore(rank, [open, gone], left = 0) {
+  if (open && rank <= open) { const spare = 1 - rank / open; return Math.round(spare < .12 ? 58 + spare * 125 : spare < .4 ? 73 + (spare - .12) * 61 : 90 + (spare - .4) * 10); }
+  if (gone && rank > gone) return Math.max(3, Math.round(32 - 45 * (rank / gone - 1)));
+  if (!gone) return left >= 3 ? (left === 4 ? 80 : 70) : left === 2 ? 50 : Math.max(8, Math.round(55 - 60 * Math.log2(rank / open)));
+  const from = Math.max(open, gone / 50); return rank <= from ? 58 : Math.round(56 - 24 * Math.log(rank / from) / Math.log(gone / from));
+}
+const plain = (vit, campus) => { const core = vit.find((v) => v[0] === campus && v[1].includes('(core)')); return core ? [vitCloses(core[2]), vitCloses(core[3], core[4])].map((y) => y.map(([open]) => open)) : [[], []]; };
+/** How much a category's 2026 range counts against its 2025 one, when it has both. */
+const NEWER = .8;
+/** One entry per campus and branch, with all five fee categories. `closed` and `before` are where it closed in 2026 and 2025. `band` is missing where nothing is known. */
+export function vitOptions(vit, rank, newer = NEWER) {
+  const k = phaseOf(rank), floors = {};
+  return vit.map(([campus, branch, now, last, phases]) => {
+    let best = 0; const [floor, floor25] = floors[campus] ??= plain(vit, campus), told = now.some((r) => r.length), told25 = last.some((r) => r.length) || !!phases;
+    const a = told ? vitCloses(now, null, floor) : [], b = told25 ? vitCloses(last, phases, floor25) : [];
+    const categories = now.map((ranks, c) => {
+      const closed = a[c] || [0, 0], before = b[c] || [0, 0], some = ([open, gone]) => open || gone;
+      const p26 = some(closed) ? vitScore(rank, closed) : null, p25 = some(before) ? vitScore(rank, before, phases?.[3][c] || 0) : null;
+      let p = p26 === null ? p25 : p25 === null ? p26 : Math.round(p26 * newer + p25 * (1 - newer));
       if (p !== null) best = p = Math.max(p, best); // if a cheaper category would take you, a dearer one would too
-      const last = ranks.length ? ninetieth(ranks) : 0;
-      return { category: c + 1, ranks, last, after, p, band: p === null ? '' : vitBand(p) };
+      return { category: c + 1, reports: ranks.length + last[c].length, closed, before, after: phases?.[k][c] || 0, p, band: p === null ? '' : vitBand(p) };
     });
-    // A dearer category should close later. When reports say otherwise, one of them is probably wrong.
-    const known = categories.filter((c) => c.last), odd = known.some((c, i) => known.slice(0, i).some((b) => b.last > c.last));
-    return { campus, branch, categories, odd, reports: reports.flat().length };
+    return { campus, branch, categories, reports: [now, last].flat(2).length };
   });
 }
 /** The cheapest category worth hoping for, up to the most you'd pay. */
 export const vitPick = (o, most = 5) => { const c = o.categories.slice(0, most); return c.find((x) => x.p >= 40) || c.findLast((x) => x.p >= 15) || null; };
-const CAMPUSES = ['Vellore', 'Chennai', 'Amaravati', 'Bhopal'], WANTED = ['Computer Science (core)', 'CSE (AI and Machine Learning)', 'CSE (Data Science)', 'CSE (Cyber Security)', 'CSE and Business Systems', 'CSE (AI and Robotics)', 'CSE (AI and Data Engineering)', 'CSE (Bioinformatics)', 'CSE (Cloud Computing)', 'CSE (Cyber Physical Systems)', 'CSE (specialisation not given)', 'Information Technology', 'Electronics and Communication', 'Electronics and Computer', 'Electronics and Computer Science', 'Electrical and Electronics', 'Electronics (VLSI)', 'Electronics and Instrumentation', 'Mechatronics', 'Mechanical'];
-const popular = (a, b) => CAMPUSES.indexOf(a.campus) - CAMPUSES.indexOf(b.campus) || WANTED.indexOf(a.branch) - WANTED.indexOf(b.branch);
+const CAMPUSES = ['Vellore', 'Chennai', 'Amaravati', 'Bhopal'], WANTED = ['Computer Science (core)', 'CSE (AI and Machine Learning)', 'CSE (Data Science)', 'CSE (Cyber Security)', 'CSE and Business Systems', 'CSE (AI and Robotics)', 'CSE (AI and Data Engineering)', 'CSE (Bioinformatics)', 'CSE (Cloud Computing)', 'CSE (Cyber Physical Systems)', 'CSE (specialisation not given)', 'Information Technology', 'Electronics and Communication', 'Electronics and Computer', 'Electronics and Computer Science', 'Electrical and Electronics', 'Electronics (VLSI)', 'Electronics and Instrumentation', 'Mechatronics', 'Mechanical'], place = (b) => { const i = WANTED.indexOf(b); return i < 0 ? WANTED.length : i; };
+const popular = (a, b) => CAMPUSES.indexOf(a.campus) - CAMPUSES.indexOf(b.campus) || place(a.branch) - place(b.branch) || a.branch.localeCompare(b.branch);
 export const VIT_SORTS = {
   popular: ['Popular first', () => popular],
   cheap: ['Lowest fee first', (most) => (a, b) => (vitPick(a, most)?.p >= 40 ? vitPick(a, most).category : 9) - (vitPick(b, most)?.p >= 40 ? vitPick(b, most).category : 9) || popular(a, b)],

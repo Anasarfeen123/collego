@@ -9,8 +9,9 @@ THIS, LAST, BEFORE, FIRST = '2026-last', '2025-last', '2024-last', '2026-1'
 
 def rank(text):
     # Ranks ending in P come from the preparatory course list, so they can't be compared with ordinary ranks.
-    m = re.fullmatch(r'(\d+)(\.0*)?', text.strip())
-    return int(m.group(1)) if m else None
+    # CSAB's site writes ranks over 10 lakh like 1.22154e+006, which is right to the nearest 10.
+    m = re.fullmatch(r'(\d+)(\.0*)?|\d\.\d+e\+\d+', text.strip())
+    return round(float(m.group())) if m else None
 
 def load(name):
     with gzip.open(ROOT / f'data/josaa-{name}.csv.gz', 'rt') as f:
@@ -136,9 +137,9 @@ BRANCH = {'CSE AIML': 'CSE (AI and Machine Learning)', 'CSE DS': 'CSE (Data Scie
           'CSE Core': 'Computer Science (core)', 'IT': 'Information Technology', 'ECE': 'Electronics and Communication', 'ECM': 'Electronics and Computer', 'ECSE': 'Electronics and Computer Science',
           'EE ( VLSI )': 'Electronics (VLSI)', 'CSBS': 'CSE and Business Systems', 'CSE AI/DE': 'CSE (AI and Data Engineering)', 'EEE': 'Electrical and Electronics', 'EIE': 'Electronics and Instrumentation',
           'CSE CPS': 'CSE (Cyber Physical Systems)', 'CSE Cloud Computing': 'CSE (Cloud Computing)', 'Mechanical': 'Mechanical', 'Mechatronics': 'Mechatronics', 'CSE Spec ( Unspecified )': 'CSE (specialisation not given)'}
-vit = collections.defaultdict(lambda: [[] for _ in range(5)])
-for r in csv.DictReader(open(ROOT / 'data/vit-2025-reports.csv')):
-    vit[CAMPUS.get(r['campus'], r['campus']), BRANCH[r['branch']]][int(r['category']) - 1].append(int(r['rank']))
+vit = collections.defaultdict(lambda: {y: [[] for _ in range(5)] for y in (2026, 2025)})
+for r in csv.DictReader(open(ROOT / 'data/vit-reports.csv')):  # made by tools/read_vit_forms.py, which says why some are left out
+    if not r['left_out']: vit[r['campus'], r['branch']][int(r['year'])][int(r['category']) - 1].append(int(r['rank']))
 # How full each fee category was after each counselling phase, from the same spreadsheet: 0 not known, 1 full, 2 nearly full, 3 some left, 4 open.
 FULL = ['', 'full', 'nearly full', 'some left', 'open']
 PHASE = {'CSE (DS)': 'CSE DS', 'CSE (AI & ML)': 'CSE AIML', 'CSE (AI & DE)': 'CSE AI/DE', 'CSE (Cyber Security)': 'CSE CS', 'CSE & Business Systems': 'CSBS', 'CSE & Bio Informatics': 'CSE BioInfo', 'EE (VLSI)': 'EE ( VLSI )',
@@ -147,5 +148,12 @@ phases = collections.defaultdict(lambda: [[0] * 5 for _ in range(4)])
 for r in csv.DictReader(open(ROOT / 'data/vit-2025-phases.csv')):
     phases[CAMPUS.get(r['campus'], r['campus']), BRANCH[PHASE.get(r['branch'], r['branch'])]][int(r['phase']) - 1] = [FULL.index(r[f'cat{n}']) for n in range(1, 6)]
 for k in phases: vit[k]
-(ROOT / 'public/data/vit.json').write_text(json.dumps([[*k, [sorted(x) for x in cats], phases.get(k)] for k, cats in sorted(vit.items())], separators=(',', ':')))
+# Bhopal's phase table has one line for every specialisation together, so each of them goes by that.
+for k in list(vit):
+    if k[0] == 'Bhopal' and k[1].startswith('CSE (') and k not in phases: phases[k] = phases['Bhopal', BRANCH['CSE Spec ( Unspecified )']]
+(ROOT / 'public/data/vit.json').write_text(json.dumps([[*k, *([sorted(x) for x in years[y]] for y in (2026, 2025)), phases.get(k)] for k, years in sorted(vit.items())], separators=(',', ':')))
+# What VIT offers for 2027, from vit.ac.in/programmes-offered-ug-admissions, read on 26 December 2026.
+offered = collections.defaultdict(list)
+for r in csv.DictReader(open(ROOT / 'data/vit-2027-programmes.csv')): offered[r['campus']].append(r['name'])
+(ROOT / 'public/data/vit-now.json').write_text(json.dumps(offered, separators=(',', ':')))
 print(len(rows), 'seat pools,', len(institutes), 'institutes,', len(courses), 'courses,', len(vit), 'VIT branches')

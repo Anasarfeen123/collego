@@ -48,7 +48,7 @@ PAGES = {
         ('Can students from other states apply?', 'Yes, for the all India seats. Home state, reserved and fee waiver seats need West Bengal domicile: ten years living there, or a parent with a permanent address there.'),
         ('Where are the fees?', 'We couldn\'t find an official list for West Bengal, so we left them out. Ask each college before you choose, because private ones cost far more than government ones.')]),
     'vit': ('viteee', 'VITEEE college predictor: branches at every VIT campus', 'Enter your VITEEE rank or marks and see which branches, campuses and fee categories you could get at VIT, from ranks students reported.', [
-        ('Where do these ranks come from?', 'VIT doesn\'t publish cutoffs. We use 202 ranks that students reported in 2025, and a table of how full each category was after every counselling phase. Nobody has checked them, so use this as a rough guide.'),
+        ('Where do these ranks come from?', 'VIT doesn\'t publish cutoffs. We use 946 seats that students told us about, 506 from 2026 and 440 from 2025. Nobody has checked them, so use this as a rough guide.'),
         ('What are the fee categories?', 'VIT sells the same branch at five fees. Category 1 costs the least and fills first, and category 5 costs the most.'),
         ('Can I change my branch later?', 'No. Once VIT gives you a branch, campus and category, you can\'t move up, so put your choices in the right order.')]),
 }
@@ -69,6 +69,7 @@ if __name__ == '__main__':
         page = re.sub(r'((?:href|src)=")(?!https?:|#|mailto:|data:)(?:\./)?([^"]*)"', r'\1../\2"', page)
         page = re.sub(r'srcset="([^"]*)"', lambda m: 'srcset="' + re.sub(r'(^|, )', r'\1../', m[1]) + '"', page)
         page = page.replace('<section class="home" id="home">', '<section class="home" id="home" hidden>').replace(f'<section class="exam own" id="{id_}" hidden>', f'<section class="exam own" id="{id_}">').replace('<div class="extra" id="extra" hidden>', '<div class="extra" id="extra">')
+        page = page.replace('  <link rel="preload" href="../data/start.json" as="fetch" crossorigin>\n', '')  # only the front page needs it early
         page = page.replace('<!-- faq -->', questions(asked)); assert f'<section class="exam own" id="{id_}">' in page
         about_it = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub('<[^>]+>', '', a)}} for q, a in asked]}
         page = page.replace('</head>', f'  <script type="application/ld+json">{json.dumps(about_it, ensure_ascii=False)}</script>\n</head>')

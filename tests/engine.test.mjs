@@ -4,7 +4,7 @@ import test from 'node:test';
 import * as usage from '../public/usage.js';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { addPast, checkList, unpack, NO_FILTERS, SORTS, advancedRank, band, catalog, chance, eligible, kcetOptions, mainRank, marksFor, narrow, neetOptions, neetRank, options, order, roughly, seatsAt, shift, shiftPercentile, VIT_FEES, vitOptions, vitPick, wouldGet } from '../public/engine.js';
+import { addPast, checkList, unpack, NO_FILTERS, SORTS, advancedRank, band, catalog, chance, eligible, kcetOptions, mainRank, marksFor, narrow, neetOptions, neetRank, options, order, roughly, seatsAt, shift, shiftPercentile, VIT_FEES, vitCloses, vitOptions, vitPick, wouldGet } from '../public/engine.js';
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../public/data/${f}.json`, import.meta.url)));
 const whole = (f) => addPast(unpack(read(`${f}-now`)), read(`${f}-past`));
@@ -55,7 +55,7 @@ test('PwD candidates in a reserved category also see OPEN (PwD) seats, by their 
   assert.ok(options(data, you({ ...r, main: { ...r.main, openpwd: 0 } })).every((o) => o.pools.every((p) => p.seat !== 'OPEN (PwD)')));
 });
 test('CSAB: each entry is a real JoSAA seat, and matches CSAB\'s own list', () => {
-  const csab = JSON.parse(readFileSync(new URL('../public/data/csab.json', import.meta.url), 'utf8')); assert.ok(csab.length > 4000);
+  const csab = JSON.parse(readFileSync(new URL('../public/data/csab.json', import.meta.url), 'utf8')); assert.ok(csab.length > 4000); for (const y of [1, 2]) assert.ok(csab.some((r) => r[y] > 1e6), 'ranks over 10 lakh, which CSAB writes like 1.2e+006, were dropped');
   for (const [i, ...r] of csab) { assert.ok(data.rows[i]); assert.ok(r.some(Boolean) && r.every((n) => Number.isInteger(n) && n >= 0)); }
   const find = (n, c, q, s, w) => csab.find(([i]) => { const x = data.rows[i]; return data.institutes[x[0]][0] === n && data.courses[x[1]][0] === c && data.quotas[x[2]] === q && data.seats[x[3]] === s && x[4] === w; });
   assert.equal(find('NIT Jalandhar', 'Artificial Intelligence', 'HS', 'OPEN', 0)[1], 22322); assert.equal(find('NIT Jalandhar', 'Artificial Intelligence', 'OS', 'OPEN', 1)[1], 29021);
@@ -79,7 +79,7 @@ test('a choice list gives the first seat that was still open, not the best chanc
   assert.equal(wouldGet([list[0]]), -1);
 });
 test('VIT: fee categories get likelier as they cost more, and later ranks never do better', () => {
-  assert.equal(vit.flatMap((v) => v[2].flat()).length, 202);
+  assert.ok(vit.flatMap((v) => v[2].flat()).length >= 500); assert.ok(vit.flatMap((v) => v[3].flat()).length >= 440);
   for (const rank of [500, 8000, 20000, 20001, 33000, 60000, 90000, 200000]) for (const o of vitOptions(vit, rank)) {
     const known = o.categories.filter((c) => c.p !== null); assert.equal(o.categories.length, 5);
     known.forEach((c, i) => assert.ok(c.p >= 1 && c.p <= 98 && (!i || c.p >= known[i - 1].p), `${o.campus} ${o.branch} ${rank}`));
@@ -88,13 +88,19 @@ test('VIT: fee categories get likelier as they cost more, and later ranks never 
   assert.equal(core(300)[4].band, 'likely'); assert.ok(core(60000).every((c) => c.band === 'unlikely'));
   assert.ok(core(15000)[0].p < 15 && core(15000)[4].p >= 40);
 });
-test('VIT: for most past reports, the category they got was one we\'d call possible', () => {
+test('VIT: 2025 alone predicts what students got in 2026 fairly well, and Unlikely means it', () => {
+  const only = vit.map(([c, b, , last, phases]) => [c, b, [[], [], [], [], []], last, phases]), n = { likely: 0, possible: 0, reach: 0, unlikely: 0, '': 0 }; let all = 0;
+  vit.forEach(([, , now], i) => now.forEach((ranks, c) => ranks.forEach((rank) => { n[vitOptions(only, rank)[i].categories[c].band]++; all++; })));
+  assert.ok((n.likely + n.possible) / all > .68, JSON.stringify(n)); assert.ok(n.unlikely / all < .04, JSON.stringify(n));
+});
+test('VIT: hiding any 2026 seat, the rest still say it could be had', () => {
   let right = 0, cheaper = 0, all = 0, below = 0;
-  vit.forEach(([, , cats], i) => cats.forEach((ranks, c) => ranks.forEach((rank, n) => {
-    const less = structuredClone(vit); less[i][2][c].splice(n, 1); const got = vitOptions(less, rank)[i].categories;
-    all++; if (got[c].p >= 40) right++; if (c) { below++; if (got[c - 1].p >= 40) cheaper++; }
-  })));
-  assert.ok(right / all > .75, `${right} of ${all}`); assert.ok(cheaper / below < .15, `${cheaper} of ${below}`);
+  vit.forEach(([, , now], i) => now.forEach((ranks, c) => ranks.forEach((rank, n) => { const less = structuredClone(vit); less[i][2][c].splice(n, 1); const got = vitOptions(less, rank)[i].categories; all++; if (got[c].p >= 40) right++; if (c) { below++; if (got[c - 1].p >= 40) cheaper++; } })));
+  assert.ok(right / all > .9, `${right} of ${all}`); assert.ok(cheaper / below < .1, `${cheaper} of ${below}`);
+});
+test('VIT: the seats we use fit each other, and VIT runs every branch', () => {
+  for (const [campus, branch, ...years] of vit) for (const cats of years.slice(0, 2)) { vitCloses(cats).forEach(([open, gone]) => assert.ok(!gone || open <= gone)); cats.forEach((ranks, c) => { const paid = Math.min(...cats.slice(c + 1).flat()); assert.ok(!ranks.length || Math.max(...ranks) <= paid * 1.11, `${campus} ${branch} ${c + 1}`); }); }
+  const now = read('vit-now'); assert.deepEqual(vit.filter(([c, b]) => !now[c].includes(b) && !b.includes('not given')).map(([c, b]) => `${c} ${b}`), ['Chennai CSE (Cyber Physical Systems)', 'Vellore Electronics and Computer Science']);
 });
 test('VIT: the pick stays inside what you\'d pay', () => {
   for (const o of vitOptions(vit, 15000)) for (let most = 1; most <= 5; most++) { const p = vitPick(o, most); assert.ok(!p || p.category <= most); }
