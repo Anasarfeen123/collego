@@ -39,8 +39,8 @@ test('every icon and file the page asks for exists', () => {
 test('every exam has a page of its own, made from the front page, with working links', () => {
   const slugs = Object.fromEntries([...file('app.js').match(/SLUGS = \{([^}]+)/)[1].matchAll(/(\w+): '([\w-]+)'/g)].map((m) => [m[1], m[2]])), titles = new Set(); assert.deepEqual(Object.keys(slugs).sort(), Object.keys(GUIDES).sort());
   for (const [id, slug] of Object.entries(slugs)) {
-    const page = file(`${slug}/index.html`); assert.match(page, new RegExp(`<html lang="en" data-exam="${id}">`)); assert.match(page, new RegExp(`<section class="exam own" id="${id}">`)); assert.match(page, new RegExp(`rel="canonical" href="https://anasarfeen123.github.io/collego/${slug}/"`));
-    titles.add(page.match(/<title>(.*?)</)[1]); assert.ok(file('sitemap.xml').includes(`/${slug}/<`)); assert.ok(has(page.match(/og:image" content="[^"]*collego\/([^"]+)"/)[1]), slug);
+    const page = file(`${slug}/index.html`); assert.match(page, new RegExp(`<html lang="en" data-exam="${id}">`)); assert.match(page, new RegExp(`<section class="exam own" id="${id}">`)); assert.match(page, new RegExp(`rel="canonical" href="https://collego.anasarfeen.dev/${slug}/"`));
+    titles.add(page.match(/<title>(.*?)</)[1]); assert.ok(file('sitemap.xml').includes(`/${slug}/<`)); assert.ok(has(page.match(/og:image" content="https:\/\/collego\.anasarfeen\.dev\/([^"]+)"/)[1]), slug);
     for (const m of page.matchAll(/(?:href|src)="\.\.\/([\w./-]+)[#"]/g)) assert.ok(has(m[1].endsWith('/') ? `${m[1]}index.html` : m[1]), m[1]);
     assert.ok(!/(?:href|src)="(?!https?:|#|\.\.\/|data:)/.test(page), `${slug} has a link that only works from the front page`);
   }

@@ -13,7 +13,7 @@ import { addPast, catalog, seatsAt, unpack } from '../public/engine.js';
 import { proper } from '../public/proper.js';
 import { EXAM_PAGES, collegeSlugs } from './college_slugs.mjs';
 
-const PUBLIC = fileURLToPath(new URL('../public/', import.meta.url)), OUT = resolve(process.argv[2] || '_site'), SITE = 'https://anasarfeen123.github.io/collego/';
+const PUBLIC = fileURLToPath(new URL('../public/', import.meta.url)), OUT = resolve(process.argv[2] || '_site'), SITE = 'https://collego.anasarfeen.dev/';
 if (PUBLIC.startsWith(OUT)) throw new Error('Pick a folder of its own to build into');
 if (existsSync(OUT)) { if (!existsSync(join(OUT, 'engine.js'))) throw new Error(`${OUT} isn't an earlier build, so it was left alone`); rmSync(OUT, { recursive: true }); }
 cpSync(PUBLIC, OUT, { recursive: true });
@@ -101,7 +101,7 @@ const V = `?v=${hash.digest('hex').slice(0, 10)}`;
 for (const f of code.filter((p) => p.endsWith('.js') && !p.endsWith('sw.js'))) writeFileSync(f, readFileSync(f, 'utf8').replace(/(from '\.\/[\w-]+\.js)'/g, `$1${V}'`));
 const top = new Set(['index.html', '404.html', ...Object.values(EXAM_PAGES).map((e) => `${e.slug}/index.html`), 'viteee/index.html']);
 for (const f of walk(OUT).filter((p) => p.endsWith('.html'))) {
-  let page = readFileSync(f, 'utf8').replace(/((?:href|src)="(?:\.\.\/)*(?:\/collego\/)?(?:style\.css|(?!sw)[a-z]+\.js|data\/start\.json))"/g, `$1${V}"`);
+  let page = readFileSync(f, 'utf8').replace(/((?:href|src)="(?:\.\.\/)*\/?(?:style\.css|(?!sw)[a-z]+\.js|data\/start\.json))"/g, `$1${V}"`);
   if (top.has(f.slice(OUT.length + 1).replace(/\\/g, '/'))) page = page.replace('<!-- all colleges -->', ` <a href="${f.endsWith(join(OUT, 'index.html')) ? '' : '../'}college/">All colleges</a>`);
   writeFileSync(f, page);
 }

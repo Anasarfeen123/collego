@@ -6,7 +6,7 @@ They're all public/index.html with that exam's part showing, its own title for s
 Change public/index.html or the words below, then run this. Never edit the pages it makes.
 """
 import html, json, pathlib, re
-PUBLIC = pathlib.Path(__file__).parent.parent / 'public'; SITE = 'https://anasarfeen123.github.io/collego/'
+PUBLIC = pathlib.Path(__file__).parent.parent / 'public'; SITE = 'https://collego.anasarfeen.dev/'
 SAFE = ('What do Safe, Good chance and Reach mean?', 'They say how often seats like that one stayed open to a rank like yours a year later. Safe means it nearly always did, and Reach means it seldom did. How each exam tested is on the <a href="#about">About page</a>.')
 FAIR = ('What do Safe, Fair chance and Reach mean?', 'They say how often seats like that one stayed open to a rank like yours a year later. Safe means it usually did, and Reach means it seldom did. Cutoffs here swing a lot from year to year, so a fair chance is closer to an even one. How each exam tested is on the <a href="#about">About page</a>.')
 PAGES = {

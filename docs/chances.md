@@ -44,4 +44,4 @@ We predicted each year using only the years before it. This is how many seats in
 - **TNEA and KEAM:** there are only two years, so the chances rest on one year-to-year change.
 - **VITEEE:** VIT doesn't publish cutoffs. The groups come from seats students reported in 2026 and 2025. Predicting 2026 from 2025 alone, 73% of the seats students got came out as Likely or Possible, 21% as Reach and 2% as Unlikely.
 
-The site's [About the numbers](https://anasarfeen123.github.io/collego/jee-main/#about) page has the details for every exam.
+The site's [About the numbers](https://collego.anasarfeen.dev/jee-main/#about) page has the details for every exam.

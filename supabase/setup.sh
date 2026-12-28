@@ -3,7 +3,7 @@
 # supabase/README.md says where each key comes from. Secrets go straight to Supabase and are never written to a file.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-SITE=https://anasarfeen123.github.io
+SITE=https://collego.anasarfeen.dev
 read -rp 'Supabase project ref (the part before .supabase.co): ' REF
 [[ $REF =~ ^[a-z0-9]{20}$ ]] || { echo 'That should be 20 letters and numbers.'; exit 1; }
 read -rp 'Supabase publishable or anon key: ' KEY

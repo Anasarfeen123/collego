@@ -6,7 +6,7 @@
 
 Enter a rank from any of ten Indian entrance exams and see which engineering and medical colleges are safe, close or a long shot, going by real closing ranks.
 
-[![Open Collego](https://img.shields.io/badge/Open%20Collego-3f5f00?style=for-the-badge)](https://anasarfeen123.github.io/collego/)
+[![Open Collego](https://img.shields.io/badge/Open%20Collego-3f5f00?style=for-the-badge)](https://collego.anasarfeen.dev/)
 
 [![Tests](https://github.com/Anasarfeen123/collego/actions/workflows/site.yml/badge.svg?branch=main)](https://github.com/Anasarfeen123/collego/actions/workflows/site.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-59636e)](LICENSE)
@@ -34,16 +34,16 @@ It's free, with no ads and no sign-up. Your exact rank stays in your browser.
 
 | Exam | What it covers | Not included |
 |---|---|---|
-| [JEE Main](https://anasarfeen123.github.io/collego/jee-main/) | NITs, IIITs and other institutes in JoSAA counselling, by category, home state, women-only and PwD seats | Architecture and planning |
-| [JEE Advanced](https://anasarfeen123.github.io/collego/jee-advanced/) | The IITs and IISc | Architecture and planning |
-| [NEET](https://anasarfeen123.github.io/collego/neet/) | MBBS and BDS at 607 colleges in MCC's all India counselling, and last ranks from Karnataka's and Maharashtra's own 2026 counselling | Other states' own counselling |
-| [KCET](https://anasarfeen123.github.io/collego/kcet/) | Engineering at 238 Karnataka colleges, with rural and Kannada medium quotas | Kalyana Karnataka (371(J)) seats |
-| [COMEDK](https://anasarfeen123.github.io/collego/comedk/) | Engineering at 147 Karnataka colleges, with Kalyana Karnataka seats | |
-| [MHT CET](https://anasarfeen123.github.io/collego/mht-cet/) | Engineering at 387 Maharashtra colleges, by category, home university, women-only seats and fee waiver | Seats for other states and for minorities |
-| [TNEA](https://anasarfeen123.github.io/collego/tnea/) | Engineering at 419 Tamil Nadu colleges, from a rank or a cutoff mark out of 200 | The 7.5% government school seats, and those for sports, disability and ex-servicemen's children |
-| [KEAM](https://anasarfeen123.github.io/collego/keam/) | Engineering at 141 Kerala colleges, with reserved categories, fee waiver seats and the rules for students from elsewhere | Architecture, and the sports, disability and management quotas |
-| [WBJEE](https://anasarfeen123.github.io/collego/wbjee/) | Engineering at 87 West Bengal colleges, by category, home state and fee waiver | JEE Main seats |
-| [VITEEE](https://anasarfeen123.github.io/collego/viteee/) | Every branch, campus and fee category at VIT | |
+| [JEE Main](https://collego.anasarfeen.dev/jee-main/) | NITs, IIITs and other institutes in JoSAA counselling, by category, home state, women-only and PwD seats | Architecture and planning |
+| [JEE Advanced](https://collego.anasarfeen.dev/jee-advanced/) | The IITs and IISc | Architecture and planning |
+| [NEET](https://collego.anasarfeen.dev/neet/) | MBBS and BDS at 607 colleges in MCC's all India counselling, and last ranks from Karnataka's and Maharashtra's own 2026 counselling | Other states' own counselling |
+| [KCET](https://collego.anasarfeen.dev/kcet/) | Engineering at 238 Karnataka colleges, with rural and Kannada medium quotas | Kalyana Karnataka (371(J)) seats |
+| [COMEDK](https://collego.anasarfeen.dev/comedk/) | Engineering at 147 Karnataka colleges, with Kalyana Karnataka seats | |
+| [MHT CET](https://collego.anasarfeen.dev/mht-cet/) | Engineering at 387 Maharashtra colleges, by category, home university, women-only seats and fee waiver | Seats for other states and for minorities |
+| [TNEA](https://collego.anasarfeen.dev/tnea/) | Engineering at 419 Tamil Nadu colleges, from a rank or a cutoff mark out of 200 | The 7.5% government school seats, and those for sports, disability and ex-servicemen's children |
+| [KEAM](https://collego.anasarfeen.dev/keam/) | Engineering at 141 Kerala colleges, with reserved categories, fee waiver seats and the rules for students from elsewhere | Architecture, and the sports, disability and management quotas |
+| [WBJEE](https://collego.anasarfeen.dev/wbjee/) | Engineering at 87 West Bengal colleges, by category, home state and fee waiver | JEE Main seats |
+| [VITEEE](https://collego.anasarfeen.dev/viteee/) | Every branch, campus and fee category at VIT | |
 
 ## Can I trust it?
 

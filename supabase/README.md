@@ -9,8 +9,8 @@ It takes three free accounts. Do steps 1 to 3 in your browser, then one command 
 1. **Supabase:** make a project at [supabase.com](https://supabase.com), in the Mumbai region. Under Project Settings, API Keys, copy the **publishable** key. The project ref is the part of the address before `.supabase.co`.
 2. **Google:** in [Google Cloud](https://console.cloud.google.com/auth/clients), make a *Web application* OAuth client. Its redirect address is `https://YOUR_REF.supabase.co/auth/v1/callback`. Publish the consent screen, or only test users can sign in. Then in Supabase:
    - Under Authentication, Sign In / Providers, turn on Google and paste the client ID and secret. **Turn every other provider off**, email and anonymous included.
-   - Under Authentication, URL Configuration, set the site URL to `https://anasarfeen123.github.io/collego/` and add the redirect URL `https://anasarfeen123.github.io/collego/**`, so people come back to the page they were on.
-3. **Turnstile:** in [Cloudflare](https://dash.cloudflare.com/?to=/:account/turnstile), add a widget for `anasarfeen123.github.io`. Copy its site key and secret key.
+   - Under Authentication, URL Configuration, set the site URL to `https://collego.anasarfeen.dev/` and add the redirect URL `https://collego.anasarfeen.dev/**`, so people come back to the page they were on.
+3. **Turnstile:** in [Cloudflare](https://dash.cloudflare.com/?to=/:account/turnstile), add a widget for `collego.anasarfeen.dev`. Copy its site key and secret key.
 4. **Run the setup** from the project folder. It asks for the keys, makes the database, deploys the function and fills in `public/config.js`:
    ```bash
    bash supabase/setup.sh
